@@ -411,7 +411,7 @@ class _RoundIconButton extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// Sampul + lengkung gelombang suara (ciri khas Vynora Music)
+// Sampul + lengkung gelombang suara (ciri khas Vynora)
 // ---------------------------------------------------------------------------
 
 class CoverImageVolSlider extends StatelessWidget {

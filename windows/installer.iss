@@ -1,4 +1,4 @@
-#define MyAppName "Vynora Music"
+#define MyAppName "Vynora"
 #define MyAppPublisher "Valora Official"
 #define MyAppURL "https://streambeats.pages.dev/"
 #define MyAppExeName "streambeats.exe"
@@ -15,7 +15,7 @@ DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 OutputDir=..\build\windows\x64\runner
-OutputBaseFilename=VynoraMusic-Setup
+OutputBaseFilename=Vynora-Setup
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern

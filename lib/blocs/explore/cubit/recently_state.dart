@@ -3,10 +3,32 @@ part of 'recently_cubit.dart';
 class RecentlyCubitState {
   final List<Track> tracks;
 
-  const RecentlyCubitState({required this.tracks});
+  /// Hari berturut-turut ada lagu yang diputar (untuk kartu streak Beranda).
+  final int streakDays;
 
-  RecentlyCubitState copyWith({List<Track>? tracks}) {
-    return RecentlyCubitState(tracks: tracks ?? this.tracks);
+  /// Lagu & artis yang paling sering diputar (untuk bagian "Andalan kamu").
+  final List<Track> frequentTracks;
+  final List<ArtistSummary> frequentArtists;
+
+  const RecentlyCubitState({
+    required this.tracks,
+    this.streakDays = 0,
+    this.frequentTracks = const [],
+    this.frequentArtists = const [],
+  });
+
+  RecentlyCubitState copyWith({
+    List<Track>? tracks,
+    int? streakDays,
+    List<Track>? frequentTracks,
+    List<ArtistSummary>? frequentArtists,
+  }) {
+    return RecentlyCubitState(
+      tracks: tracks ?? this.tracks,
+      streakDays: streakDays ?? this.streakDays,
+      frequentTracks: frequentTracks ?? this.frequentTracks,
+      frequentArtists: frequentArtists ?? this.frequentArtists,
+    );
   }
 }
 

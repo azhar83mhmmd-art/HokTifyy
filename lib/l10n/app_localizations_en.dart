@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get onboardingTitle => 'Welcome to Vynora Music';
+  String get onboardingTitle => 'Welcome to Vynora';
 
   @override
   String get onboardingSubtitle => 'Let\'s set up your language and region.';
@@ -1013,7 +1013,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Save lyrics automatically when a song plays.';
 
   @override
-  String get storageResetApp => 'Reset Vynora Music App';
+  String get storageResetApp => 'Reset Vynora App';
 
   @override
   String get storageResetAppSubtitle =>
@@ -1024,7 +1024,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storageResetConfirmMessage =>
-      'Are you sure you want to reset Vynora Music? This will delete all your data and cannot be undone.';
+      'Are you sure you want to reset Vynora? This will delete all your data and cannot be undone.';
 
   @override
   String get storageResetButton => 'Reset';
@@ -1133,7 +1133,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateCheckSubtitle =>
-      'See if a newer version of Vynora Music is available.';
+      'See if a newer version of Vynora is available.';
 
   @override
   String get updateAutoNotify => 'Auto Update Notify';
@@ -1146,7 +1146,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updateCheckTitle => 'Check for Updates';
 
   @override
-  String get updateUpToDate => 'Vynora Music is up-to-date!!!';
+  String get updateUpToDate => 'Vynora is up-to-date!!!';
 
   @override
   String get updateViewPreRelease => 'View Latest Pre-Release';
@@ -1158,7 +1158,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateNewVersionAvailable =>
-      'New Version of Vynora Music is now available!!';
+      'New Version of Vynora is now available!!';
 
   @override
   String updateVersion(String ver, String build) {
@@ -1475,13 +1475,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutTipQuote =>
-      'Enjoying Vynora Music? A small tip keeps it blooming. ';
+      'Enjoying Vynora? A small tip keeps it blooming. ';
 
   @override
   String get aboutTipButton => 'I\'ll help';
 
   @override
-  String get aboutTipDesc => 'I want Vynora Music to keep improving.';
+  String get aboutTipDesc => 'I want Vynora to keep improving.';
 
   @override
   String get aboutGitHub => 'GitHub';
@@ -1542,13 +1542,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Metadata refresh is unavailable for this source';
 
   @override
-  String get songInfoSearchTitle => 'Search for this song in Vynora Music';
+  String get songInfoSearchTitle => 'Search for this song in Vynora';
 
   @override
-  String get songInfoSearchArtist => 'Search for this artist in Vynora Music';
+  String get songInfoSearchArtist => 'Search for this artist in Vynora';
 
   @override
-  String get songInfoSearchAlbum => 'Search for this album in Vynora Music';
+  String get songInfoSearchAlbum => 'Search for this album in Vynora';
 
   @override
   String get eqTitle => 'Equalizer';
@@ -1628,7 +1628,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'No content-importer plugins loaded.\nInstall an importer plugin to import playlists from external services.';
 
   @override
-  String get importStreamBeatsFiles => 'Import Vynora Music Files';
+  String get importStreamBeatsFiles => 'Import Vynora Files';
 
   @override
   String get importM3UFiles => 'Import M3U Playlist';
@@ -1647,7 +1647,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importNoteMessage =>
-      'You can only import files created by Vynora Music.\nIf your file is from another source, it will not work. Continue anyway?';
+      'You can only import files created by Vynora.\nIf your file is from another source, it will not work. Continue anyway?';
 
   @override
   String get importTitle => 'Import';
@@ -1977,7 +1977,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String updateAvailableBody(String ver, String build) {
-    return 'New Version of Vynora Music is now available!\n\nVersion: $ver+$build';
+    return 'New Version of Vynora is now available!\n\nVersion: $ver+$build';
   }
 
   @override
@@ -1996,7 +1996,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get pluginBootstrapTitle => 'Setting up Vynora Music';
+  String get pluginBootstrapTitle => 'Setting up Vynora';
 
   @override
   String pluginBootstrapProgress(int percent) {
@@ -2011,7 +2011,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pluginBootstrapErrorBody =>
-      'Some plugins could not be installed. You can still use Vynora Music — plugins will be retried on next launch.';
+      'Some plugins could not be installed. You can still use Vynora — plugins will be retried on next launch.';
 
   @override
   String get pluginBootstrapContinue => 'Continue Anyway';

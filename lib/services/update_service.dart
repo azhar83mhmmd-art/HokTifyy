@@ -286,7 +286,7 @@ class _DownloadProgressDialogState extends State<_DownloadProgressDialog> {
           });
 
           final tempDir = await getTemporaryDirectory();
-          final file = File('${tempDir.path}/VynoraMusic_v${widget.version}.apk');
+          final file = File('${tempDir.path}/Vynora_v${widget.version}.apk');
           await file.writeAsBytes(bytes);
 
           if (!mounted) return;

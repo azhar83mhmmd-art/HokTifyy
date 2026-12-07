@@ -360,7 +360,7 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 }
 
-/// Header merek: logo + nama Vynora Music bergradasi ungu, tombol pengaturan.
+/// Header merek: logo + nama Vynora bergradasi ungu, tombol pengaturan.
 class _BrandHeaderSliver extends StatelessWidget {
   const _BrandHeaderSliver();
 
@@ -386,7 +386,7 @@ class _BrandHeaderSliver extends StatelessWidget {
               shaderCallback: (rect) =>
                   Default_Theme.brandGradient.createShader(rect),
               child: const Text(
-                'Vynora Music',
+                'Vynora',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w800,

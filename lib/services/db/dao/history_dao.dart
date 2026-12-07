@@ -59,6 +59,74 @@ class HistoryDAO {
     return entries;
   }
 
+  /// Ringkasan kebiasaan mendengarkan untuk Beranda: hari berturut-turut
+  /// (streak), lagu paling sering diputar, dan artis paling sering diputar.
+  /// Dihitung dari riwayat putar lokal saja (tanpa jaringan).
+  Future<ListeningInsights> getListeningInsights({int limit = 1500}) async {
+    final entries = await getRawHistory(limit: limit);
+
+    final days = <DateTime>{};
+    final trackCount = <String, int>{};
+    final trackById = <String, TrackDB>{};
+    for (final e in entries) {
+      final p = e.playedAt.toLocal();
+      days.add(DateTime(p.year, p.month, p.day));
+      final t = e.track.value;
+      if (t == null) continue;
+      trackCount[t.mediaId] = (trackCount[t.mediaId] ?? 0) + 1;
+      trackById.putIfAbsent(t.mediaId, () => t);
+    }
+
+    // Streak: hari berturut-turut sampai hari ini. Bila hari ini belum ada
+    // lagu yang diputar, hitungan tetap berlanjut dari kemarin.
+    final now = DateTime.now();
+    var cursor = DateTime(now.year, now.month, now.day);
+    if (!days.contains(cursor)) {
+      cursor = DateTime(cursor.year, cursor.month, cursor.day - 1);
+    }
+    var streak = 0;
+    while (days.contains(cursor)) {
+      streak++;
+      cursor = DateTime(cursor.year, cursor.month, cursor.day - 1);
+    }
+
+    final rankedIds = trackCount.keys.toList()
+      ..sort((a, b) => trackCount[b]!.compareTo(trackCount[a]!));
+    final topTracks = rankedIds
+        .take(12)
+        .map((id) => trackDBToTrack(trackById[id]!))
+        .toList();
+
+    final artistCount = <String, int>{};
+    final artistById = <String, ArtistSummary>{};
+    for (final id in rankedIds) {
+      final track = trackDBToTrack(trackById[id]!);
+      final plays = trackCount[id]!;
+      for (final a in track.artists) {
+        artistCount[a.id] = (artistCount[a.id] ?? 0) + plays;
+        artistById.putIfAbsent(
+          a.id,
+          () => ArtistSummary(
+            id: a.id,
+            name: a.name,
+            // Artis tanpa foto memakai sampul lagu yang paling sering diputar.
+            thumbnail: a.thumbnail ?? track.thumbnail,
+            subtitle: a.subtitle,
+            url: a.url,
+          ),
+        );
+      }
+    }
+    final rankedArtists = artistCount.keys.toList()
+      ..sort((a, b) => artistCount[b]!.compareTo(artistCount[a]!));
+
+    return ListeningInsights(
+      streakDays: streak,
+      topTracks: topTracks,
+      topArtists: rankedArtists.take(12).map((id) => artistById[id]!).toList(),
+    );
+  }
+
   Future<int> purgeBrokenHistoryEntries() async {
     final isar = await _db;
     final entries = await isar.playbackHistoryDBs.where().findAll();
@@ -105,4 +173,22 @@ class HistoryDAO {
     final isar = await _db;
     return isar.playbackHistoryDBs.watchLazy(fireImmediately: true);
   }
+}
+
+/// Hasil [HistoryDAO.getListeningInsights].
+class ListeningInsights {
+  const ListeningInsights({
+    this.streakDays = 0,
+    this.topTracks = const [],
+    this.topArtists = const [],
+  });
+
+  /// Jumlah hari berturut-turut ada lagu yang diputar.
+  final int streakDays;
+
+  /// Lagu paling sering diputar (urut dari yang terbanyak).
+  final List<Track> topTracks;
+
+  /// Artis paling sering diputar (urut dari yang terbanyak).
+  final List<ArtistSummary> topArtists;
 }

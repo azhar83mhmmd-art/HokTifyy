@@ -36,5 +36,16 @@ class RecentlyCubit extends Cubit<RecentlyCubitState> {
   Future<void> _fetchHistory() async {
     final tracks = await _historyDao.getHistory(limit: 15);
     emit(state.copyWith(tracks: tracks));
+    try {
+      final insights = await _historyDao.getListeningInsights();
+      if (isClosed) return;
+      emit(state.copyWith(
+        streakDays: insights.streakDays,
+        frequentTracks: insights.topTracks,
+        frequentArtists: insights.topArtists,
+      ));
+    } catch (e) {
+      log('Listening insights failed: $e', name: 'RecentlyCubit');
+    }
   }
 }
