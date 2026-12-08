@@ -173,7 +173,7 @@ internal object Motion {
         if (!enabled(c)) return false
         return try {
             val pm = c.getSystemService(Context.POWER_SERVICE) as PowerManager
-            !pm.isPowerSaveMode
+            pm.isPowerSaveMode.not()
         } catch (_: Throwable) { true }
     }
 }

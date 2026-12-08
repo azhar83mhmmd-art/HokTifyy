@@ -85,12 +85,11 @@ internal class IslandService : Service(), MediaBridge.Listener, IslandView.Host 
     private var previewUntil = 0L
     private var demoSnap: MediaBridge.Snapshot? = null
 
-    private val pauseHide = Runnable {
-        if (island?.expanded == true) { handler.postDelayed(pauseHideAgain, 4000); return@Runnable }
+    private val pauseHide: Runnable = Runnable {
+        if (island?.expanded == true) { handler.postDelayed(pauseHide, 4000); return@Runnable }
         pausedHidden = true
         evaluate()
     }
-    private val pauseHideAgain = Runnable { pauseHide.run() }
     private val idleStop = Runnable { removeNow(); stopSelf() }
     private val previewEnd = Runnable { demoSnap = null; evaluate() }
 
@@ -152,7 +151,6 @@ internal class IslandService : Service(), MediaBridge.Listener, IslandView.Host 
         if (changes and MediaBridge.CH_PLAY != 0 && s.playing) { userDismissed = false; pausedHidden = false }
         if (changes and (MediaBridge.CH_TRACK or MediaBridge.CH_PLAY or MediaBridge.CH_SESSION) != 0) {
             handler.removeCallbacks(pauseHide)
-            handler.removeCallbacks(pauseHideAgain)
             pausedHidden = false
             if (s.hasSession && !s.playing && !s.buffering) handler.postDelayed(pauseHide, 8000)
         }
