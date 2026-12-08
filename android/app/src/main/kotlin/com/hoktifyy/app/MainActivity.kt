@@ -14,6 +14,9 @@ class MainActivity : AudioServiceActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // Satu jembatan ke MediaSession audio_service dipakai widget dan Dynamic Island.
+        VynoraWidget.connect(applicationContext)
+        IslandChannel.register(this, flutterEngine.dartExecutor.binaryMessenger)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "vynora/app_icon")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
@@ -39,5 +42,16 @@ class MainActivity : AudioServiceActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    // Island disembunyikan selama Vynora terlihat (aplikasi punya mini player sendiri).
+    override fun onStart() {
+        super.onStart()
+        MediaBridge.setAppForeground(applicationContext, true)
+    }
+
+    override fun onStop() {
+        MediaBridge.setAppForeground(applicationContext, false)
+        super.onStop()
     }
 }

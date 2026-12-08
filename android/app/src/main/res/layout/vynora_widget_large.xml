@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="fitXY" android:src="@drawable/vynora_widget_bg" android:importantForAccessibility="no"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:gravity="center_horizontal" android:padding="16dp">
+        <ImageView android:id="@+id/w_art" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:scaleType="fitCenter" android:src="@drawable/vynora_art_placeholder" android:contentDescription="Sampul album"/>
+        <TextView android:id="@+id/w_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:gravity="center" android:maxLines="1" android:ellipsize="end"
+            android:text="Vynora" android:textColor="#FFFFFFFF" android:textSize="18sp" android:fontFamily="sans-serif-medium"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center">
+            <ImageView android:id="@+id/w_eq" android:layout_width="13dp" android:layout_height="13dp"
+                android:src="@drawable/ic_vy_eq" android:visibility="gone" android:layout_marginEnd="6dp" android:importantForAccessibility="no"/>
+            <TextView android:id="@+id/w_artist" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:maxLines="1" android:ellipsize="end" android:text="Ketuk untuk memutar musik"
+                android:textColor="#B8FFFFFF" android:textSize="13sp" android:fontFamily="sans-serif"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="10dp">
+            <Chronometer android:id="@+id/w_chrono" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#CCFFFFFF" android:textSize="11sp" android:fontFamily="sans-serif-medium"/>
+            <ProgressBar android:id="@+id/w_progress" style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp"
+                android:layout_marginStart="10dp" android:layout_marginEnd="10dp"
+                android:minHeight="4dp" android:maxHeight="4dp" android:max="1000" android:progress="0"
+                android:indeterminate="false" android:progressDrawable="@drawable/vynora_widget_progress"/>
+            <TextView android:id="@+id/w_duration" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="0:00" android:textColor="#CCFFFFFF" android:textSize="11sp" android:fontFamily="sans-serif-medium"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center" android:layout_marginTop="8dp">
+            <ImageButton android:id="@+id/w_prev" android:layout_width="44dp" android:layout_height="44dp"
+                android:background="@drawable/vynora_btn_glass_bg" android:src="@drawable/ic_vy_prev" android:padding="11dp"
+                android:scaleType="centerInside" android:contentDescription="Sebelumnya"/>
+            <ImageButton android:id="@+id/w_play" android:layout_width="56dp" android:layout_height="56dp"
+                android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+                android:background="@drawable/vynora_btn_play_bg" android:src="@drawable/ic_vy_play" android:padding="14dp"
+                android:scaleType="centerInside" android:contentDescription="Putar atau jeda"/>
+            <ImageButton android:id="@+id/w_next" android:layout_width="44dp" android:layout_height="44dp"
+                android:background="@drawable/vynora_btn_glass_bg" android:src="@drawable/ic_vy_next" android:padding="11dp"
+                android:scaleType="centerInside" android:contentDescription="Berikutnya"/>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

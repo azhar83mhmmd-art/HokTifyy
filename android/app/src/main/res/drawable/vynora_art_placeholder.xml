@@ -1,0 +1,9 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="18dp"/>
+            <gradient android:angle="315" android:startColor="#FFB69CFF" android:endColor="#FF8FE8FF"/>
+        </shape>
+    </item>
+    <item android:gravity="center" android:width="26dp" android:height="26dp" android:drawable="@drawable/ic_vy_note"/>
+</layer-list>
