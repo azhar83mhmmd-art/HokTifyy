@@ -17,6 +17,8 @@ import 'package:streambeats/screens/screen/home_views/setting_views/updates_sett
 import 'package:streambeats/screens/screen/plugin_manager_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:streambeats/core/theme/app_theme.dart';
+import 'package:streambeats/screens/widgets/app_icon_picker.dart';
+import 'package:streambeats/services/app_icon_service.dart';
 import 'package:streambeats/l10n/app_localizations.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
 
@@ -80,6 +82,23 @@ class SettingsView extends StatelessWidget {
                   ),
                   _ProfileSection(),
                   const SizedBox(height: 16),
+                  if (AppIconService.supported)
+                    _SettingsSection(
+                      children: [
+                        _SettingsTile(
+                          title: 'Ikon aplikasi',
+                          subtitle: 'Pilih dari 25 gaya ikon',
+                          icon: MingCute.palette_line,
+                          iconColor: Default_Theme.accentColor2,
+                          isHighlightIcon: true,
+                          onTap: () async {
+                            final cur = await AppIconService.current();
+                            if (!context.mounted) return;
+                            await showAppIconPicker(context, cur);
+                          },
+                        ),
+                      ],
+                    ),
                   _SettingsSection(
                     children: [
                       _SettingsTile(

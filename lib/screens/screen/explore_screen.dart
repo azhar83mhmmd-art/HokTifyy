@@ -139,6 +139,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
+      bottom: false,
       child: MultiBlocListener(
         listeners: [
           BlocListener<SettingsCubit, SettingsState>(
@@ -400,7 +401,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   ),
                 ),
               
-SliverToBoxAdapter(child: SizedBox(height: 96)),
+SliverToBoxAdapter(
+    child: SizedBox(height: MediaQuery.paddingOf(context).bottom + 24)),
 ],
             ),
           ),

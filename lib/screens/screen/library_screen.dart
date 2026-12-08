@@ -168,6 +168,7 @@ class _LibraryScreenViewState extends State<_LibraryScreenView> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: SafeArea(
+        bottom: false,
         child: BlocBuilder<LibraryItemsCubit, LibraryItemsState>(
           builder: (context, itemsState) {
             if (itemsState is LibraryItemsLoading) {
@@ -202,7 +203,8 @@ class _LibraryScreenViewState extends State<_LibraryScreenView> {
                     ),
                   ),
                 
-SliverToBoxAdapter(child: SizedBox(height: 96)),
+SliverToBoxAdapter(
+    child: SizedBox(height: MediaQuery.paddingOf(context).bottom + 24)),
 ],
               );
             }
@@ -413,7 +415,8 @@ SliverToBoxAdapter(child: SizedBox(height: 96)),
                       ),
                     ],
                   
-SliverToBoxAdapter(child: SizedBox(height: 96)),
+SliverToBoxAdapter(
+    child: SizedBox(height: MediaQuery.paddingOf(context).bottom + 24)),
 ],
                 );
               },

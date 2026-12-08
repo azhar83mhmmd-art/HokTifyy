@@ -233,7 +233,7 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
                       child: ClipPath(
                         clipper: _PathClipper(path),
                         child: BackdropFilter(
-                          filter: ui.ImageFilter.blur(sigmaX: 28, sigmaY: 28),
+                          filter: ui.ImageFilter.blur(sigmaX: 14, sigmaY: 14),
                           child: CustomPaint(
                             painter:
                                 _GlassPainter(path: path, t: tc, tint: tint),
@@ -298,14 +298,15 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
     if (fade <= 0.01) return const SizedBox.shrink();
     const inset = 4.0;
     final tabW = barW / count;
-    final pos = _lens.value.clamp(-0.4, count - 0.6).toDouble();
+    final pos = _lens.value.clamp(0.0, count - 1.0).toDouble();
     final speed = _lens.velocity.abs();
     final stretch = (speed * 18).clamp(0.0, 30.0).toDouble();
     final squash = (speed * 0.012).clamp(0.0, 0.07).toDouble();
-    final w = tabW - 10 + stretch;
+    final w = math.min(tabW - 10 + stretch, barW - inset * 2);
     final cx = tabW * (pos + 0.5);
     final h = nav.height - inset * 2;
-    final left = cx - w / 2;
+    final left =
+        (cx - w / 2).clamp(inset, math.max(inset, barW - w - inset)).toDouble();
     final itemW = math.min(tabW, 96.0);
 
     Widget glyphRow() => SizedBox(
@@ -338,6 +339,7 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
           height: nav.height,
           child: Transform.scale(
             scale: 1.1,
+            alignment: Alignment.topLeft,
             origin: Offset(left + w / 2, inset + h / 2),
             child: row,
           ),
@@ -591,9 +593,9 @@ class _GlassPainter extends CustomPainter {
 
     // Isian: tint tipis + lapisan terang halus agar tetap terbaca sebagai kaca
     // walau di belakangnya gelap.
-    canvas.drawPath(path, Paint()..color = tint.withValues(alpha: 0.34));
+    canvas.drawPath(path, Paint()..color = tint.withValues(alpha: 0.14));
     canvas.drawPath(
-        path, Paint()..color = Colors.white.withValues(alpha: 0.07));
+        path, Paint()..color = Colors.white.withValues(alpha: 0.10));
 
     canvas.save();
     canvas.clipPath(path);
@@ -655,10 +657,12 @@ class _GlassPainter extends CustomPainter {
         ..shader = LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
+          // Tepi holografik: putih, cyan, violet, magenta.
           colors: [
             Colors.white.withValues(alpha: 0.50),
-            Colors.white.withValues(alpha: 0.10),
-            Colors.white.withValues(alpha: 0.28),
+            const Color(0xFF7DE8FF).withValues(alpha: 0.30),
+            const Color(0xFFB9A4FF).withValues(alpha: 0.22),
+            const Color(0xFFFF8AE6).withValues(alpha: 0.30),
           ],
         ).createShader(bounds),
     );
@@ -679,7 +683,7 @@ class _GlassLens extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedScale(
-      scale: pressed ? 1.08 : 1.0,
+      scale: pressed ? 1.03 : 1.0,
       duration: const Duration(milliseconds: 160),
       curve: Curves.easeOutBack,
       child: LayoutBuilder(
@@ -860,6 +864,7 @@ class _NavGlyph extends StatelessWidget {
               opacity: labelFade,
               child: Text(
                 label,
+                textScaler: TextScaler.noScaling,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -1356,7 +1361,14 @@ class _PlayPauseButtonState extends State<_PlayPauseButton>
         shape: BoxShape.circle,
         color: Colors.white.withValues(alpha: 0.12),
         border:
-            Border.all(color: Colors.white.withValues(alpha: 0.14), width: 0.5),
+            Border.all(color: Colors.white.withValues(alpha: 0.22), width: 1),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFFB9A4FF).withValues(alpha: 0.25),
+            blurRadius: 14,
+            blurStyle: BlurStyle.outer,
+          ),
+        ],
       ),
       child: Center(child: inner),
     );

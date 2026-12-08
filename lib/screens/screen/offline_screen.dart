@@ -69,6 +69,7 @@ class _OfflineScreenState extends State<OfflineScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return SafeArea(
+      bottom: false,
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: BlocBuilder<DownloaderCubit, DownloaderState>(
@@ -147,7 +148,8 @@ class _OfflineScreenState extends State<OfflineScreen> {
                     ),
                   ),
               
-SliverToBoxAdapter(child: SizedBox(height: 96)),
+SliverToBoxAdapter(
+    child: SizedBox(height: MediaQuery.paddingOf(context).bottom + 24)),
 ],
             );
           },

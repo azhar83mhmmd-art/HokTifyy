@@ -250,6 +250,7 @@ class _SearchScreenState extends State<SearchScreen> {
               _NebulaBackground(contentBloc: _contentBloc),
 
               SafeArea(
+                bottom: false,
                 child: ValueListenableBuilder<bool>(
                   valueListenable: _browseNotifier,
                   builder: (context, isBrowse, _) {
@@ -1549,7 +1550,9 @@ class _SliverSearchResults extends StatelessWidget {
                       child: CircularProgressIndicator(
                           color: Default_Theme.accentColor2))))
         else
-          const SliverPadding(padding: EdgeInsets.only(bottom: 30)),
+          SliverPadding(
+              padding: EdgeInsets.only(
+                  bottom: MediaQuery.paddingOf(context).bottom + 24)),
       ],
     );
   }
