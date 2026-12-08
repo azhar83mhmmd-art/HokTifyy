@@ -404,7 +404,6 @@ SliverToBoxAdapter(child: SizedBox(height: 96)),
 ],
             ),
           ),
-          backgroundColor: Default_Theme.themeColor,
         ),
       ),
     );
