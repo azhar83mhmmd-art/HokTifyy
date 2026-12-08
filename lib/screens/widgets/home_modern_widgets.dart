@@ -7,6 +7,7 @@ import 'package:streambeats/blocs/media_player/streambeats_player_cubit.dart';
 import 'package:streambeats/core/models/exported.dart';
 import 'package:streambeats/core/models/media_playlist_model.dart';
 import 'package:streambeats/core/theme/app_theme.dart';
+import 'package:streambeats/screens/widgets/glass_card.dart';
 import 'package:streambeats/utils/load_image.dart';
 
 /// Chip suasana di beranda (gaya Sonara). Ketuk -> membuka pencarian dengan
@@ -50,29 +51,22 @@ class _HokMoodChipsState extends State<HokMoodChips> {
                     final q = Uri.encodeQueryComponent(_moods[i - 1].query);
                     context.go('/Search?query=$q');
                   },
-            child: Container(
-              alignment: Alignment.center,
+            child: GlassCard(
+              radius: 999,
+              selected: selected,
+              tint: selected ? Default_Theme.accentColor2 : null,
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              decoration: BoxDecoration(
-                color:
-                    selected ? Default_Theme.accentColor2 : Colors.transparent,
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(
-                  color: selected
-                      ? Default_Theme.accentColor2
-                      : Colors.white.withValues(alpha: 0.2),
-                  width: 1.2,
-                ),
-              ),
-              child: Text(
+              child: Center(
+                child: Text(
                 label,
                 style: TextStyle(
                   fontSize: 14.5,
                   fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
                   color: selected
-                      ? const Color(0xFF2E1A66)
+                      ? Colors.white
                       : Colors.white.withValues(alpha: 0.9),
                 ),
+              ),
               ),
             ),
           );
@@ -172,12 +166,11 @@ class _QuickPickTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Default_Theme.surfaceHighColor,
-      borderRadius: BorderRadius.circular(18),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
+    return GlassCard(
+      radius: 18,
+      onTap: onTap,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(18),
         child: Row(
           children: [
             SizedBox(

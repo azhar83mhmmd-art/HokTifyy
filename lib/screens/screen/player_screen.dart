@@ -25,6 +25,7 @@ import 'package:streambeats/services/player/player_engine.dart';
 import 'package:streambeats/screens/widgets/like_widget.dart';
 import 'package:streambeats/screens/widgets/snackbar.dart';
 import 'package:streambeats/core/theme/app_theme.dart';
+import 'package:streambeats/screens/widgets/liquid_art_background.dart';
 import 'package:streambeats/utils/load_image.dart';
 import 'package:streambeats/screens/widgets/artwork_anchors.dart';
 import 'package:streambeats/utils/pallete_generator.dart';
@@ -292,25 +293,14 @@ class _PlayerBackdrop extends StatelessWidget {
               ),
             ),
           ),
-          // Ambient: sampul diburamkan dan diredam, berganti dengan crossfade.
+          // Latar liquid dari sampul (gaya LiquidBackground Metrolist),
+          // berganti dengan crossfade saat lagu pindah.
           if (art != null && art.isNotEmpty)
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 700),
-              switchInCurve: Curves.easeOut,
-              child: ImageFiltered(
-                key: ValueKey(art),
-                imageFilter: ImageFilter.blur(sigmaX: 48, sigmaY: 48),
-                child: Opacity(
-                  opacity: 0.22,
-                  child: Transform.scale(
-                    scale: 1.5,
-                    child: LoadImageCached(
-                      imageUrl: art,
-                      fallbackUrl: art,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
+            Positioned.fill(
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 900),
+                switchInCurve: Curves.easeOut,
+                child: LiquidArtBackground(key: ValueKey(art), artUrl: art),
               ),
             ),
           // Redam bagian bawah agar kontrol tetap terbaca.
@@ -411,7 +401,7 @@ class _RoundIconButton extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// Sampul + lengkung gelombang suara (ciri khas Vynora Music)
+// Sampul + lengkung gelombang suara (ciri khas Vynora)
 // ---------------------------------------------------------------------------
 
 class CoverImageVolSlider extends StatelessWidget {

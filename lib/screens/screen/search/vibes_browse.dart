@@ -541,7 +541,7 @@ class _VibeCardState extends State<_VibeCard> {
   @override
   Widget build(BuildContext context) {
     final s = widget.spec;
-    // Sudut miring bergantian: ciri khas kartu Vynora Music.
+    // Sudut miring bergantian: ciri khas kartu Vynora.
     final radius = widget.flip
         ? const BorderRadius.only(
             topLeft: Radius.circular(12),

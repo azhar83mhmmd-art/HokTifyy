@@ -16,6 +16,7 @@ import 'package:streambeats/screens/widgets/song_tile.dart';
 import 'dart:async';
 import 'package:streambeats/plugins/utils/media_id.dart';
 import 'package:flutter/material.dart';
+import 'package:streambeats/screens/widgets/library_collections.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -190,6 +191,7 @@ class _LibraryScreenViewState extends State<_LibraryScreenView> {
                 physics: const BouncingScrollPhysics(),
                 slivers: [
                   customDiscoverBar(context),
+                  const SliverToBoxAdapter(child: LibraryCollections()),
                   SliverFillRemaining(
                     child: Center(
                       child: SignBoardWidget(
@@ -228,6 +230,8 @@ SliverToBoxAdapter(child: SizedBox(height: 96)),
                       SliverToBoxAdapter(
                         child: _buildSearchBar(),
                       ),
+                    if (!isSearching && !_isReordering)
+                      const SliverToBoxAdapter(child: LibraryCollections()),
                     if (!isSearching && !_isReordering)
                       SliverToBoxAdapter(
                         child: SavedAlbumsFilmstrip(storageKeys: [

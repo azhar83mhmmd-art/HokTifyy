@@ -9,6 +9,7 @@ import 'package:streambeats/core/models/exported.dart' hide Lyrics;
 import 'package:streambeats/core/models/lyrics_models.dart';
 import 'package:streambeats/services/db/dao/lyrics_dao.dart';
 import 'package:streambeats/services/db/dao/settings_dao.dart';
+import 'package:streambeats/services/lyrics_lrclib.dart';
 import 'package:streambeats/services/meta_resolver/cross_plugin_resolver.dart';
 import 'package:streambeats/services/plugin/plugin_service.dart';
 import 'package:streambeats/src/rust/api/plugin/commands.dart';
@@ -73,6 +74,27 @@ class LyricsCubit extends Cubit<LyricsState> {
       log('Lyrics loaded for ID: ${track.id} [Offline]', name: 'LyricsCubit');
       return;
     }
+
+    // Jalur cepat: LrcLib langsung; kalau gagal, lanjut ke plugin.
+    try {
+      final fast = await fetchLrcLib(
+        mediaId: track.id,
+        title: track.title,
+        artist: track.artists.isEmpty ? '' : track.artists.first.name,
+        seconds: track.durationMs == null
+            ? null
+            : track.durationMs!.toInt() ~/ 1000,
+      );
+      if (_isStale(requestId)) return;
+      if (fast != null) {
+        emit(LyricsLoaded(fast, track));
+        _autoSave(fast);
+        return;
+      }
+    } catch (e) {
+      log('LrcLib gagal: $e', name: 'LyricsCubit');
+    }
+    if (_isStale(requestId)) return;
 
     final priority = await _loadPriority();
     if (_isStale(requestId)) return;

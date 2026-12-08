@@ -38,7 +38,7 @@ class DiscordService {
               details: track.title,
               state: isPlaying ? "Playing・$artistStr" : "Paused・$artistStr",
               largeImageKey: "streambeatstunes_logo",
-              largeImageText: "Vynora Music",
+              largeImageText: "Vynora",
               startTimeStamp: _startTimeStamp),
         );
       } catch (e) {

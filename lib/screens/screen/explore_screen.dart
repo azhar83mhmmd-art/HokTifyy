@@ -41,6 +41,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:streambeats/services/update_service.dart';
 import 'package:streambeats/screens/widgets/search_result_widgets.dart';
 import 'package:badges/badges.dart' as badges;
+import 'package:streambeats/screens/widgets/home_modern_widgets.dart';
+import 'package:streambeats/screens/widgets/streak_card.dart';
+import 'package:streambeats/services/streak/streak_service.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -57,6 +60,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   void initState() {
     super.initState();
     _homeContentBloc = ContentBloc(pluginService: ServiceLocator.pluginService);
+    StreakService.instance.init();
     _tryLoadHomeSections();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       UpdateService.checkUpdate(context);
@@ -189,10 +193,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   delegate: SliverChildListDelegate(
                     [
                       BlocBuilder<RecentlyCubit, RecentlyCubitState>(
-                        builder: (context, state) =>
-                            HokDailyMixCard(tracks: state.tracks),
+                        builder: (context, state) => HokQuickPicks(
+                          tracks: state.tracks,
+                          title: 'Pilihan cepat',
+                        ),
                       ),
-                      const CaraouselWidget(),
+                      const StreakCard(),
+                      const HokMoodChips(),
                       Padding(
                         padding: const EdgeInsets.only(top: 15.0),
                         child: SizedBox(
@@ -450,10 +457,10 @@ class CustomDiscoverBar extends StatelessWidget {
 
   String _getGreeting() {
     final hour = DateTime.now().hour;
-    if (hour < 12) return 'Selamat Pagi';
-    if (hour < 15) return 'Selamat Siang';
-    if (hour < 18) return 'Selamat Sore';
-    return 'Selamat Malam';
+    if (hour < 11) return 'Selamat pagi';
+    if (hour < 15) return 'Selamat siang';
+    if (hour < 18) return 'Selamat sore';
+    return 'Selamat malam';
   }
 
   @override
@@ -481,19 +488,10 @@ class CustomDiscoverBar extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.4,
-                    color: Default_Theme.accentColor2,
-                  ),
-                ),
-                const Text(
-                  'Beranda',
-                  style: TextStyle(
-                    fontSize: 32,
+                    fontSize: 30,
                     height: 1.1,
                     fontWeight: FontWeight.w800,
-                    letterSpacing: -1,
+                    letterSpacing: -0.8,
                     color: Colors.white,
                   ),
                 ),

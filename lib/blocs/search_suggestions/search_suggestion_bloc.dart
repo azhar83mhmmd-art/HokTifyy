@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:streambeats/services/db/dao/search_history_dao.dart';
 import 'package:streambeats/services/db/dao/settings_dao.dart';
 import 'package:streambeats/services/plugin/plugin_service.dart';
+import 'package:streambeats/services/yt_search/ytm_search_service.dart';
 import 'package:streambeats/core/constants/setting_keys.dart';
 import 'package:streambeats/src/rust/api/plugin/commands.dart';
 import 'package:streambeats/src/rust/api/plugin/models.dart' as plugin_models;
@@ -112,6 +113,22 @@ class SearchSuggestionBloc
 
   Future<(List<String>, List<plugin_models.EntitySuggestion>)>
       _getPluginSuggestions(String query) async {
+    // Saran ketikan memakai mesin native (logika Metrolist): satu request
+    // langsung ke YouTube Music, jauh lebih cepat daripada lewat plugin.
+    // Minimal 2 karakter, sama seperti Metrolist.
+    if (query.trim().length >= 2) {
+      try {
+        final (queries, entities) = await YtmSearchService.instance
+            .suggestions(query.trim())
+            .timeout(const Duration(seconds: 4));
+        if (queries.isNotEmpty || entities.isNotEmpty) {
+          return (queries, entities);
+        }
+      } catch (e) {
+        log("Native suggestion failed: $e", name: "SearchSuggestionBloc");
+      }
+    }
+
     final pluginId =
         await _settingsDao.getSettingStr(SettingKeys.suggestionPluginId);
     if (pluginId == null || pluginId.isEmpty) {

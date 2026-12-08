@@ -13,6 +13,7 @@ import 'package:streambeats/plugins/blocs/content/content_state.dart';
 import 'package:streambeats/plugins/errors/plugin_exceptions.dart';
 import 'package:streambeats/services/cache/plugin_cache_repository.dart';
 import 'package:streambeats/services/plugin/plugin_service.dart';
+import 'package:streambeats/services/yt_search/ytm_search_service.dart';
 import 'package:streambeats/plugins/utils/media_id.dart';
 import 'package:streambeats/services/plugin_cache_codec.dart';
 import 'package:streambeats/src/rust/api/plugin/commands.dart';
@@ -68,29 +69,67 @@ class ContentBloc extends Bloc<ContentEvent, ContentState> {
     if (running != null) return running;
 
     final future = () async {
-      final response = await _pluginService.execute(
+      final results = await _searchRaw(
         pluginId: pluginId,
-        request: PluginRequest.contentResolver(
-          ContentResolverCommand.search(
-            query: query,
-            filter: filter,
-            pageToken: pageToken,
-          ),
-        ),
+        query: query,
+        filter: filter,
+        pageToken: pageToken,
       );
-      switch (response) {
-        case PluginResponse_Search(:final field0):
-          _writeSearchCache(key, field0);
-          return field0;
-        default:
-          throw StateError('Unexpected plugin response for search');
-      }
+      _writeSearchCache(key, results);
+      return results;
     }();
 
     _searchInflight[key] = future;
     future.then<void>((_) => _searchInflight.remove(key),
         onError: (_) => _searchInflight.remove(key));
     return future;
+  }
+
+
+  /// Pencarian untuk plugin YouTube Music/Video memakai mesin native
+  /// (port logika pencarian Metrolist) agar cepat; plugin lain, atau jika
+  /// mesin native gagal, tetap lewat plugin seperti semula.
+  static bool _usesNativeSearch(String pluginId) =>
+      pluginId.endsWith('.ytmusic') || pluginId.endsWith('.ytvideo');
+
+  Future<PagedMediaItems> _searchRaw({
+    required String pluginId,
+    required String query,
+    required ContentSearchFilter filter,
+    String? pageToken,
+  }) async {
+    final nativeToken =
+        pageToken != null && pageToken.startsWith(YtmSearchService.tokenPrefix);
+    if (nativeToken || (pageToken == null && _usesNativeSearch(pluginId))) {
+      try {
+        return await YtmSearchService.instance.search(
+          pluginId: pluginId,
+          query: query,
+          filter: filter,
+          pageToken: pageToken,
+        );
+      } catch (e, st) {
+        log('Pencarian native gagal, jatuh ke plugin: $e',
+            error: e, stackTrace: st, name: 'ContentBloc');
+        if (nativeToken) rethrow; // token native tidak valid untuk plugin
+      }
+    }
+    final response = await _pluginService.execute(
+      pluginId: pluginId,
+      request: PluginRequest.contentResolver(
+        ContentResolverCommand.search(
+          query: query,
+          filter: filter,
+          pageToken: pageToken,
+        ),
+      ),
+    );
+    switch (response) {
+      case PluginResponse_Search(:final field0):
+        return field0;
+      default:
+        throw StateError('Unexpected plugin response for search');
+    }
   }
 
   final PluginService _pluginService;
@@ -233,48 +272,20 @@ class ContentBloc extends Bloc<ContentEvent, ContentState> {
     ));
 
     try {
-      final response = await _pluginService.execute(
+      final results = await _searchRaw(
         pluginId: pluginId,
-        request: PluginRequest.contentResolver(
-          ContentResolverCommand.search(
-            query: query,
-            filter: state.searchFilter,
-            pageToken: event.pageToken,
-          ),
+        query: query,
+        filter: state.searchFilter,
+        pageToken: event.pageToken,
+      );
+      if (emit.isDone) return;
+      emit(state.copyWith(
+        searchStatus: SearchStatus.loaded,
+        searchResults: PagedMediaItems(
+          items: [...currentResults.items, ...results.items],
+          nextPageToken: results.nextPageToken,
         ),
-      );
-
-      response.when(
-        search: (results) {
-          emit(state.copyWith(
-            searchStatus: SearchStatus.loaded,
-            searchResults: PagedMediaItems(
-              items: [...currentResults.items, ...results.items],
-              nextPageToken: results.nextPageToken,
-            ),
-          ));
-        },
-        trackDetails: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
-        albumDetails: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
-        artistDetails: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
-        playlistDetails: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
-        streams: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
-        moreTracks: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
-        moreAlbums: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
-        homeSections: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
-        loadMoreItems: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
-        charts: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
-        chartDetails: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
-        segments: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
-        lyricsResult: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
-        lyricsSearchResults: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
-        lyricsById: (_, __) => _unexpectedResponse(emit, 'searchLoadMore'),
-        suggestions: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
-        canHandle: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
-        collectionInfo: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
-        importTracks: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
-        ack: () => _unexpectedResponse(emit, 'searchLoadMore'),
-      );
+      ));
     } on PluginException catch (e) {
       _handlePluginError(emit, e, SearchStatus.loaded);
     } catch (e, stack) {

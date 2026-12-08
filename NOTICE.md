@@ -1,12 +1,12 @@
 # NOTICE — Atribusi & Lisensi
 
-**Vynora Music** adalah turunan (modified version) dari **StreamBeats**.
+**Vynora** adalah turunan (modified version) dari **StreamBeats**.
 
 | Peran | Pihak |
 |---|---|
 | Proyek asli — *StreamBeats* | Copyright (C) 2026 **DuskCipher** (<https://github.com/DuskCipher>) |
 | Source code / distribusi yang menjadi dasar | **Valora Official** (Valora Official Grup) |
-| Rebrand ke *Vynora Music*, integrasi Supabase, build APK | 21 November 2026 |
+| Rebrand ke *Vynora*, integrasi Supabase, build APK | 21 November 2026 |
 
 ## Lisensi
 
@@ -20,7 +20,7 @@ Sesuai GPL v2 pasal 2(a), berikut pemberitahuan perubahan:
 
 ## Daftar perubahan (21 Nov 2026)
 
-- Nama aplikasi **StreamBeats → Vynora Music** (teks UI, label Android/iOS, string lokalisasi).
+- Nama aplikasi **StreamBeats → Vynora** (teks UI, label Android/iOS, string lokalisasi).
 - Ikon aplikasi diganti (Android, iOS, macOS, Windows) dan aset `assets/icons/hoktifyy_*.png`.
 - Application ID **`ls.streambeats.musicplayer` → `com.hoktifyy.app`**.
 - Supabase tidak lagi hardcode; kini dikonfigurasi lewat `--dart-define`
@@ -31,5 +31,5 @@ Sesuai GPL v2 pasal 2(a), berikut pemberitahuan perubahan:
 - Nama paket Dart internal (`streambeats`), nama kelas, dan crate Rust **sengaja tidak diubah**
   agar kode tetap konsisten dengan kode yang di-generate.
 
-Karena berlisensi GPL, jika kamu mendistribusikan APK Vynora Music ke orang lain,
+Karena berlisensi GPL, jika kamu mendistribusikan APK Vynora ke orang lain,
 sediakan juga source code-nya (cukup dengan repo GitHub publik).

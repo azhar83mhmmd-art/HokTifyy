@@ -8,6 +8,7 @@ import 'package:streambeats/services/player/player_engine.dart';
 import 'package:streambeats/services/plugin/plugin_service.dart';
 import 'package:streambeats/src/rust/api/plugin/commands.dart';
 import 'package:rxdart/rxdart.dart';
+import 'package:streambeats/services/yt_search/ytm_search_service.dart';
 
 class RelatedSongsManager {
   final BehaviorSubject<List<Track>> relatedSongs =
@@ -132,6 +133,23 @@ class RelatedSongsManager {
 
     _isFetching = true;
     try {
+      final plugin = _pluginId!;
+      if (plugin.endsWith('.ytmusic') || plugin.endsWith('.ytvideo')) {
+        try {
+          final fresh = (await YtmSearchService.instance
+                  .radio(pluginId: plugin, videoId: _referenceLocalId!))
+              .where((t) =>
+                  t.id != _referenceTrackId && _fetchedTrackIds.add(t.id))
+              .toList();
+          if (fresh.isNotEmpty) {
+            relatedSongs.add([...relatedSongs.value, ...fresh]);
+            return; // blok finally di bawah tetap berjalan
+          }
+        } catch (e) {
+          log('Radio native gagal: $e', name: 'RelatedSongsManager');
+        }
+      }
+
       final response = await _pluginService.execute(
         pluginId: _pluginId!,
         request: PluginRequest.contentResolver(

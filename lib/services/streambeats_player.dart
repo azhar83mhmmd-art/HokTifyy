@@ -20,6 +20,7 @@ import 'package:streambeats/services/player/queue_manager.dart';
 import 'package:streambeats/services/player/related_songs_manager.dart';
 import 'package:streambeats/services/player/recently_played_tracker.dart';
 import 'package:streambeats/services/stats/listening_tracker.dart';
+import 'package:streambeats/services/streak/streak_service.dart';
 import 'package:streambeats/services/plugin/plugin_service.dart';
 import 'package:streambeats/services/meta_resolver/smart_track_replacement_service.dart';
 import 'package:streambeats/services/discord_service.dart';
@@ -315,6 +316,9 @@ class StreamBeatsMusicPlayer extends BaseAudioHandler
       engine,
       () => _queueManager.currentTrack,
     );
+
+    // Streak harian (WIB): menghitung lama mendengarkan per hari.
+    StreakService.instance.attach(engine.playingStream);
 
     SupabasePartyService.onTrackPlay = (track) {
       if (SupabasePartyService.currentRole == PartyRole.guest) {

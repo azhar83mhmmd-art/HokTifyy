@@ -47,13 +47,29 @@ class MorphBar extends StatefulWidget {
 class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
   late final AnimationController _t; // 0 expanded .. 1 collapsed (boleh overshoot)
   late final AnimationController _presence; // island muncul / hilang
+  late final AnimationController _lens; // posisi lensa (indeks tab, pecahan)
   MiniPlayerState? _lastVisible;
+  int _lastBranch = 0;
+  bool _draggingLens = false;
 
   static const _spring = SpringDescription(
     mass: 1,
     stiffness: 300,
     damping: 21,
   );
+
+  // Lensa sedikit underdamped: meluncur lalu mengendap seperti tetesan cair.
+  static const _lensSpring = SpringDescription(
+    mass: 1,
+    stiffness: 240,
+    damping: 18,
+  );
+
+  // Urutan tab di navbar -> indeks cabang router
+  // (0 Beranda, 2 Cari, 1 Pustaka, 3 Kamu/Statistik).
+  static const List<int> _tabBranches = [0, 2, 1, 3];
+
+  int _tabOfBranch(int branch) => _tabBranches.indexOf(branch);
 
   @override
   void initState() {
@@ -69,6 +85,11 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
       value: visible.isVisible ? 1 : 0,
     );
     if (visible.isVisible) _lastVisible = visible;
+    _lastBranch = widget.navigationShell.currentIndex;
+    _lens = AnimationController.unbounded(
+      vsync: this,
+      value: math.max(0, _tabOfBranch(_lastBranch)).toDouble(),
+    );
     widget.collapsed.addListener(_onCollapsedChanged);
   }
 
@@ -79,6 +100,17 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
       oldWidget.collapsed.removeListener(_onCollapsedChanged);
       widget.collapsed.addListener(_onCollapsedChanged);
     }
+    final branch = widget.navigationShell.currentIndex;
+    if (branch != _lastBranch) {
+      _lastBranch = branch;
+      final tab = _tabOfBranch(branch);
+      if (tab >= 0 && !_draggingLens) _moveLensTo(tab.toDouble());
+    }
+  }
+
+  void _moveLensTo(double target) {
+    _lens.animateWith(
+        SpringSimulation(_lensSpring, _lens.value, target, _lens.velocity));
   }
 
   @override
@@ -86,6 +118,7 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
     widget.collapsed.removeListener(_onCollapsedChanged);
     _t.dispose();
     _presence.dispose();
+    _lens.dispose();
     super.dispose();
   }
 
@@ -115,7 +148,7 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
             child: LayoutBuilder(
               builder: (context, c) => RepaintBoundary(
                 child: AnimatedBuilder(
-                  animation: Listenable.merge([_t, _presence]),
+                  animation: Listenable.merge([_t, _presence, _lens]),
                   builder: (context, _) =>
                       _buildBar(context, c.maxWidth, state),
                 ),
@@ -142,13 +175,21 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
     final tint = Color.lerp(
         Default_Theme.surfaceColor, Default_Theme.themeColor, 0.35)!;
 
+    final isId = Localizations.localeOf(context).languageCode == 'id';
+    // Urutan & nama mengikuti desain: Beranda, Cari, Pustaka, Kamu.
     final items = <(IconData, IconData, String)>[
       (MingCute.home_4_line, MingCute.home_4_fill, l10n.navHome),
-      (MingCute.book_5_line, MingCute.book_5_fill, l10n.navLibrary),
       (MingCute.search_2_line, MingCute.search_2_fill, l10n.navSearch),
-      (kStatsIcon, kStatsIconFilled, l10n.navStats),
-      (MingCute.folder_download_line, MingCute.folder_download_fill,
-          l10n.navOffline),
+      (
+        MingCute.music_2_line,
+        MingCute.music_2_fill,
+        isId ? 'Pustaka' : l10n.navLibrary
+      ),
+      (
+        MingCute.user_3_line,
+        MingCute.user_3_fill,
+        isId ? 'Kamu' : 'You'
+      ),
     ];
 
     final nav = geo.nav;
@@ -167,7 +208,12 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
             right: 0,
             bottom: 0,
             height: _Geo.fullH,
-            child: Transform(
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onHorizontalDragStart: (d) => _dragStart(d, barW),
+              onHorizontalDragUpdate: (d) => _dragUpdate(d, barW),
+              onHorizontalDragEnd: (d) => _dragEnd(d, barW),
+              child: Transform(
               alignment: Alignment.bottomCenter,
               transform: Matrix4.diagonal3Values(
                   1 + stretch, 1 - stretch * 0.8, 1),
@@ -216,15 +262,21 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
                       geo: geo,
                       index: i,
                       tc: tc,
-                      selected: shell.currentIndex == i,
+                      selected: _tabBranches[i] == shell.currentIndex,
+                      count: items.length,
+                      branch: _tabBranches[i],
                       icon: items[i].$1,
                       activeIcon: items[i].$2,
                       label: items[i].$3,
                       navRect: nav,
                       barW: barW,
                     ),
+
+                  // Lensa liquid glass di atas ikon (memperbesar yang di bawahnya).
+                  if (tc < 0.6) _buildLens(nav, barW, items.length, tc, items),
                 ],
               ),
+            ),
             ),
           ),
         ],
@@ -232,11 +284,138 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
     );
   }
 
+  /// Lensa kaca di ATAS ikon: memperbesar ikon + label yang ada di bawahnya
+  /// (seperti lensa iOS), dengan pinggiran spektrum dan efek squash & stretch.
+  Widget _buildLens(
+    Rect nav,
+    double barW,
+    int count,
+    double tc,
+    List<(IconData, IconData, String)> items,
+  ) {
+    final fade = 1.0 - _smooth(0.0, 0.5, tc);
+    if (fade <= 0.01) return const SizedBox.shrink();
+    const inset = 4.0;
+    final tabW = barW / count;
+    final pos = _lens.value.clamp(-0.4, count - 0.6).toDouble();
+    final speed = _lens.velocity.abs();
+    final stretch = (speed * 18).clamp(0.0, 30.0).toDouble();
+    final squash = (speed * 0.012).clamp(0.0, 0.07).toDouble();
+    final w = tabW - 10 + stretch;
+    final cx = tabW * (pos + 0.5);
+    final h = nav.height - inset * 2;
+    final left = cx - w / 2;
+    final itemW = math.min(tabW, 96.0);
+
+    Widget glyphRow() => SizedBox(
+          width: barW,
+          height: nav.height,
+          child: Stack(
+            children: [
+              for (var i = 0; i < count; i++)
+                Positioned(
+                  left: tabW * (i + 0.5) - itemW / 2,
+                  top: 0,
+                  width: itemW,
+                  height: nav.height,
+                  child: _NavGlyph(
+                    selected: true,
+                    icon: items[i].$2,
+                    label: items[i].$3,
+                    collapse: 0,
+                    labelFade: 1,
+                  ),
+                ),
+            ],
+          ),
+        );
+
+    Widget magnified(Widget row, {Offset shift = Offset.zero}) => Positioned(
+          left: -left + shift.dx,
+          top: -inset + shift.dy,
+          width: barW,
+          height: nav.height,
+          child: Transform.scale(
+            scale: 1.1,
+            origin: Offset(left + w / 2, inset + h / 2),
+            child: row,
+          ),
+        );
+
+    Widget tinted(Color c) => ColorFiltered(
+          colorFilter: ColorFilter.mode(c, BlendMode.srcIn),
+          child: glyphRow(),
+        );
+
+    return Positioned(
+      left: left,
+      top: nav.top + inset,
+      width: w,
+      height: h,
+      child: IgnorePointer(
+        child: Opacity(
+          opacity: fade,
+          child: Transform.scale(
+            scaleY: 1 - squash,
+            child: _GlassLens(
+              pressed: _draggingLens,
+              child: Stack(
+                clipBehavior: Clip.hardEdge,
+                children: [
+                  // Pinggiran warna (aberasi kromatik) di kiri/kanan huruf.
+                  magnified(tinted(const Color(0x9900E5FF)),
+                      shift: const Offset(-1.6, 0)),
+                  magnified(tinted(const Color(0x99FF4DD8)),
+                      shift: const Offset(1.6, 0)),
+                  magnified(glyphRow()),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _dragStart(DragStartDetails d, double barW) {
+    // Hanya aktif saat navbar terbuka dan sentuhan di area navbar.
+    if (widget.collapsed.value) return;
+    if (d.localPosition.dy < _Geo.fullH - _Geo.navH) return;
+    _draggingLens = true;
+    _lens.stop();
+    setState(() {});
+  }
+
+  void _dragUpdate(DragUpdateDetails d, double barW) {
+    if (!_draggingLens) return;
+    final n = _tabBranches.length;
+    final before = _lens.value.round();
+    final v = _lens.value + d.delta.dx / (barW / n);
+    _lens.value = v.clamp(0.0, n - 1.0).toDouble();
+    if (_lens.value.round() != before) HapticFeedback.selectionClick();
+  }
+
+  void _dragEnd(DragEndDetails d, double barW) {
+    if (!_draggingLens) return;
+    final n = _tabBranches.length;
+    final fling = d.velocity.pixelsPerSecond.dx / (barW / n) * 0.12;
+    final target = (_lens.value + fling).round().clamp(0, n - 1);
+    setState(() => _draggingLens = false);
+    _moveLensTo(target.toDouble());
+    final branch = _tabBranches[target];
+    if (branch != widget.navigationShell.currentIndex) {
+      HapticFeedback.selectionClick();
+      widget.navigationShell.goBranch(branch);
+    }
+  }
+
   Widget _buildNavItem({
     required _Geo geo,
     required int index,
     required double tc,
     required bool selected,
+    required int count,
+    required int branch,
     required IconData icon,
     required IconData activeIcon,
     required String label,
@@ -244,18 +423,23 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
     required double barW,
   }) {
     final isHome = index == 0;
-    final expCx = barW * (index + 0.5) / 5;
+    final expCx = barW * (index + 0.5) / count;
     final pull = Curves.easeInOutCubic.transform(tc);
     final cx = navRect.center.dx + (expCx - barW / 2) * (1 - pull);
 
-    final fade = isHome ? 1.0 : 1.0 - _smooth(0.0, 0.55, tc);
+    final near = (1 - (_lens.value - index).abs() * 1.6)
+            .clamp(0.0, 1.0)
+            .toDouble() *
+        (1 - _smooth(0.0, 0.5, tc));
+    final fade = (isHome ? 1.0 : 1.0 - _smooth(0.0, 0.55, tc)) *
+        (1 - 0.94 * near);
     final scale = isHome ? 1.0 : ui.lerpDouble(1.0, 0.5, _smooth(0, 0.6, tc))!;
     final collapsedEnough = tc > 0.5;
 
     return Positioned(
-      left: cx - 36,
+      left: cx - math.min(barW / count, 96) / 2,
       top: navRect.top,
-      width: 72,
+      width: math.min(barW / count, 96),
       height: navRect.height,
       child: IgnorePointer(
         ignoring: !isHome && collapsedEnough,
@@ -270,8 +454,8 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
                   widget.collapsed.value = false;
                 }
                 widget.navigationShell.goBranch(
-                  index,
-                  initialLocation: index == widget.navigationShell.currentIndex,
+                  branch,
+                  initialLocation: branch == widget.navigationShell.currentIndex,
                 );
               },
               child: _NavGlyph(
@@ -484,6 +668,135 @@ class _GlassPainter extends CustomPainter {
 }
 
 // ---------------------------------------------------------------------------
+// Lensa liquid glass (indikator tab aktif)
+// ---------------------------------------------------------------------------
+class _GlassLens extends StatelessWidget {
+  const _GlassLens({required this.pressed, this.child});
+  final bool pressed;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedScale(
+      scale: pressed ? 1.08 : 1.0,
+      duration: const Duration(milliseconds: 160),
+      curve: Curves.easeOutBack,
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final r = c.maxHeight / 2;
+          return DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(r),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFFB9A4FF)
+                      .withValues(alpha: pressed ? 0.42 : 0.22),
+                  blurRadius: pressed ? 24 : 16,
+                  spreadRadius: pressed ? 1 : 0,
+                ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(r),
+              child: BackdropFilter(
+                filter: ui.ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+                child: CustomPaint(
+                  size: Size(c.maxWidth, c.maxHeight),
+                  painter: _LensPainter(radius: r, pressed: pressed),
+                  child: child,
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Badan kaca bening + tepi berpendar spektrum (cyan / magenta / kuning) di
+/// atas & bawah, mirip lensa pada referensi, dengan sorot spekular tipis.
+class _LensPainter extends CustomPainter {
+  _LensPainter({required this.radius, required this.pressed});
+  final double radius;
+  final bool pressed;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
+    final rect = Offset.zero & size;
+    final rr = RRect.fromRectAndRadius(rect, Radius.circular(radius));
+
+    // Badan: lebih terang di tengah, gelap halus di tepi.
+    canvas.drawRRect(
+      rr,
+      Paint()
+        ..shader = RadialGradient(
+          center: Alignment.center,
+          radius: 1.0,
+          colors: [
+            Colors.white.withValues(alpha: pressed ? 0.30 : 0.22),
+            Colors.white.withValues(alpha: pressed ? 0.16 : 0.10),
+          ],
+        ).createShader(rect),
+    );
+
+    canvas.save();
+    canvas.clipRRect(rr);
+
+    // Tepi atas & bawah: spektrum refraksi.
+    final spectrum = [
+      const Color(0xFF7DE8FF).withValues(alpha: 0.75),
+      const Color(0xFFFF8AE6).withValues(alpha: 0.60),
+      const Color(0xFFFFF29A).withValues(alpha: 0.65),
+      const Color(0xFF8AA6FF).withValues(alpha: 0.70),
+    ];
+    final edge = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.2)
+      ..shader = LinearGradient(colors: spectrum).createShader(rect);
+    canvas.drawRRect(rr.deflate(1.5), edge);
+
+    // Bayangan dalam lembut supaya bentuk cembung terbaca.
+    canvas.drawRRect(
+      rr,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 10
+        ..color = Colors.black.withValues(alpha: 0.10)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
+    );
+
+    // Sorot spekular di bagian atas.
+    final hl = Rect.fromLTWH(size.width * 0.18, 2.5, size.width * 0.64, 2.2);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(hl, const Radius.circular(2)),
+      Paint()
+        ..shader = LinearGradient(colors: [
+          Colors.white.withValues(alpha: 0.0),
+          Colors.white.withValues(alpha: 0.75),
+          Colors.white.withValues(alpha: 0.0),
+        ]).createShader(hl),
+    );
+    canvas.restore();
+
+    // Bingkai tipis.
+    canvas.drawRRect(
+      rr.deflate(0.6),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.1
+        ..color = Colors.white.withValues(alpha: 0.42),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _LensPainter old) =>
+      old.radius != radius || old.pressed != pressed;
+}
+
+// ---------------------------------------------------------------------------
 // Ikon navigasi
 // ---------------------------------------------------------------------------
 class _NavGlyph extends StatelessWidget {
@@ -519,7 +832,7 @@ class _NavGlyph extends StatelessWidget {
             children: [
               AnimatedOpacity(
                 duration: const Duration(milliseconds: 220),
-                opacity: selected ? 1 : 0,
+                opacity: selected ? collapse.clamp(0.0, 1.0).toDouble() : 0,
                 child: Container(
                   width: w,
                   height: h,
