@@ -639,7 +639,7 @@ class _EditorialHeroMasthead extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: const Color(0xFF111111),
+        color: const Color(0xFF111215),
         borderRadius: BorderRadius.circular(6),
         boxShadow: [
           BoxShadow(

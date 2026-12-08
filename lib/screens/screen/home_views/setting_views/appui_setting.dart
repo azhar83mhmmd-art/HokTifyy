@@ -16,6 +16,8 @@ import 'package:streambeats/l10n/app_localizations.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
 import 'package:streambeats/services/db/dao/settings_dao.dart';
 import 'package:streambeats/services/db/db_provider.dart';
+import 'package:streambeats/services/app_icon_service.dart';
+import 'package:streambeats/screens/widgets/app_icon_picker.dart';
 
 class AppUISettings extends StatefulWidget {
   const AppUISettings({super.key});
@@ -105,6 +107,24 @@ class _AppUISettingsState extends State<AppUISettings> {
             physics: const BouncingScrollPhysics(),
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
             children: [
+              if (AppIconService.supported) ...[
+                const SettingSectionHeader(label: 'Ikon aplikasi'),
+                SettingCard(
+                  children: [
+                    SettingNavTile(
+                      icon: MingCute.palette_line,
+                      title: 'Gaya ikon aplikasi',
+                      subtitle: 'Pilih dari 25 gaya ikon peluncur',
+                      onTap: () async {
+                        final cur = await AppIconService.current();
+                        if (!context.mounted) return;
+                        await showAppIconPicker(context, cur);
+                      },
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 24),
+              ],
               SettingSectionHeader(label: l10n.settingsHomeScreen),
               SettingCard(
                 children: [

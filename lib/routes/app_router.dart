@@ -1,3 +1,4 @@
+import 'package:streambeats/screens/screen/home_views/setting_view.dart';
 import 'package:streambeats/core/constants/route_paths.dart';
 import 'package:streambeats/screens/widgets/global_footer.dart';
 import 'package:flutter/material.dart';
@@ -29,6 +30,12 @@ class AppRouter {
         parentNavigatorKey: globalRouterKey,
         name: RoutePaths.addToPlaylistScreen,
         builder: (context, state) => const AddToPlaylistScreen(),
+      ),
+      GoRoute(
+        path: '/Stats',
+        parentNavigatorKey: globalRouterKey,
+        name: RoutePaths.statsScreen,
+        builder: (context, state) => const StatsScreen(),
       ),
       GoRoute(
         path: '/Profile',
@@ -130,9 +137,9 @@ class AppRouter {
             ]),
             StatefulShellBranch(routes: [
               GoRoute(
-                name: RoutePaths.statsScreen,
-                path: '/Stats',
-                builder: (context, state) => const StatsScreen(),
+                name: RoutePaths.settingsScreen,
+                path: '/Settings',
+                builder: (context, state) => const SettingsView(),
               ),
             ]),
             StatefulShellBranch(routes: [

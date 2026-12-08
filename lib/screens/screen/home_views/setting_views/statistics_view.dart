@@ -58,7 +58,7 @@ class StatisticsView extends StatelessWidget {
                             'Total Diputar',
                             '${historyTracks.length}',
                             MingCute.music_2_line,
-                            const Color(0xFF9C27B0),
+                            const Color(0xFF34D399),
                           ),
                           _buildStatCard(
                             context,
@@ -137,7 +137,7 @@ class StatisticsView extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFF161618),
+        color: const Color(0xFF17181D),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: Colors.white.withValues(alpha: 0.05),
@@ -180,7 +180,7 @@ class StatisticsView extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(vertical: 24),
       decoration: BoxDecoration(
-        color: const Color(0xFF161618),
+        color: const Color(0xFF17181D),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Center(
@@ -208,7 +208,7 @@ class StatisticsView extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF161618),
+        color: const Color(0xFF17181D),
         borderRadius: BorderRadius.circular(16),
       ),
       child: ListView.separated(
@@ -216,7 +216,7 @@ class StatisticsView extends StatelessWidget {
         physics: const NeverScrollableScrollPhysics(),
         itemCount: topKeys.length,
         separatorBuilder: (c, i) => const Divider(
-          color: Color(0xFF222225),
+          color: Color(0xFF202127),
           height: 1,
           indent: 16,
           endIndent: 16,
@@ -298,7 +298,7 @@ class StatisticsView extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFF161618),
+              color: const Color(0xFF17181D),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Column(
@@ -323,7 +323,7 @@ class StatisticsView extends StatelessWidget {
                   child: LinearProgressIndicator(
                     value: ratio,
                     backgroundColor: Colors.white.withValues(alpha: 0.05),
-                    valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF9C27B0)),
+                    valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF34D399)),
                     minHeight: 6,
                   ),
                 ),

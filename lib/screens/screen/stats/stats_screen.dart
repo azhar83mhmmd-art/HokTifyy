@@ -264,6 +264,15 @@ class _Header extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 14, 16, 0),
       child: Row(
         children: [
+          if (Navigator.of(context).canPop())
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: IconButton(
+                tooltip: 'Kembali',
+                onPressed: () => Navigator.of(context).maybePop(),
+                icon: const Icon(Icons.arrow_back_rounded),
+              ),
+            ),
           const Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

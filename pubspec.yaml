@@ -130,6 +130,7 @@ flutter:
     - assets/icons/loading.gif
     - assets/repositories.json
     - assets/vibes/
+    - assets/app_icons/
     
   fonts:
     - family: Inter

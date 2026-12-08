@@ -101,11 +101,11 @@ class ChartWidget extends StatelessWidget {
                     width: 44,
                     height: 44,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFCFBCFF),
+                      color: Color(0xFFB7F7D2),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(MingCute.play_fill,
-                        size: 22, color: Color(0xFF2E1A66)),
+                        size: 22, color: Color(0xFF06281D)),
                   ),
                 ),
               ],

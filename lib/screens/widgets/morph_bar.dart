@@ -1,3 +1,4 @@
+import 'package:streambeats/screens/screen/player_screen.dart' show PlayerLikeButton;
 import 'package:streambeats/core/widgets/stats_icon.dart';
 import 'dart:math' as math;
 import 'dart:ui' as ui show ImageFilter, lerpDouble;
@@ -66,7 +67,7 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
   );
 
   // Urutan tab di navbar -> indeks cabang router
-  // (0 Beranda, 2 Cari, 1 Pustaka, 3 Kamu/Statistik).
+  // (0 Beranda, 2 Cari, 1 Pustaka, 3 Pengaturan).
   static const List<int> _tabBranches = [0, 2, 1, 3];
 
   int _tabOfBranch(int branch) => _tabBranches.indexOf(branch);
@@ -176,7 +177,7 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
         Default_Theme.surfaceColor, Default_Theme.themeColor, 0.35)!;
 
     final isId = Localizations.localeOf(context).languageCode == 'id';
-    // Urutan & nama mengikuti desain: Beranda, Cari, Pustaka, Kamu.
+    // Urutan & nama mengikuti desain: Beranda, Cari, Pustaka, Pengaturan.
     final items = <(IconData, IconData, String)>[
       (MingCute.home_4_line, MingCute.home_4_fill, l10n.navHome),
       (MingCute.search_2_line, MingCute.search_2_fill, l10n.navSearch),
@@ -186,9 +187,9 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
         isId ? 'Pustaka' : l10n.navLibrary
       ),
       (
-        MingCute.user_3_line,
-        MingCute.user_3_fill,
-        isId ? 'Kamu' : 'You'
+        MingCute.settings_6_line,
+        MingCute.settings_6_fill,
+        isId ? 'Pengaturan' : 'Settings'
       ),
     ];
 
@@ -1054,6 +1055,19 @@ class _IslandState extends State<_Island> with SingleTickerProviderStateMixin {
                               ),
                             ),
                           ],
+                        ),
+                      ),
+                    ),
+                    ClipRect(
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        widthFactor: (1 - extra).clamp(0.0, 1.0).toDouble(),
+                        child: Opacity(
+                          opacity: (1 - extra).clamp(0.0, 1.0).toDouble(),
+                          child: IgnorePointer(
+                            ignoring: (1 - extra) < 0.5,
+                            child: const PlayerLikeButton(),
+                          ),
                         ),
                       ),
                     ),

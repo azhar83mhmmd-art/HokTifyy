@@ -17,5 +17,6 @@ class RoutePaths {
   static const String chartScreen = "ChartScreen";
   static const String localMusicScreen = "LocalMusic";
   static const String statsScreen = "Stats";
+  static const String settingsScreen = "Settings";
   static const String profileScreen = "Profile";
 }

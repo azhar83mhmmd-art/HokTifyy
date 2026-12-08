@@ -123,7 +123,15 @@ class _GlobalFooterState extends State<GlobalFooter> {
             drawer: HomeSidebarDrawer(navigationShell: navigationShell),
             // Mobile: konten meluncur di belakang kaca MorphBar.
             extendBody: isMobile,
-            body: NotificationListener<ScrollNotification>(
+            body: DecoratedBox(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment(0, -0.1),
+                  colors: [Color(0xFF14241D), Default_Theme.themeColor],
+                ),
+              ),
+              child: NotificationListener<ScrollNotification>(
               onNotification: _onScroll,
               child: isMobile
                   ? _AnimatedPageView(navigationShell: navigationShell)
@@ -140,6 +148,7 @@ class _GlobalFooterState extends State<GlobalFooter> {
                         ),
                       ],
                     ),
+            ),
             ),
             bottomNavigationBar: isMobile
                 ? MorphBar(
@@ -268,8 +277,10 @@ class VerticalNavBar extends StatelessWidget {
             icon: const Icon(MingCute.search_2_fill),
             label: Text(l10n.navSearch)),
         NavigationRailDestination(
-            icon: const NavIcon(kStatsIconFilled),
-            label: Text(l10n.navStats)),
+            icon: const Icon(MingCute.settings_6_fill),
+            label: Text(Localizations.localeOf(context).languageCode == 'id'
+                ? 'Pengaturan'
+                : 'Settings')),
         NavigationRailDestination(
             icon: const Icon(MingCute.folder_download_fill),
             label: Text(l10n.navOffline)),
@@ -301,7 +312,13 @@ class HorizontalNavBar extends StatelessWidget {
       (MingCute.home_4_line, MingCute.home_4_fill, l10n.navHome),
       (MingCute.book_5_line, MingCute.book_5_fill, l10n.navLibrary),
       (MingCute.search_2_line, MingCute.search_2_fill, l10n.navSearch),
-      (kStatsIcon, kStatsIconFilled, l10n.navStats),
+      (
+        MingCute.settings_6_line,
+        MingCute.settings_6_fill,
+        Localizations.localeOf(context).languageCode == 'id'
+            ? 'Pengaturan'
+            : 'Settings'
+      ),
       (MingCute.folder_download_line, MingCute.folder_download_fill,
           l10n.navOffline),
     ];

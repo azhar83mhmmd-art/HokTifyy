@@ -369,7 +369,7 @@ class _AddToPlaylistScreenState extends State<AddToPlaylistScreen> {
                                                       height: 50,
                                                       decoration: BoxDecoration(
                                                         gradient: const LinearGradient(
-                                                          colors: [Color(0xFF7B2FF7), Color(0xFF4A00E0)],
+                                                          colors: [Color(0xFF10B981), Color(0xFF047857)],
                                                           begin: Alignment.topLeft,
                                                           end: Alignment.bottomRight,
                                                         ),

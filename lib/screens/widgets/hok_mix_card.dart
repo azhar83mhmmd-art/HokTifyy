@@ -236,7 +236,7 @@ class _MixButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = filled ? const Color(0xFF2E1A66) : Colors.white;
+    final fg = filled ? const Color(0xFF06281D) : Colors.white;
     return Material(
       color: filled
           ? Default_Theme.accentColor2

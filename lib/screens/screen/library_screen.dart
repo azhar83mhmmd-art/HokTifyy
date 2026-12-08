@@ -96,7 +96,7 @@ class _LibraryScreenViewState extends State<_LibraryScreenView> {
   void _showSharedPlaylistOpts(BuildContext context, String code, String title) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF1C1C1E),
+      backgroundColor: const Color(0xFF17181D),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
@@ -166,7 +166,7 @@ class _LibraryScreenViewState extends State<_LibraryScreenView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Default_Theme.themeColor,
+      backgroundColor: Colors.transparent,
       body: SafeArea(
         child: BlocBuilder<LibraryItemsCubit, LibraryItemsState>(
           builder: (context, itemsState) {
@@ -380,7 +380,7 @@ SliverToBoxAdapter(child: SizedBox(height: 96)),
                               height: 48,
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
-                                  colors: [Color(0xFF7B2FF7), Color(0xFF4A00E0)],
+                                  colors: [Color(0xFF10B981), Color(0xFF047857)],
                                   begin: Alignment.topLeft,
                                   end: Alignment.bottomRight,
                                 ),

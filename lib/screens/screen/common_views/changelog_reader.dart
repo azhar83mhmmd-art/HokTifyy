@@ -490,7 +490,7 @@ class _VersionCardState extends State<VersionCard> {
     final bool showCurrentBadge =
         installedNorm != null && installedNorm == thisNorm && !showLatestBadge;
 
-    const normalColor = Color(0xFF1C1C1E);
+    const normalColor = Color(0xFF17181D);
     const highlightedColor = Color(0xFF2C2C2E);
 
     final Widget latestMarker = showLatestBadge

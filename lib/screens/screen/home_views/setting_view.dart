@@ -1,4 +1,5 @@
 import 'package:streambeats/routes/app_router.dart';
+import 'package:streambeats/core/constants/route_paths.dart';
 import 'package:go_router/go_router.dart';
 import 'package:streambeats/services/supabase_auth_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -24,33 +25,75 @@ class SettingsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isId = Localizations.localeOf(context).languageCode == 'id';
+    final canPop = Navigator.of(context).canPop();
+    final media = MediaQuery.of(context);
+    // Sebagai tab, konten meluncur di belakang MorphBar: beri ruang bawah.
+    final bottomSpace = media.padding.bottom + (canPop ? 32 : 168);
+
     return Scaffold(
       backgroundColor: Default_Theme.themeColor,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        surfaceTintColor: Colors.transparent,
-        centerTitle: true,
-        iconTheme: const IconThemeData(color: Default_Theme.primaryColor1),
-        title: Text(
-          AppLocalizations.of(context)!.settingsTitle,
-          style: const TextStyle(
-            color: Default_Theme.primaryColor1,
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
-            letterSpacing: -0.5,
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.center,
+            colors: [Color(0xFF14241D), Default_Theme.themeColor],
           ),
         ),
-      ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-              maxWidth: 640), // Desktop & tablet responsive
-          child: ListView(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-            children: [
-              _ProfileSection(),
-              const SizedBox(height: 16),
+        child: SafeArea(
+          bottom: false,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
+              child: ListView(
+                physics: const BouncingScrollPhysics(
+                    parent: AlwaysScrollableScrollPhysics()),
+                padding: EdgeInsets.fromLTRB(16, 8, 16, bottomSpace),
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(4, 12, 4, 20),
+                    child: Row(
+                      children: [
+                        if (canPop)
+                          Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: IconButton(
+                              tooltip: isId ? 'Kembali' : 'Back',
+                              onPressed: () => Navigator.of(context).maybePop(),
+                              icon: const Icon(Icons.arrow_back_rounded),
+                            ),
+                          ),
+                        Expanded(
+                          child: Text(
+                            AppLocalizations.of(context)!.settingsTitle,
+                            style: const TextStyle(
+                              color: Default_Theme.primaryColor1,
+                              fontSize: 34,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -1,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  _ProfileSection(),
+                  const SizedBox(height: 16),
+                  _SettingsSection(
+                    children: [
+                      _SettingsTile(
+                        title: isId ? 'Statistik dan Peringkat' : 'Stats & Leaderboard',
+                        subtitle: isId
+                            ? 'Papan peringkat pendengar terbaik'
+                            : 'The most dedicated listeners',
+                        icon: MingCute.chart_bar_fill,
+                        iconColor: Default_Theme.accentColor2,
+                        isHighlightIcon: true,
+                        onTap: () => context.pushNamed(RoutePaths.statsScreen),
+                      ),
+                    ],
+                  ),
 
               _SettingsSection(
                 children: [
@@ -165,8 +208,9 @@ class SettingsView extends StatelessWidget {
                 ],
               ),
 
-              const SizedBox(height: 32), // Bottom padding
-            ],
+                ],
+              ),
+            ),
           ),
         ),
       ),
@@ -190,11 +234,11 @@ class _SettingsSection extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 24),
       decoration: BoxDecoration(
-        color: Default_Theme.primaryColor1.withValues(alpha: 0.02),
-        borderRadius: BorderRadius.circular(20),
+        color: Default_Theme.surfaceColor.withValues(alpha: 0.92),
+        borderRadius: BorderRadius.circular(24),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(24),
         child: Material(
           color: Colors
               .transparent, // Required to let the InkWell splash render correctly inside

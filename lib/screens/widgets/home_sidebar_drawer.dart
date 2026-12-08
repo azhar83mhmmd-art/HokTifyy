@@ -40,7 +40,7 @@ class HomeSidebarDrawer extends StatelessWidget {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
-          backgroundColor: const Color(0xFF161618),
+          backgroundColor: const Color(0xFF17181D),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
           title: const Text(
             'Kirim Umpan Balik',
@@ -78,7 +78,7 @@ class HomeSidebarDrawer extends StatelessWidget {
                   hintText: 'Nama Anda (opsional)',
                   hintStyle: const TextStyle(color: Colors.grey),
                   filled: true,
-                  fillColor: const Color(0xFF222225),
+                  fillColor: const Color(0xFF202127),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                     borderSide: BorderSide.none,
@@ -95,7 +95,7 @@ class HomeSidebarDrawer extends StatelessWidget {
                   hintText: 'Tulis saran, kritik atau laporkan bug...',
                   hintStyle: const TextStyle(color: Colors.grey),
                   filled: true,
-                  fillColor: const Color(0xFF222225),
+                  fillColor: const Color(0xFF202127),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                     borderSide: BorderSide.none,
@@ -126,7 +126,7 @@ class HomeSidebarDrawer extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF161618),
+        backgroundColor: const Color(0xFF17181D),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Text(
           'Pusat Bantuan',
@@ -184,7 +184,7 @@ class HomeSidebarDrawer extends StatelessWidget {
   void _shareApp(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0F0F11),
+      backgroundColor: const Color(0xFF0C0D10),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
@@ -324,8 +324,12 @@ class HomeSidebarDrawer extends StatelessWidget {
                     },
                   ),
                   _buildDrawerItem(
-                    label: l10n.navStats,
-                    icon: currentIdx == 3 ? kStatsIconFilled : kStatsIcon,
+                    label: Localizations.localeOf(context).languageCode == 'id'
+                        ? 'Pengaturan'
+                        : 'Settings',
+                    icon: currentIdx == 3
+                        ? MingCute.settings_6_fill
+                        : MingCute.settings_6_line,
                     isSelected: currentIdx == 3,
                     onTap: () {
                       Navigator.pop(context);
@@ -560,7 +564,7 @@ class HomeSidebarDrawer extends StatelessWidget {
                 width: 6,
                 height: 6,
                 decoration: const BoxDecoration(
-                  color: Color(0xFF9C27B0),
+                  color: Color(0xFF34D399),
                   shape: BoxShape.circle,
                 ),
               )
@@ -617,7 +621,7 @@ class ShareBottomSheet extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
       decoration: const BoxDecoration(
-        color: Color(0xFF0F0F11),
+        color: Color(0xFF0C0D10),
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
       child: Column(
@@ -731,7 +735,7 @@ class ShareBottomSheet extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
-              color: const Color(0xFF1A1A1E),
+              color: const Color(0xFF17181D),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
                 color: Colors.white.withValues(alpha: 0.05),
@@ -796,7 +800,7 @@ class ShareBottomSheet extends StatelessWidget {
               width: 50,
               height: 50,
               decoration: BoxDecoration(
-                color: const Color(0xFF1A1A1E),
+                color: const Color(0xFF17181D),
                 shape: BoxShape.circle,
                 border: Border.all(
                   color: Colors.white.withValues(alpha: 0.05),

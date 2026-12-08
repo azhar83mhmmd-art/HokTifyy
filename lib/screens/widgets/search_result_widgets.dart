@@ -211,7 +211,7 @@ class _PillButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = filled ? const Color(0xFF2E1A66) : Colors.white;
+    final fg = filled ? const Color(0xFF06281D) : Colors.white;
     return Material(
       color: filled
           ? Default_Theme.accentColor2
@@ -297,14 +297,14 @@ class SearchSongsHeader extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Icon(MingCute.play_fill,
-                        size: 16, color: Color(0xFF2E1A66)),
+                        size: 16, color: Color(0xFF06281D)),
                     const SizedBox(width: 6),
                     Text(
                       playAllLabel,
                       style: const TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF2E1A66),
+                        color: Color(0xFF06281D),
                       ),
                     ),
                   ],
@@ -528,14 +528,14 @@ class HomeTrackSection extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const Icon(MingCute.play_fill,
-                            size: 15, color: Color(0xFF2E1A66)),
+                            size: 15, color: Color(0xFF06281D)),
                         const SizedBox(width: 6),
                         Text(
                           playAllLabel,
                           style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF2E1A66),
+                            color: Color(0xFF06281D),
                           ),
                         ),
                       ],

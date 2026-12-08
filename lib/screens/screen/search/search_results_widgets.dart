@@ -80,7 +80,7 @@ class _PillButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fg = filled
-        ? const Color(0xFF2E1A66)
+        ? const Color(0xFF06281D)
         : Default_Theme.primaryColor1.withValues(alpha: 0.95);
     return Material(
       color: filled

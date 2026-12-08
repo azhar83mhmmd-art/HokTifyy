@@ -29,8 +29,8 @@ class LegacyMigrationOverlay extends StatefulWidget {
 class _LegacyMigrationOverlayState extends State<LegacyMigrationOverlay>
     with TickerProviderStateMixin {
   static const _maxContentWidth = 500.0;
-  static const _bgBase = Color(0xFF060608); // Ultra deep cinematic dark
-  static const _surfaceCol = Color(0xFF14141A);
+  static const _bgBase = Color(0xFF0A0B0E); // Ultra deep cinematic dark
+  static const _surfaceCol = Color(0xFF16171C);
   static const _errorAccent = Color(0xFFFF4C4C);
   static const _successAccent = Color(0xFFFF2A5F); // StreamBeats Pink/Red
 
@@ -697,7 +697,7 @@ class _StatChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: const Color(0xFF14141A), // Deep surface
+        color: const Color(0xFF16171C), // Deep surface
         borderRadius: BorderRadius.circular(10), // Sleek, less bubbly
         border: Border.all(
           color: Colors.white.withValues(alpha: 0.05),

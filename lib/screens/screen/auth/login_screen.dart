@@ -560,7 +560,7 @@ class _GlowBackground extends StatelessWidget {
     return IgnorePointer(
       child: Stack(
         children: [
-          Positioned(top: -140, left: -120, child: orb(const Color(0xFF7C3AED), 440)),
+          Positioned(top: -140, left: -120, child: orb(const Color(0xFF10B981), 440)),
           Positioned(bottom: -160, right: -140, child: orb(const Color(0xFFC026D3), 460)),
         ],
       ),

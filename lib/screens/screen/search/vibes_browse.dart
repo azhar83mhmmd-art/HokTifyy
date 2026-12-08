@@ -105,7 +105,7 @@ const List<_MoodSpec> _moods = [
   _MoodSpec('Gas Olahraga', 'Workout Boost', 'Workout Gym Phonk EDM',
       Color(0xFFEF4444)),
   _MoodSpec('Nyetir Malam', 'Late Night Drive', 'Synthwave Night Drive Music',
-      Color(0xFF8B5CF6)),
+      Color(0xFF34D399)),
   _MoodSpec('Fokus & Belajar', 'Focus & Study', 'Lo-Fi Study Beats Instrumental',
       Color(0xFF06B6D4)),
 ];

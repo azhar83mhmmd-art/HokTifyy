@@ -175,6 +175,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
         ],
         child: Scaffold(
+          backgroundColor: Colors.transparent,
           body: RefreshIndicator(
             onRefresh: () async {
               final pluginId = _effectiveHomePluginId(

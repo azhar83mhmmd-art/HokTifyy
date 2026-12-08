@@ -1,3 +1,4 @@
+import 'package:streambeats/screens/screen/player_screen.dart' show PlayerLikeButton;
 import 'dart:math';
 import 'dart:ui';
 
@@ -170,7 +171,7 @@ class _MiniPlayerCardState extends State<MiniPlayerCard>
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(24),
             child: SizedBox(
               height: _cardHeight,
               child: Stack(
@@ -194,6 +195,7 @@ class _MiniPlayerCardState extends State<MiniPlayerCard>
                             isPlaying: widget.state.isPlaying,
                           ),
                         ),
+                        const PlayerLikeButton(),
                         if (isDesktop)
                           _ControlButton(
                             icon: FontAwesome.backward_step_solid,
@@ -294,10 +296,10 @@ class _GlassOverlay extends StatelessWidget {
             ],
           ),
           border: Border.all(
-            color: Colors.white.withValues(alpha: 0.06),
-            width: 0.5,
+            color: Colors.white.withValues(alpha: 0.14),
+            width: 1,
           ),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(24),
         ),
       ),
     );

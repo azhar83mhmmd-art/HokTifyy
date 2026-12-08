@@ -71,7 +71,7 @@ class ChartListTile extends StatelessWidget {
                   height: isMobile ? 54 : 64,
                   width: isMobile ? 54 : 64,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF111111),
+                    color: const Color(0xFF111215),
                     borderRadius: BorderRadius.circular(2),
                     border: Border.all(
                       color: Colors.white.withValues(alpha: 0.08),

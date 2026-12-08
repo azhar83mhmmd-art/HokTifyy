@@ -25,7 +25,7 @@ class SharedPlaylistScreen extends StatelessWidget {
 
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF1C1C1E),
+      backgroundColor: const Color(0xFF17181D),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
@@ -142,7 +142,7 @@ class SharedPlaylistScreen extends StatelessWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: const Color(0xFF7B2FF7),
+        backgroundColor: const Color(0xFF10B981),
         onPressed: () => _showAddSongSheet(context),
         child: const Icon(Icons.add_rounded, color: Colors.white, size: 28),
       ),

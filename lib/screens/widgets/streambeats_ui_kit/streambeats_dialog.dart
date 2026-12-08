@@ -45,9 +45,9 @@ Future<T?> showStreamBeatsDialog<T>({
   );
 }
 
-const _kDialogBg = Color(0xFF12101A);
-const _kDialogSurface = Color(0xFF1A1626);
-const _kDialogBorder = Color(0xFF2A2438);
+const _kDialogBg = Color(0xFF111215);
+const _kDialogSurface = Color(0xFF17181D);
+const _kDialogBorder = Color(0x1FFFFFFF);
 
 class StreamBeatsDialogSurface extends StatelessWidget {
   final String title;
@@ -74,14 +74,14 @@ class StreamBeatsDialogSurface extends StatelessWidget {
       backgroundColor: Colors.transparent,
       insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(28),
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
           child: Container(
             constraints: BoxConstraints(maxWidth: maxW),
             decoration: BoxDecoration(
               color: _kDialogBg.withValues(alpha: 0.92),
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(28),
               border: Border.all(color: _kDialogBorder, width: 1),
               boxShadow: [
                 BoxShadow(

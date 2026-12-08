@@ -70,7 +70,7 @@ class _OfflineScreenState extends State<OfflineScreen> {
     final l10n = AppLocalizations.of(context)!;
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Default_Theme.themeColor,
+        backgroundColor: Colors.transparent,
         body: BlocBuilder<DownloaderCubit, DownloaderState>(
           builder: (context, state) {
             if (_searchController.text.isEmpty) {

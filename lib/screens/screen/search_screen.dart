@@ -243,7 +243,7 @@ class _SearchScreenState extends State<SearchScreen> {
           _closeSuggestionPanel();
         },
         child: Scaffold(
-          backgroundColor: Default_Theme.themeColor,
+          backgroundColor: Colors.transparent,
           resizeToAvoidBottomInset: false,
           body: Stack(
             children: [
@@ -477,7 +477,7 @@ class _ScopeButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fg = selected
-        ? const Color(0xFF2E1A66)
+        ? const Color(0xFF06281D)
         : Default_Theme.primaryColor1.withValues(alpha: 0.75);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -757,7 +757,7 @@ class _AestheticFilterChipsSliver extends StatelessWidget {
                       displayName,
                       style: Default_Theme.secondoryTextStyleMedium.copyWith(
                         color: isSelected
-                            ? const Color(0xFF2E1A66)
+                            ? const Color(0xFF06281D)
                             : Default_Theme.primaryColor1
                                 .withValues(alpha: 0.8),
                         fontSize: 13,

@@ -560,7 +560,7 @@ class _SongInfoRow extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         const _DownloadButton(),
-        const _LikeButton(),
+        const PlayerLikeButton(),
       ],
     );
   }
@@ -629,14 +629,14 @@ class _DownloadButtonState extends State<_DownloadButton> {
   }
 }
 
-class _LikeButton extends StatefulWidget {
-  const _LikeButton();
+class PlayerLikeButton extends StatefulWidget {
+  const PlayerLikeButton();
 
   @override
-  State<_LikeButton> createState() => _LikeButtonState();
+  State<PlayerLikeButton> createState() => PlayerLikeButtonState();
 }
 
-class _LikeButtonState extends State<_LikeButton> {
+class PlayerLikeButtonState extends State<PlayerLikeButton> {
   String? _lastTrackId;
   bool _isLiked = false;
   StreamSubscription? _mediaSub;
@@ -859,7 +859,7 @@ class _PlayPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const fg = Color(0xFF2E1A66);
+    const fg = Color(0xFF06281D);
     return BlocBuilder<MiniPlayerCubit, MiniPlayerState>(
       builder: (context, state) {
         Widget icon;

@@ -31,8 +31,8 @@ class PluginBootstrapOverlay extends StatefulWidget {
 class _PluginBootstrapOverlayState extends State<PluginBootstrapOverlay>
     with TickerProviderStateMixin {
   static const _maxContentWidth = 500.0;
-  static const _bgBase = Color(0xFF060608);
-  static const _surfaceCol = Color(0xFF14141A);
+  static const _bgBase = Color(0xFF0A0B0E);
+  static const _surfaceCol = Color(0xFF16171C);
   static const _errorAccent = Color(0xFFFF4C4C);
   static const _successAccent = Color(0xFFFF2A5F);
 

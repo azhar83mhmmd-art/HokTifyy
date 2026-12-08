@@ -11,24 +11,24 @@ class AppTheme {
   static const fontAwesomeSolidFont =
       TextStyle(fontFamily: "FontAwesome-Solids");
 
-  // ---- Palet Vynora (violet, selaras dengan ikon) ----------------------
+  // ---- Palet Vynora (hijau zamrud di atas hitam-charcoal) ----------------------
   static const themeColor = Color(0xFF000000);         // latar utama (tonal gelap, gaya Sonara)
   static const primaryColor1 = Color(0xFFFFFFFF);      // putih (teks utama)
-  static const primaryColor2 = Color(0xFFB9B9C9);      // teks sekunder
-  static const accentColor1 = Color(0xFF8B5CF6);       // violet utama
-  static const accentColor1light = Color(0xFFC4B5FD);  // violet muda
-  static const accentColor2 = Color(0xFFCFBCFF);       // aksen terang (ikon/teks/tombol)
+  static const primaryColor2 = Color(0xFFB4BDB8);      // teks sekunder
+  static const accentColor1 = Color(0xFF34D399);       // zamrud utama
+  static const accentColor1light = Color(0xFFA7F3D0);  // zamrud muda
+  static const accentColor2 = Color(0xFFB7F7D2);       // aksen terang (ikon/teks/tombol)
   // Token tonal Material 3 (Sonara): wadah aktif / pill navigasi
-  static const primaryContainerColor = Color(0xFF4F378B);
-  static const onPrimaryContainerColor = Color(0xFFEADDFF);
+  static const primaryContainerColor = Color(0xFF0E4B38);
+  static const onPrimaryContainerColor = Color(0xFFD3FBE6);
   static const successColor = Color(0xFF5EFF43);
 
   // token tambahan untuk komponen
-  static const surfaceColor = Color(0xFF111115);       // kartu, dialog, sheet
-  static const surfaceHighColor = Color(0xFF1C1C22);   // snackbar, menu, chip
+  static const surfaceColor = Color(0xFF16171C);       // kartu, dialog, sheet
+  static const surfaceHighColor = Color(0xFF202127);   // snackbar, menu, chip
   static const outlineColor = Color(0x14FFFFFF);       // garis tipis
   static const brandGradient = LinearGradient(
-    colors: [Color(0xFF7C3AED), Color(0xFFC084FC)],
+    colors: [Color(0xFF10B981), Color(0xFF6EE7B7)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
@@ -40,7 +40,7 @@ class AppTheme {
       surface: themeColor,
       surfaceContainerHighest: surfaceHighColor,
       outline: outlineColor,
-      onPrimary: Color(0xFF2E1A66), // teks gelap di atas tombol violet terang
+      onPrimary: Color(0xFF06281D), // teks gelap di atas tombol zamrud terang
       onSecondary: Colors.white,
       onSurface: Colors.white,  // Teks putih di atas background hitam
     );
