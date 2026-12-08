@@ -164,7 +164,7 @@ Future<void> main() async {
   // Supabase diisi lewat --dart-define (lihat lib/core/config/app_config.dart).
   // Jika belum diisi, app tetap jalan sebagai pemutar musik lokal.
   if (!AppConfig.supabaseConfigured) {
-    debugPrint('[Vynora] SUPABASE_URL / SUPABASE_ANON_KEY belum diisi - '
+    debugPrint('[Vynora Music] SUPABASE_URL / SUPABASE_ANON_KEY belum diisi - '
         'fitur cloud (login, playlist bersama, party) tidak aktif.');
   }
   await Supabase.initialize(

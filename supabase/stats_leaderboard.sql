@@ -1,5 +1,5 @@
 -- =====================================================================
---  Vynora - Stats Leaderboard, Listening Sessions & Profil
+--  Vynora Music - Stats Leaderboard, Listening Sessions & Profil
 --  Jalankan SELURUH isi file ini di: Supabase Dashboard -> SQL Editor -> Run
 --  Jalankan SETELAH supabase/schema.sql. Aman dijalankan ulang (idempotent).
 --

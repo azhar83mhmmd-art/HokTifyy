@@ -505,36 +505,38 @@ class _NavGlyph extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Gelembung kaca aktif: melingkupi ikon + label (seperti navbar Vynora),
-    // lalu mengecil menjadi lingkaran saat bar collapse.
-    final bw = ui.lerpDouble(68, 44, collapse)!;
-    final bh = ui.lerpDouble(52, 44, collapse)!;
-    final bubbleDy = ui.lerpDouble(2, 0, _smooth(0, 0.6, collapse))!;
+    final w = ui.lerpDouble(60, 44, collapse)!;
+    final h = ui.lerpDouble(32, 44, collapse)!;
     final dy = ui.lerpDouble(-9, 0, _smooth(0, 0.6, collapse))!;
 
     return Stack(
       alignment: Alignment.center,
       children: [
         Transform.translate(
-          offset: Offset(0, bubbleDy),
-          child: AnimatedOpacity(
-            duration: const Duration(milliseconds: 240),
-            curve: Curves.easeOut,
-            opacity: selected ? 1 : 0,
-            child: AnimatedScale(
-              duration: const Duration(milliseconds: 320),
-              curve: Curves.easeOutBack,
-              scale: selected ? 1 : 0.78,
-              child: _LensBubble(width: bw, height: bh),
-            ),
-          ),
-        ),
-        Transform.translate(
           offset: Offset(0, dy),
-          child: NavIcon(
-            icon,
-            size: 22,
-            color: selected ? Colors.white : Colors.white.withValues(alpha: 0.60),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              AnimatedOpacity(
+                duration: const Duration(milliseconds: 220),
+                opacity: selected ? 1 : 0,
+                child: Container(
+                  width: w,
+                  height: h,
+                  decoration: BoxDecoration(
+                    color: Default_Theme.accentColor2.withValues(alpha: 0.22),
+                    borderRadius: BorderRadius.circular(h / 2),
+                  ),
+                ),
+              ),
+              NavIcon(
+                icon,
+                size: 22,
+                color: selected
+                    ? Colors.white
+                    : Colors.white.withValues(alpha: 0.60),
+              ),
+            ],
           ),
         ),
         if (labelFade > 0.01)
@@ -558,70 +560,6 @@ class _NavGlyph extends StatelessWidget {
             ),
           ),
       ],
-    );
-  }
-}
-
-/// Gelembung kaca cair untuk tab aktif: isian tembus pandang bergradasi,
-/// bingkai tipis terang, cahaya lembut di sekeliling, dan sorot garis di atas.
-class _LensBubble extends StatelessWidget {
-  const _LensBubble({required this.width, required this.height});
-
-  final double width;
-  final double height;
-
-  @override
-  Widget build(BuildContext context) {
-    final r = height / 2;
-    return SizedBox(
-      width: width,
-      height: height,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(r),
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Colors.white.withValues(alpha: 0.24),
-              Colors.white.withValues(alpha: 0.08),
-            ],
-          ),
-          border: Border.all(
-            color: Colors.white.withValues(alpha: 0.30),
-            width: 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.white.withValues(alpha: 0.10),
-              blurRadius: 12,
-              spreadRadius: -2,
-            ),
-          ],
-        ),
-        child: Stack(
-          children: [
-            Positioned(
-              left: r * 0.8,
-              right: r * 0.8,
-              top: 2.5,
-              height: 1.6,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2),
-                  gradient: LinearGradient(
-                    colors: [
-                      Colors.white.withValues(alpha: 0.0),
-                      Colors.white.withValues(alpha: 0.65),
-                      Colors.white.withValues(alpha: 0.0),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
