@@ -10,7 +10,6 @@ class HomeStatus {
     required this.offsetDp,
     required this.canPinWidget,
     required this.widgetCount,
-    this.style = 0,
   });
 
   final bool supported;
@@ -20,9 +19,6 @@ class HomeStatus {
   final int offsetDp;
   final bool canPinWidget;
   final int widgetCount;
-
-  /// 0 = Hitam, 1 = Kaca bening, 2 = Warna lagu.
-  final int style;
 
   static const HomeStatus empty = HomeStatus(
     supported: false,
@@ -43,7 +39,6 @@ class HomeStatus {
       offsetDp: (m['offsetDp'] as num?)?.toInt() ?? 0,
       canPinWidget: m['canPinWidget'] == true,
       widgetCount: (m['widgetCount'] as num?)?.toInt() ?? 0,
-      style: (m['style'] as num?)?.toInt() ?? 0,
     );
   }
 
@@ -90,20 +85,6 @@ class VynoraHome {
 
   /// Membuka layar pengaturan native Dynamic Island & Widget (galeri widget, posisi, target).
   static Future<void> openSettings() => _invoke('openSettings');
-
-  static Future<HomeStatus> setStyle(int style) async {
-    try {
-      final m = await _channel.invokeMapMethod<String, dynamic>(
-        'setStyle',
-        <String, dynamic>{'style': style},
-      );
-      return m == null ? HomeStatus.empty : HomeStatus.fromMap(m);
-    } on PlatformException {
-      return status();
-    } on MissingPluginException {
-      return HomeStatus.empty;
-    }
-  }
 
   static Future<void> setOffset(int offsetDp) =>
       _invoke('setOffset', <String, dynamic>{'offsetDp': offsetDp});
