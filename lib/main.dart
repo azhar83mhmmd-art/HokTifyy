@@ -1,6 +1,7 @@
 import 'package:streambeats/screens/screen/auth/login_screen.dart';
 import 'package:streambeats/services/login_gate_service.dart';
 import 'package:streambeats/core/config/app_config.dart';
+import 'package:streambeats/dynamic_island/vynora_splash.dart';
 import 'dart:async';
 import 'dart:io' as io;
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -605,9 +606,12 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                           const Breakpoint(
                               start: 1921, end: double.infinity, name: '4K'),
                         ],
-                        child: GlobalEventListener(
-                          navigatorKey: GlobalRoutes.globalRouterKey,
-                          child: child!,
+                        child: VynoraSplash(
+                          enabled: io.Platform.isAndroid,
+                          child: GlobalEventListener(
+                            navigatorKey: GlobalRoutes.globalRouterKey,
+                            child: child!,
+                          ),
                         ),
                       ),
                       scaffoldMessengerKey: SnackbarService.messengerKey,
