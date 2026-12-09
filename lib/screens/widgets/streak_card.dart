@@ -427,9 +427,11 @@ class _CelebrationDialogState extends State<_CelebrationDialog> {
       final f = File(
           '${Directory.systemTemp.path}/vynora_streak_${widget.state.count}.png');
       await f.writeAsBytes(data.buffer.asUint8List(), flush: true);
-      await Share.shareXFiles(
-        [XFile(f.path, mimeType: 'image/png')],
-        text: '${widget.state.count} hari berturut-turut dengerin musik di Vynora',
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(f.path, mimeType: 'image/png')],
+          text: '${widget.state.count} hari berturut-turut dengerin musik di Vynora',
+        ),
       );
     } catch (_) {
       messenger?.showSnackBar(
