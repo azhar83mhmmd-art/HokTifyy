@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="fitXY" android:src="@drawable/vynora_widget_bg" android:importantForAccessibility="no"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="horizontal" android:padding="14dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:orientation="vertical">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:background="@drawable/vynora_pill_bg" android:orientation="horizontal"
+                android:gravity="center_vertical" android:paddingStart="7dp" android:paddingEnd="9dp"
+                android:paddingTop="3dp" android:paddingBottom="3dp">
+                <ImageView android:id="@+id/w_flame" android:layout_width="13dp" android:layout_height="13dp"
+                    android:src="@drawable/ic_vy_flame" android:importantForAccessibility="no"/>
+                <TextView android:id="@+id/w_pill" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp" android:text="Mulai streak" android:textColor="#FFFFFFFF"
+                    android:textSize="11sp" android:fontFamily="sans-serif-medium"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="HARI INI" android:textColor="#B8FFFFFF" android:textSize="10sp"
+                android:letterSpacing="0.12" android:fontFamily="sans-serif-medium"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="bottom">
+                <TextView android:id="@+id/w_num" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:includeFontPadding="false" android:text="0" android:textColor="#FFFFFFFF"
+                    android:textSize="38sp" android:fontFamily="sans-serif-medium"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp" android:layout_marginBottom="4dp" android:text="menit"
+                    android:textColor="#CCFFFFFF" android:textSize="12sp"/>
+            </LinearLayout>
+            <TextView android:id="@+id/w_sub" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:maxLines="1" android:ellipsize="end" android:text="Minggu ini 0 mnt"
+                android:textColor="#99FFFFFF" android:textSize="10sp"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/w_chart" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1.1" android:layout_marginStart="10dp" android:scaleType="fitCenter"
+            android:importantForAccessibility="no"/>
+    </LinearLayout>
+</FrameLayout>

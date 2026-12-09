@@ -85,6 +85,10 @@ internal object WidgetRenderer : MediaBridge.Listener {
         handler.postDelayed(renderRun, delayMs)
     }
 
+    fun forgetAll() {
+        kinds.clear(); bgCache.clear(); artCache.clear()
+    }
+
     fun forget(id: Int) {
         kinds.remove(id); bgCache.remove(id); artCache.remove(id)
     }
@@ -140,11 +144,12 @@ internal object WidgetRenderer : MediaBridge.Listener {
         val sc = min(1f, 720f / max(wDp * dens, hDp * dens))
         val wPx = max(64, (wDp * dens * sc).toInt())
         val hPx = max(64, (hDp * dens * sc).toInt())
-        val bgKey = s.trackKey + "|" + (s.art?.hashCode() ?: 0) + "|" + wPx + "x" + hPx
+        val theme = WidgetThemes.current(c)
+        val bgKey = s.trackKey + "|" + (s.art?.hashCode() ?: 0) + "|" + wPx + "x" + hPx + "|t" + theme.id
         var bg = bgCache[id]?.takeIf { it.first == bgKey }?.second
         if (bg == null) {
             val accent = s.art?.let { Glass.dominant(it) } ?: Glass.CYAN
-            bg = Glass.widgetBackground(wPx, hPx, 26f * dens * sc, 1.4f * dens * sc, s.art, accent)
+            bg = Glass.widgetBackground(wPx, hPx, 26f * dens * sc, 1.4f * dens * sc, s.art, accent, theme)
             bgCache[id] = Pair(bgKey, bg)
         }
         v.setImageViewBitmap(R.id.w_bg, bg)

@@ -91,6 +91,7 @@ internal object MediaBridge {
         app = ctx
         registerScreenReceiver(ctx)
         addListener(WidgetRenderer)
+        addListener(KitRenderer)
         if (controller != null || connecting) return
         try {
             connecting = true
@@ -202,6 +203,7 @@ internal object MediaBridge {
         if (next.positionMs != old.positionMs || next.updatedAt != old.updatedAt ||
             next.durationMs != old.durationMs || next.speed != old.speed) ch = ch or CH_POS
         snapshot = next
+        app?.let { ListenStats.tick(it, next.playing) }
         if (ch == 0) return
         for (l in ArrayList(listeners)) {
             try { l.onMedia(next, ch) } catch (_: Throwable) {}

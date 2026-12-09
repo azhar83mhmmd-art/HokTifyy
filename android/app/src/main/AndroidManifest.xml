@@ -421,6 +421,34 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/vynora_widget_info" />
         </receiver>
+
+        <receiver android:name="com.hoktifyy.app.VynoraStreakWidget" android:exported="false" android:label="Vynora Streak">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/vynora_widget_streak_info" />
+        </receiver>
+
+        <receiver android:name="com.hoktifyy.app.VynoraStatsWidget" android:exported="false" android:label="Vynora Statistik">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/vynora_widget_stats_info" />
+        </receiver>
+
+        <receiver android:name="com.hoktifyy.app.VynoraClockWidget" android:exported="false" android:label="Vynora Jam">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/vynora_widget_clock_info" />
+        </receiver>
+
+        <receiver android:name="com.hoktifyy.app.VynoraCoverWidget" android:exported="false" android:label="Vynora Sampul">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/vynora_widget_cover_info" />
+        </receiver>
     </application>
 
     <queries>

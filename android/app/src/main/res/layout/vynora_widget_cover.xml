@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="fitXY" android:src="@drawable/vynora_widget_bg" android:importantForAccessibility="no"/>
+    <ImageView android:id="@+id/w_eq" android:layout_width="14dp" android:layout_height="14dp"
+        android:layout_gravity="top|end" android:layout_margin="14dp" android:src="@drawable/ic_vy_eq"
+        android:visibility="gone" android:importantForAccessibility="no"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom" android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="14dp" android:paddingEnd="10dp" android:paddingBottom="12dp" android:paddingTop="8dp">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <TextView android:id="@+id/w_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:maxLines="1" android:ellipsize="end" android:text="Vynora" android:textColor="#FFFFFFFF"
+                android:textSize="14sp" android:fontFamily="sans-serif-medium"/>
+            <TextView android:id="@+id/w_artist" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:maxLines="1" android:ellipsize="end" android:text="Ketuk untuk memutar"
+                android:textColor="#CCFFFFFF" android:textSize="11sp"/>
+        </LinearLayout>
+        <ImageButton android:id="@+id/w_play" android:layout_width="36dp" android:layout_height="36dp"
+            android:layout_marginStart="8dp" android:background="@drawable/vynora_btn_play_bg"
+            android:src="@drawable/ic_vy_play" android:padding="9dp" android:scaleType="centerInside"
+            android:contentDescription="Putar atau jeda"/>
+    </LinearLayout>
+</FrameLayout>

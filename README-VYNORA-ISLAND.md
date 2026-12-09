@@ -1,17 +1,54 @@
-# Vynora: Widget Layar Utama + Dynamic Island
+# Vynora v2: Intro, Dynamic Island, Widget
 
-## Cara pasang
-1. Salin isi zip ini ke proyek (struktur folder sama, timpa file lama):
-   - `android/app/src/main/kotlin/com/hoktifyy/app/` : MainActivity.kt, VynoraWidget.kt (diganti), Glass.kt, MediaBridge.kt, IslandView.kt, IslandWidgets.kt, IslandService.kt, IslandChannel.kt (baru)
-   - `android/app/src/main/res/` : layout, drawable, xml, values widget (diganti/baru)
-   - `android/app/src/main/AndroidManifest.xml` : tambah izin SYSTEM_ALERT_WINDOW dan service IslandService
-   - `lib/dynamic_island/` : vynora_home.dart, home_features_card.dart
-2. Di halaman Pengaturan, tambahkan satu baris:
-   `import 'package:<nama_package>/dynamic_island/home_features_card.dart';` lalu `const HomeFeaturesCard()`.
-3. `flutter analyze`, lalu build seperti biasa (workflow GitHub Actions dan signing tidak diubah).
+Isi zip ini menimpa zip sebelumnya (struktur folder sama).
+
+## Yang baru
+1. **Animasi masuk aplikasi** memakai video `vynora_intro_v2_transparan.webm` (logo kaca + VYNORA MUSIC), diubah jadi `assets/vynora_intro.webp` supaya transparan dan tidak butuh paket tambahan.
+2. **Halaman "Dynamic Island & Widget"** baru, bergaya kaca: pratinjau island hidup, izin langkah demi langkah, posisi vertikal + preset, perilaku saat dijeda (8 dtk / 30 dtk / tetap tampil), kartu streak, galeri widget, pilihan warna.
+3. **5 widget**: Pemutar (3 ukuran otomatis), Streak, Statistik, Jam + pemutar mini, Sampul. 5 warna kaca (Aurora, Midnight, Ocean, Rose, Mono) berlaku ke semua widget.
+4. **Streak** dihitung di perangkat dari lama mendengarkan (1 menit per hari menjaga streak). Tanpa jaringan, tanpa perubahan di pemutar.
+
+## Pasang (Termux, folder proyek ~/hoktifyy)
+```
+cd ~/hoktifyy
+unzip -o ~/storage/downloads/Vynora-widget-island-v2.zip -d /tmp/vy
+cp -r /tmp/vy/HokTifyy-main/* .
+```
+
+### 1. Intro
+`pubspec.yaml`, bagian `flutter:`:
+```
+  assets:
+    - assets/vynora_intro.webp
+```
+(jika sudah ada `assets:`, cukup tambah satu barisnya). Lalu di `main.dart`, bungkus halaman awal:
+```
+import 'package:<nama_package>/dynamic_island/vynora_splash.dart';
+...
+home: VynoraSplash(child: HalamanAwalMu()),
+```
+Ketuk layar setelah 1,2 detik untuk melewati intro. `VynoraSplash(enabled: false)` mematikannya.
+Berkas `res/drawable/launch_background.xml` dibuat hitam agar tidak ada kilatan putih sebelum intro.
+
+### 2. Menu pengaturan (ini yang tadinya tidak muncul)
+Kartu lama hanya muncul kalau barisnya ditambahkan sendiri ke halaman Pengaturan. Sekarang bisa otomatis:
+```
+python3 tools/pasang_pengaturan.py
+```
+Skrip mencari file Pengaturan, menambah import dan satu baris `VynoraHomeTile()`, dan menyimpan cadangan `.bak`. Kalau ada beberapa kandidat, jalankan ulang dengan path file-nya. Manual: tambahkan `const VynoraHomeTile()` di daftar halaman Pengaturan. `HomeFeaturesCard()` lama tetap jalan dan otomatis memakai tampilan baru.
+
+### 3. Build
+`flutter analyze`, lalu build seperti biasa (workflow dan signing tidak diubah).
+
+## Uji di perangkat
+- Buka aplikasi: intro tampil ±3,6 detik lalu masuk ke halaman awal.
+- Pengaturan > Dynamic Island & Widget: nyalakan, beri izin, geser posisi, tekan "Tes di layar".
+- Putar lagu >1 menit lalu buka halaman itu: streak jadi 1 dan batang hari ini muncul.
+- Tekan lama layar utama > Widget > Vynora: coba kelima widget, lalu ganti warna kaca dan lihat semua widget ikut berubah.
+- Widget Jam/Sampul: tombol putar mengendalikan lagu yang sama dengan aplikasi.
 
 ## Arsitektur
-Satu `MediaBridge` terhubung ke MediaSession audio_service. Widget dan Island hanya membaca state dan mengirim kontrol lewat sana, jadi tidak ada player kedua.
+Tetap satu `MediaBridge` ke MediaSession audio_service. Widget dan island hanya membaca state. `ListenStats` (WidgetKit.kt) hanya mencatat menit putar per hari di SharedPreferences `vynora_stats`.
 
-## Uji (di perangkat)
-Putar lagu, lalu: widget ikut berubah; jeda dari widget lalu cek aplikasi; ganti lagu dari Island lalu cek aplikasi; geser progres di Island; ganti lagu dari aplikasi lalu cek Island dan widget; kunci layar; geser Vynora dari recent apps (musik harus tetap jalan).
+## Belum disentuh
+Halaman pemutar (Now Playing seperti di screenshot) dan beranda tidak ada di zip ini, jadi tampilannya belum diubah. Kirim file Dart halaman itu untuk didesain ulang.

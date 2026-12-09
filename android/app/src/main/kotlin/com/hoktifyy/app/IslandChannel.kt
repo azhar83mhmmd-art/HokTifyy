@@ -18,9 +18,25 @@ internal object IslandChannel {
     private fun pinSupported(app: Context): Boolean =
         Build.VERSION.SDK_INT >= 26 && AppWidgetManager.getInstance(app).isRequestPinAppWidgetSupported
 
+    private fun widgetClass(kind: String?): Class<*> = when (kind) {
+        "streak" -> VynoraStreakWidget::class.java
+        "stats" -> VynoraStatsWidget::class.java
+        "clock" -> VynoraClockWidget::class.java
+        "cover" -> VynoraCoverWidget::class.java
+        else -> VynoraWidget::class.java
+    }
+
+    private fun countOf(app: Context, cls: Class<*>): Int =
+        AppWidgetManager.getInstance(app).getAppWidgetIds(ComponentName(app, cls)).size
+
     private fun status(app: Context): Map<String, Any> {
-        val ids = AppWidgetManager.getInstance(app)
-            .getAppWidgetIds(ComponentName(app, VynoraWidget::class.java))
+        val perKind = mapOf(
+            "player" to countOf(app, VynoraWidget::class.java),
+            "streak" to countOf(app, VynoraStreakWidget::class.java),
+            "stats" to countOf(app, VynoraStatsWidget::class.java),
+            "clock" to countOf(app, VynoraClockWidget::class.java),
+            "cover" to countOf(app, VynoraCoverWidget::class.java)
+        )
         return mapOf(
             "supported" to true,
             "hasPermission" to IslandPrefs.canDraw(app),
@@ -28,7 +44,10 @@ internal object IslandChannel {
             "running" to IslandService.running,
             "offsetDp" to IslandPrefs.offsetDp(app),
             "canPinWidget" to pinSupported(app),
-            "widgetCount" to ids.size
+            "widgetCount" to perKind.values.sum(),
+            "widgets" to perKind,
+            "themeId" to WidgetThemes.currentId(app),
+            "pauseMode" to IslandPrefs.pauseMode(app)
         )
     }
 
@@ -63,10 +82,33 @@ internal object IslandChannel {
                     "preview" -> result.success(IslandService.preview(app))
                     "pinWidget" -> {
                         if (pinSupported(app)) {
+                            val cls = widgetClass(call.argument<String>("kind"))
                             AppWidgetManager.getInstance(app)
-                                .requestPinAppWidget(ComponentName(app, VynoraWidget::class.java), null, null)
+                                .requestPinAppWidget(ComponentName(app, cls), null, null)
                             result.success(true)
                         } else result.success(false)
+                    }
+                    "setTheme" -> {
+                        WidgetThemes.set(app, call.argument<Int>("id") ?: 0)
+                        KitRenderer.invalidate()
+                        result.success(status(app))
+                    }
+                    "setPauseMode" -> {
+                        IslandPrefs.setPauseMode(app, call.argument<Int>("mode") ?: 0)
+                        result.success(status(app))
+                    }
+                    "stats" -> {
+                        ListenStats.tick(app, MediaBridge.snapshot.playing)
+                        val st = ListenStats.summary(app)
+                        result.success(mapOf(
+                            "streak" to st.streak,
+                            "best" to st.best,
+                            "todayMs" to st.todayMs,
+                            "totalMs" to st.totalMs,
+                            "weekMs" to st.weekMs.toList(),
+                            "weekInitials" to st.weekInitials.map { it.toString() },
+                            "goalMs" to ListenStats.GOAL_MS
+                        ))
                     }
                     else -> result.notImplemented()
                 }

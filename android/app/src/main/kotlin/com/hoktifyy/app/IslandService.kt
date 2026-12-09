@@ -27,6 +27,11 @@ internal object IslandPrefs {
     fun offsetDp(c: Context) = sp(c).getInt("offset_dp", 0)
     fun setOffset(c: Context, v: Int) = sp(c).edit().putInt("offset_dp", v.coerceIn(-8, 48)).apply()
 
+    /** 0 = sembunyi 8 dtk setelah dijeda, 1 = 30 dtk, 2 = selalu tampil selama ada sesi. */
+    fun pauseMode(c: Context) = sp(c).getInt("pause_mode", 0)
+    fun setPauseMode(c: Context, v: Int) = sp(c).edit().putInt("pause_mode", v.coerceIn(0, 2)).apply()
+    fun pauseDelayMs(c: Context): Long = when (pauseMode(c)) { 0 -> 8_000L; 1 -> 30_000L; else -> -1L }
+
     /** Izin tampil di atas aplikasi lain; sebelum Android 6 diberikan saat instal. */
     fun canDraw(c: Context) = Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(c)
 }
@@ -85,11 +90,12 @@ internal class IslandService : Service(), MediaBridge.Listener, IslandView.Host 
     private var previewUntil = 0L
     private var demoSnap: MediaBridge.Snapshot? = null
 
-    private val pauseHide: Runnable = Runnable {
-        if (island?.expanded == true) { handler.postDelayed(pauseHide, 4000); return@Runnable }
+    private val pauseHide = Runnable {
+        if (island?.expanded == true) { handler.postDelayed(pauseHideAgain, 4000); return@Runnable }
         pausedHidden = true
         evaluate()
     }
+    private val pauseHideAgain = Runnable { pauseHide.run() }
     private val idleStop = Runnable { removeNow(); stopSelf() }
     private val previewEnd = Runnable { demoSnap = null; evaluate() }
 
@@ -151,8 +157,10 @@ internal class IslandService : Service(), MediaBridge.Listener, IslandView.Host 
         if (changes and MediaBridge.CH_PLAY != 0 && s.playing) { userDismissed = false; pausedHidden = false }
         if (changes and (MediaBridge.CH_TRACK or MediaBridge.CH_PLAY or MediaBridge.CH_SESSION) != 0) {
             handler.removeCallbacks(pauseHide)
+            handler.removeCallbacks(pauseHideAgain)
             pausedHidden = false
-            if (s.hasSession && !s.playing && !s.buffering) handler.postDelayed(pauseHide, 8000)
+            val pd = IslandPrefs.pauseDelayMs(this)
+            if (pd > 0 && s.hasSession && !s.playing && !s.buffering) handler.postDelayed(pauseHide, pd)
         }
         evaluate(changes)
     }

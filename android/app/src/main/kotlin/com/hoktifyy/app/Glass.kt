@@ -97,7 +97,10 @@ internal object Glass {
     }
 
     /** Latar widget: kaca tembus pandang + blur cover + sorot + border holografik bergradien. */
-    fun widgetBackground(w: Int, h: Int, radius: Float, strokePx: Float, art: Bitmap?, accent: Int): Bitmap {
+    fun widgetBackground(
+        w: Int, h: Int, radius: Float, strokePx: Float, art: Bitmap?, accent: Int,
+        theme: WidgetTheme = WidgetThemes.all[0]
+    ): Bitmap {
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
         val rect = RectF(0f, 0f, w.toFloat(), h.toFloat())
@@ -121,18 +124,18 @@ internal object Glass {
         } else {
             p.shader = LinearGradient(
                 0f, 0f, w.toFloat(), h.toFloat(),
-                intArrayOf(0xE61A3A30.toInt(), 0xE6141A1E.toInt(), 0xE62A2044.toInt()),
+                intArrayOf(theme.bg1, theme.bg2, theme.bg3),
                 floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP
             )
             c.drawRect(rect, p)
             p.shader = RadialGradient(
                 w * 0.15f, h * 0.1f, max(w, h) * 0.7f,
-                intArrayOf(0x40B7F7D2, 0x00B7F7D2), null, Shader.TileMode.CLAMP
+                intArrayOf(theme.glowA, theme.glowA and 0x00FFFFFF), null, Shader.TileMode.CLAMP
             )
             c.drawRect(rect, p)
             p.shader = RadialGradient(
                 w * 0.95f, h * 1.0f, max(w, h) * 0.7f,
-                intArrayOf(0x44B69CFF, 0x00B69CFF), null, Shader.TileMode.CLAMP
+                intArrayOf(theme.glowB, theme.glowB and 0x00FFFFFF), null, Shader.TileMode.CLAMP
             )
             c.drawRect(rect, p)
         }
@@ -153,7 +156,7 @@ internal object Glass {
         sp.strokeWidth = strokePx
         sp.shader = LinearGradient(
             0f, 0f, w.toFloat(), h.toFloat(),
-            intArrayOf(0xE08FE8FF.toInt(), 0xE0B69CFF.toInt(), 0x99B7F7D2.toInt(), 0xE08FE8FF.toInt()),
+            intArrayOf(theme.s1, theme.s2, theme.s3, theme.s1),
             floatArrayOf(0f, 0.38f, 0.7f, 1f), Shader.TileMode.CLAMP
         )
         val half = strokePx / 2f
@@ -173,7 +176,7 @@ internal object Motion {
         if (!enabled(c)) return false
         return try {
             val pm = c.getSystemService(Context.POWER_SERVICE) as PowerManager
-            pm.isPowerSaveMode.not()
+            !pm.isPowerSaveMode
         } catch (_: Throwable) { true }
     }
 }

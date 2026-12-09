@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="fitXY" android:src="@drawable/vynora_widget_bg" android:importantForAccessibility="no"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:paddingStart="14dp" android:paddingEnd="14dp"
+        android:paddingTop="10dp" android:paddingBottom="10dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="top">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical">
+                <TextClock android:id="@+id/w_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:includeFontPadding="false" android:format12Hour="h:mm" android:format24Hour="HH:mm"
+                    android:textColor="#FFFFFFFF" android:textSize="36sp" android:fontFamily="sans-serif-light"/>
+                <TextClock android:id="@+id/w_date" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:maxLines="1" android:format12Hour="EEEE, d MMM" android:format24Hour="EEEE, d MMM"
+                    android:textColor="#B8FFFFFF" android:textSize="12sp" android:fontFamily="sans-serif-medium"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/w_streak_box" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:background="@drawable/vynora_pill_bg" android:orientation="horizontal"
+                android:gravity="center_vertical" android:paddingStart="7dp" android:paddingEnd="9dp"
+                android:paddingTop="3dp" android:paddingBottom="3dp">
+                <ImageView android:id="@+id/w_flame" android:layout_width="13dp" android:layout_height="13dp"
+                    android:src="@drawable/ic_vy_flame" android:importantForAccessibility="no"/>
+                <TextView android:id="@+id/w_pill" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp" android:text="0" android:textColor="#FFFFFFFF"
+                    android:textSize="12sp" android:fontFamily="sans-serif-medium"/>
+            </LinearLayout>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="40dp"
+            android:background="@drawable/vynora_capsule_bg" android:orientation="horizontal"
+            android:gravity="center_vertical" android:paddingStart="4dp" android:paddingEnd="4dp">
+            <ImageView android:id="@+id/w_art" android:layout_width="32dp" android:layout_height="32dp"
+                android:scaleType="centerCrop" android:src="@drawable/vynora_art_placeholder" android:contentDescription="Sampul album"/>
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:orientation="vertical" android:layout_marginStart="8dp">
+                <TextView android:id="@+id/w_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:maxLines="1" android:ellipsize="end" android:text="Vynora" android:textColor="#FFFFFFFF"
+                    android:textSize="12sp" android:fontFamily="sans-serif-medium"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical">
+                    <ImageView android:id="@+id/w_eq" android:layout_width="9dp" android:layout_height="9dp"
+                        android:src="@drawable/ic_vy_eq" android:visibility="gone" android:layout_marginEnd="4dp"
+                        android:importantForAccessibility="no"/>
+                    <TextView android:id="@+id/w_artist" android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end"
+                        android:text="Ketuk untuk memutar musik" android:textColor="#B8FFFFFF" android:textSize="10sp"/>
+                </LinearLayout>
+            </LinearLayout>
+            <ImageButton android:id="@+id/w_play" android:layout_width="32dp" android:layout_height="32dp"
+                android:background="@drawable/vynora_btn_play_bg" android:src="@drawable/ic_vy_play" android:padding="8dp"
+                android:scaleType="centerInside" android:contentDescription="Putar atau jeda"/>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
