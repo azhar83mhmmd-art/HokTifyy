@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Deskripsi widget lama (vynora_widget_*_info.xml) yang masih ada di proyek. -->
+    <string name="vynora_widget_clock_desc">Jam dan lagu yang sedang diputar dengan gaya kaca.</string>
+    <string name="vynora_widget_cover_desc">Sampul lagu besar dengan kontrol cepat.</string>
+    <string name="vynora_widget_stats_desc">Statistik dengar musik kamu hari ini.</string>
+    <string name="vynora_widget_streak_desc">Hitungan hari berturut-turut kamu mendengarkan musik.</string>
+</resources>
