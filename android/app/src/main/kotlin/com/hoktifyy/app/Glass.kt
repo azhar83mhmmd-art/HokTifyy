@@ -175,9 +175,12 @@ internal object Motion {
     fun ambient(c: Context): Boolean {
         if (!enabled(c)) return false
         return try {
-            val pm = c.getSystemService(Context.POWER_SERVICE) as PowerManager
-            !pm.isPowerSaveMode
-        } catch (_: Throwable) { true }
+            val powerManager: PowerManager =
+                c.getSystemService(Context.POWER_SERVICE) as PowerManager
+            !powerManager.isPowerSaveMode
+        } catch (_: Throwable) {
+            true
+        }
     }
 }
 

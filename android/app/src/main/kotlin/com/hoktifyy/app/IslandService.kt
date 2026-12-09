@@ -95,7 +95,11 @@ internal class IslandService : Service(), MediaBridge.Listener, IslandView.Host 
         pausedHidden = true
         evaluate()
     }
-    private val pauseHideAgain = Runnable { pauseHide.run() }
+    private val pauseHideAgain: Runnable = object : Runnable {
+        override fun run() {
+            pauseHide.run()
+        }
+    }
     private val idleStop = Runnable { removeNow(); stopSelf() }
     private val previewEnd = Runnable { demoSnap = null; evaluate() }
 
