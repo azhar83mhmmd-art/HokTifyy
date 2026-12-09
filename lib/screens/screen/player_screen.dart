@@ -386,10 +386,14 @@ class _RoundIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white.withValues(alpha: 0.08),
-      shape: const CircleBorder(),
+      color: Colors.white.withValues(alpha: 0.07),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
+      ),
       child: InkWell(
-        customBorder: const CircleBorder(),
+        customBorder: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16)),
         onTap: onTap,
         child: SizedBox(
           width: 44,
@@ -836,10 +840,13 @@ class _TonalPillButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white.withValues(alpha: 0.12),
-      borderRadius: BorderRadius.circular(28),
+      color: Colors.white.withValues(alpha: 0.10),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(color: Colors.white.withValues(alpha: 0.14)),
+      ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(22),
         onTap: () {
           HapticFeedback.lightImpact();
           onTap();

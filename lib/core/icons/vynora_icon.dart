@@ -232,10 +232,12 @@ class VG {
       stroke: 'M 9 19 Q 4 20.5 3.5 15.5 M 9 19 V 16 Q 9 14.5 9.5 14 Q 5.5 13.5 5.5 9.5 Q 5.5 8 6.5 7 Q 6 5.5 6.8 4.2 Q 8.5 4.2 9.8 5.2 Q 12 4.7 14.2 5.2 Q 15.5 4.2 17.2 4.2 Q 18 5.5 17.5 7 Q 18.5 8 18.5 9.5 Q 18.5 13.5 14.5 14 Q 15 14.5 15 16 V 19');
 }
 
-/// Peta IconData (codePoint) -> glyph.
-final Map<int, VGlyph> _map = () {
-  final r = <int, VGlyph>{};
-  void a(IconData d, VGlyph g) => r[d.codePoint] = g;
+String _k(IconData d) => '${d.fontFamily}|${d.fontPackage}|${d.codePoint}';
+
+/// Peta IconData (font|paket|codePoint) -> glyph.
+final Map<String, VGlyph> _map = () {
+  final r = <String, VGlyph>{};
+  void a(IconData d, VGlyph g) => r[_k(d)] = g;
   // Navigasi
   a(MingCute.home_4_line, VG.home);
   a(MingCute.home_4_fill, VG.homeFill);
@@ -337,7 +339,7 @@ class Icon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final glyph = icon == null ? null : _map[icon!.codePoint];
+    final glyph = icon == null ? null : _map[_k(icon!)];
     if (glyph == null) {
       return m.Icon(icon,
           size: size,

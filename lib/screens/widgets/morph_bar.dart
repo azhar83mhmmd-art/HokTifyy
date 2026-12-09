@@ -1,5 +1,4 @@
 import 'package:streambeats/screens/screen/player_screen.dart' show PlayerLikeButton;
-import 'package:streambeats/core/widgets/stats_icon.dart';
 import 'dart:math' as math;
 import 'dart:ui' as ui show ImageFilter, lerpDouble;
 
@@ -848,7 +847,7 @@ class _NavGlyph extends StatelessWidget {
                   ),
                 ),
               ),
-              NavIcon(
+              Icon(
                 icon,
                 size: 22,
                 color: selected
