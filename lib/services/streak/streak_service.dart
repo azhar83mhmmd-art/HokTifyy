@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Jenis api berdasarkan panjang streak.
 class FlameTier {
@@ -153,6 +154,13 @@ class StreakService {
   int _secondsToday = 0;
 
   bool _loaded = false;
+
+  // ---- sinkron akun (user_metadata Supabase) ----
+  String? _uid; // akun pemilik streak lokal
+  String? _lastPushed;
+  StreamSubscription<AuthState>? _authSub;
+  Timer? _authRetry;
+  int _authTries = 0;
   Timer? _ticker;
   Timer? _midnight;
   StreamSubscription<bool>? _sub;
@@ -192,6 +200,7 @@ class StreakService {
           _count = (j['count'] as num?)?.toInt() ?? 0;
           _best = (j['best'] as num?)?.toInt() ?? 0;
           _lastDay = j['lastDay'] as String?;
+          _uid = j['uid'] as String?;
           _quotaDay = (j['quotaDay'] as String?) ?? '';
           _recoveriesUsed = (j['recoveriesUsed'] as num?)?.toInt() ?? 0;
           _secondsDay = (j['secondsDay'] as String?) ?? '';
@@ -202,6 +211,7 @@ class StreakService {
       log('Gagal memuat streak: $e', name: 'StreakService');
     }
     _loaded = true;
+    _listenAccount();
     _rollover();
     _publish();
     _scheduleMidnight();
@@ -314,6 +324,7 @@ class StreakService {
   }
 
   Future<void> _save() async {
+    unawaited(_pushToCloud());
     final f = _file;
     if (f == null) return;
     try {
@@ -325,13 +336,87 @@ class StreakService {
         'recoveriesUsed': _recoveriesUsed,
         'secondsDay': _secondsDay,
         'secondsToday': _secondsToday,
+        'uid': _uid,
       }));
     } catch (e) {
       log('Gagal menyimpan streak: $e', name: 'StreakService');
     }
   }
 
+    void _listenAccount() {
+    _authRetry?.cancel();
+    try {
+      final auth = Supabase.instance.client.auth;
+      _authSub?.cancel();
+      _authSub = auth.onAuthStateChange.listen((e) {
+        if (e.session?.user != null) unawaited(_syncAccount());
+      });
+      unawaited(_syncAccount());
+    } catch (_) {
+      // Supabase belum siap: coba lagi beberapa kali.
+      if (++_authTries <= 6) {
+        _authRetry = Timer(const Duration(seconds: 10), _listenAccount);
+      }
+    }
+  }
+
+  /// Gabungkan streak lokal dengan streak akun. Akun berbeda tidak mewarisi streak akun lain.
+  Future<void> _syncAccount() async {
+    try {
+      final user = Supabase.instance.client.auth.currentUser;
+      if (user == null || !_loaded) return;
+      final raw = user.userMetadata?['vynora_streak'];
+      final cloud = raw is Map ? raw : null;
+      final cCount = (cloud?['count'] as num?)?.toInt() ?? 0;
+      final cBest = (cloud?['best'] as num?)?.toInt() ?? 0;
+      final cLast = cloud?['lastDay'] as String?;
+      if (_uid != null && _uid != user.id) {
+        _count = cCount;
+        _best = cBest;
+        _lastDay = cLast;
+        _recoveriesUsed = 0;
+        _secondsToday = 0;
+      } else {
+        final cloudNewer = cLast != null &&
+            (_lastDay == null ||
+                cLast.compareTo(_lastDay!) > 0 ||
+                (cLast == _lastDay && cCount > _count));
+        if (cloudNewer) {
+          _count = cCount;
+          _lastDay = cLast;
+        }
+        if (cBest > _best) _best = cBest;
+      }
+      if (_count > _best) _best = _count;
+      _uid = user.id;
+      _lastPushed = (cCount == _count && cBest == _best && cLast == _lastDay) ? '$_count|$_best|$_lastDay' : null;
+      _rollover();
+      _publish();
+      await _save();
+    } catch (e) {
+      log('Sinkron streak gagal: $e', name: 'StreakService');
+    }
+  }
+
+  Future<void> _pushToCloud() async {
+    try {
+      final auth = Supabase.instance.client.auth;
+      final user = auth.currentUser;
+      if (user == null || _uid != user.id) return;
+      final sig = '$_count|$_best|$_lastDay';
+      if (sig == _lastPushed) return;
+      await auth.updateUser(UserAttributes(data: {
+        'vynora_streak': {'count': _count, 'best': _best, 'lastDay': _lastDay},
+      }));
+      _lastPushed = sig;
+    } catch (e) {
+      log('Gagal mengirim streak ke akun: $e', name: 'StreakService');
+    }
+  }
+
   Future<void> dispose() async {
+    _authRetry?.cancel();
+    await _authSub?.cancel();
     _ticker?.cancel();
     _midnight?.cancel();
     await _sub?.cancel();
