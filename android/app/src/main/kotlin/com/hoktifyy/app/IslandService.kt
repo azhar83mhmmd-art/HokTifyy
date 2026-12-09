@@ -24,6 +24,9 @@ internal object IslandPrefs {
 
     fun enabled(c: Context) = sp(c).getBoolean("enabled", false)
     fun setEnabled(c: Context, v: Boolean) = sp(c).edit().putBoolean("enabled", v).apply()
+    /** 0 = Hitam (seperti iPhone), 1 = Kaca bening, 2 = Warna lagu. */
+    fun style(c: Context) = sp(c).getInt("style", 0).coerceIn(0, 2)
+    fun setStyle(c: Context, v: Int) = sp(c).edit().putInt("style", v.coerceIn(0, 2)).apply()
     fun offsetDp(c: Context) = sp(c).getInt("offset_dp", 0)
     fun setOffset(c: Context, v: Int) = sp(c).edit().putInt("offset_dp", v.coerceIn(-8, 48)).apply()
 

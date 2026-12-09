@@ -27,6 +27,7 @@ internal object IslandChannel {
             "enabled" to IslandPrefs.enabled(app),
             "running" to IslandService.running,
             "offsetDp" to IslandPrefs.offsetDp(app),
+            "style" to IslandPrefs.style(app),
             "canPinWidget" to pinSupported(app),
             "widgetCount" to ids.size
         )
@@ -57,6 +58,11 @@ internal object IslandChannel {
                     }
                     "setOffset" -> {
                         IslandPrefs.setOffset(app, call.argument<Int>("offsetDp") ?: 0)
+                        IslandService.refresh(app)
+                        result.success(status(app))
+                    }
+                    "setStyle" -> {
+                        IslandPrefs.setStyle(app, call.argument<Int>("style") ?: 0)
                         IslandService.refresh(app)
                         result.success(status(app))
                     }

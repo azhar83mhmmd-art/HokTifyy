@@ -72,8 +72,9 @@ internal class IslandView(context: Context, private val host: Host) : FrameLayou
     private val pad = dp(PAD_DP)
     private val compactH = dp(COMPACT_H_DP)
     private var compactW = dp(180f)
-    private var expandedW = dp(340f)
-    private var expandedH = dp(236f)
+    private var expandedW = dp(330f)
+    private var expandedH = dp(168f)
+    private var islandStyle = 0
 
     private var progress = 0f
     var expanded = false
@@ -123,15 +124,15 @@ internal class IslandView(context: Context, private val host: Host) : FrameLayou
     private val eArt = ArtView(context, 22f)
     private val eEq = EqualizerView(context, 4)
     private val eLabel = text(9.5f, true, Glass.MINT)
-    private val eTitle = text(18f, true, Glass.WHITE)
-    private val eArtist = text(13f, false, 0xB8FFFFFF.toInt())
+    private val eTitle = text(16f, true, Glass.WHITE)
+    private val eArtist = text(12.5f, false, 0xB8FFFFFF.toInt())
     private val eSeek = SeekBarView(context)
     private val eElapsed = text(11f, false, 0xB8FFFFFF.toInt())
     private val eDuration = text(11f, false, 0xB8FFFFFF.toInt())
-    private val ePrev = iconButton(R.drawable.ic_vy_prev, 46f, "Sebelumnya", false)
-    private val ePlay = iconButton(R.drawable.ic_vy_play, 60f, "Putar atau jeda", true)
-    private val eNext = iconButton(R.drawable.ic_vy_next, 46f, "Berikutnya", false)
-    private val eOpen = iconButton(R.drawable.ic_vy_open, 34f, "Buka Vynora", false)
+    private val ePrev = iconButton(R.drawable.ic_vy_prev, 38f, "Sebelumnya", false)
+    private val ePlay = iconButton(R.drawable.ic_vy_play, 46f, "Putar atau jeda", true)
+    private val eNext = iconButton(R.drawable.ic_vy_next, 38f, "Berikutnya", false)
+    private val eOpen = iconButton(R.drawable.ic_vy_open, 30f, "Buka Vynora", false)
     private val eBox = LinearLayout(context)
 
     // ---- sentuhan
@@ -169,21 +170,21 @@ internal class IslandView(context: Context, private val host: Host) : FrameLayou
 
         // expanded
         eBox.orientation = LinearLayout.VERTICAL
-        eBox.setPadding(dp(18f).toInt(), dp(16f).toInt(), dp(18f).toInt(), dp(16f).toInt())
+        eBox.setPadding(dp(16f).toInt(), dp(14f).toInt(), dp(16f).toInt(), dp(12f).toInt())
         val head = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
-        head.addView(eArt, LinearLayout.LayoutParams(dp(86f).toInt(), dp(86f).toInt()))
+        head.addView(eArt, LinearLayout.LayoutParams(dp(58f).toInt(), dp(58f).toInt()))
         val info = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_VERTICAL }
         val labelRow = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         labelRow.addView(eEq, LinearLayout.LayoutParams(dp(14f).toInt(), dp(12f).toInt()).apply { marginEnd = dp(6f).toInt() })
         labelRow.addView(eLabel, LinearLayout.LayoutParams(-2, -2))
         eLabel.letterSpacing = 0.16f
         info.addView(labelRow, LinearLayout.LayoutParams(-1, -2))
-        info.addView(eTitle, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(5f).toInt() })
+        info.addView(eTitle, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(3f).toInt() })
         info.addView(eArtist, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(2f).toInt() })
-        head.addView(info, LinearLayout.LayoutParams(0, dp(86f).toInt(), 1f).apply { marginStart = dp(14f).toInt() })
-        head.addView(eOpen, LinearLayout.LayoutParams(dp(34f).toInt(), dp(34f).toInt()).apply { marginStart = dp(8f).toInt() })
+        head.addView(info, LinearLayout.LayoutParams(0, dp(58f).toInt(), 1f).apply { marginStart = dp(12f).toInt() })
+        head.addView(eOpen, LinearLayout.LayoutParams(dp(30f).toInt(), dp(30f).toInt()).apply { marginStart = dp(8f).toInt() })
         eBox.addView(head, LinearLayout.LayoutParams(-1, -2))
-        eBox.addView(eSeek, LinearLayout.LayoutParams(-1, dp(26f).toInt()).apply { topMargin = dp(12f).toInt() })
+        eBox.addView(eSeek, LinearLayout.LayoutParams(-1, dp(22f).toInt()).apply { topMargin = dp(6f).toInt() })
         val times = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
         eElapsed.text = "0:00"
         eDuration.text = "0:00"
@@ -193,12 +194,12 @@ internal class IslandView(context: Context, private val host: Host) : FrameLayou
         times.setPadding(dp(6f).toInt(), 0, dp(6f).toInt(), 0)
         eBox.addView(times, LinearLayout.LayoutParams(-1, -2))
         val ctrl = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
-        ctrl.addView(ePrev, LinearLayout.LayoutParams(dp(46f).toInt(), dp(46f).toInt()))
-        ctrl.addView(ePlay, LinearLayout.LayoutParams(dp(60f).toInt(), dp(60f).toInt()).apply {
-            marginStart = dp(16f).toInt(); marginEnd = dp(16f).toInt()
+        ctrl.addView(ePrev, LinearLayout.LayoutParams(dp(38f).toInt(), dp(38f).toInt()))
+        ctrl.addView(ePlay, LinearLayout.LayoutParams(dp(46f).toInt(), dp(46f).toInt()).apply {
+            marginStart = dp(18f).toInt(); marginEnd = dp(18f).toInt()
         })
-        ctrl.addView(eNext, LinearLayout.LayoutParams(dp(46f).toInt(), dp(46f).toInt()))
-        eBox.addView(ctrl, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6f).toInt() })
+        ctrl.addView(eNext, LinearLayout.LayoutParams(dp(38f).toInt(), dp(38f).toInt()))
+        eBox.addView(ctrl, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(2f).toInt() })
         addView(eBox, FrameLayout.LayoutParams(-2, -2))
 
         ePrev.setOnClickListener { bumpCollapse(); host.onPrev() }
@@ -262,12 +263,13 @@ internal class IslandView(context: Context, private val host: Host) : FrameLayou
 
     fun computeSizes() {
         val sw = resources.displayMetrics.widthPixels.toFloat()
-        expandedW = min(dp(352f), (sw - 2 * pad) / 1.07f - dp(2f))
+        islandStyle = IslandPrefs.style(context)
+        expandedW = min(dp(336f), (sw - 2 * pad) / 1.07f - dp(2f))
         eBox.measure(
             MeasureSpec.makeMeasureSpec(expandedW.toInt(), MeasureSpec.EXACTLY),
             MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
         )
-        expandedH = max(eBox.measuredHeight.toFloat(), dp(200f))
+        expandedH = max(eBox.measuredHeight.toFloat(), dp(130f))
         compactW = targetCompactW(cTitle.text.toString(), cArtist.text.toString())
         requestLayout()
     }
@@ -547,7 +549,7 @@ internal class IslandView(context: Context, private val host: Host) : FrameLayou
         val ch = curH()
         val inset = press * dp(2.2f)
         pillRect.set(pad + inset, pad + inset * 0.5f, pad + cw - inset, pad + ch - inset * 0.5f)
-        val rad = min(pillRect.height() / 2f, compactH / 2f + (dp(34f) - compactH / 2f) * progress.coerceIn(0f, 1f))
+        val rad = min(pillRect.height() / 2f, compactH / 2f + (dp(32f) - compactH / 2f) * progress.coerceIn(0f, 1f))
         pillPath.rewind()
         pillPath.addRoundRect(pillRect, rad, rad, Path.Direction.CW)
 
@@ -563,15 +565,22 @@ internal class IslandView(context: Context, private val host: Host) : FrameLayou
         canvas.save()
         canvas.clipPath(pillPath)
         fillPaint.shader = null
-        fillPaint.color = 0xA00D1311.toInt()
+        val baseColor = when (islandStyle) { 0 -> 0xFF000000.toInt(); 1 -> 0x590D1311; else -> 0xA00D1311.toInt() }
+        val coverA = when (islandStyle) { 0 -> 0; 1 -> 0x70; else -> 0x9A }
+        val tintA = when (islandStyle) { 0 -> 0; 1 -> 0x1A; else -> 0x26 }
+        fillPaint.color = baseColor
         canvas.drawRect(pillRect, fillPaint)
-        blurPrev?.let { drawCover(canvas, it, (0x9A * (1f - blurMix)).toInt()) }
-        blurCur?.let { drawCover(canvas, it, (0x9A * blurMix).toInt()) }
-        fillPaint.color = (accent and 0x00FFFFFF) or (0x26 shl 24)
-        canvas.drawRect(pillRect, fillPaint)
+        if (coverA > 0) {
+            blurPrev?.let { drawCover(canvas, it, (coverA * (1f - blurMix)).toInt()) }
+            blurCur?.let { drawCover(canvas, it, (coverA * blurMix).toInt()) }
+        }
+        if (tintA > 0) {
+            fillPaint.color = (accent and 0x00FFFFFF) or (tintA shl 24)
+            canvas.drawRect(pillRect, fillPaint)
+        }
         fillPaint.shader = LinearGradient(
             0f, pillRect.top, 0f, pillRect.top + pillRect.height() * 0.6f,
-            0x33FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP
+            if (islandStyle == 0) 0x0DFFFFFF else 0x33FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP
         )
         canvas.drawRect(pillRect, fillPaint)
         val sa = (0x30 + 0x40 * progress.coerceIn(0f, 1f)).toInt()

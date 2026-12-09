@@ -39,6 +39,7 @@ class HomeSettingsActivity : Activity() {
     private lateinit var tvOffset: TextView
     private lateinit var tvGoal: TextView
     private var syncing = false
+    private val styleViews = ArrayList<TextView>()
 
     private val d by lazy { resources.displayMetrics.density }
     private fun dp(v: Float): Int = (v * d).toInt()
@@ -184,6 +185,24 @@ class HomeSettingsActivity : Activity() {
         styleSeek(seekOffset)
         island.addView(seekOffset, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(2f) })
 
+        island.addView(label("Gaya Island", 12f, 0xB3FFFFFF.toInt()).apply { setPadding(0, dp(16f), 0, dp(6f)) })
+        val styleRow = LinearLayout(this)
+        listOf("Hitam", "Kaca bening", "Warna lagu").forEachIndexed { i, name ->
+            val t = label(name, 12.5f, Glass.WHITE, true)
+            t.gravity = Gravity.CENTER
+            t.setPadding(dp(8f), dp(10f), dp(8f), dp(10f))
+            t.isClickable = true
+            t.setOnClickListener {
+                IslandPrefs.setStyle(this, i)
+                IslandService.refresh(this)
+                refresh()
+                testIsland()
+            }
+            styleViews.add(t)
+            styleRow.addView(t, LinearLayout.LayoutParams(0, -2, 1f).apply { if (i > 0) marginStart = dp(8f) })
+        }
+        island.addView(styleRow)
+
         val btns = LinearLayout(this)
         btns.setPadding(0, dp(14f), 0, 0)
         btns.addView(pill("Tes tampilan", true) { testIsland() })
@@ -318,6 +337,14 @@ class HomeSettingsActivity : Activity() {
         tvOffset.text = off.toString() + " dp"
         seekOffset.isEnabled = en && can
         seekOffset.alpha = if (en && can) 1f else 0.4f
+        val cur = IslandPrefs.style(this)
+        styleViews.forEachIndexed { i, t ->
+            t.setTextColor(if (i == cur) Glass.INK else Glass.WHITE)
+            t.background = GradientDrawable().apply {
+                setCornerRadius(dpf(18f))
+                if (i == cur) setColor(0xFFFFFFFF.toInt()) else { setColor(0x1FFFFFFF); setStroke(dp(1f), 0x33FFFFFF) }
+            }
+        }
     }
 
     private fun askPermission() {
