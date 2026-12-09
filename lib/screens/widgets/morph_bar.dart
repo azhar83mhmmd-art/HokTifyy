@@ -3,7 +3,8 @@ import 'package:streambeats/core/widgets/stats_icon.dart';
 import 'dart:math' as math;
 import 'dart:ui' as ui show ImageFilter, lerpDouble;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Icon;
+import 'package:streambeats/core/icons/vynora_icon.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

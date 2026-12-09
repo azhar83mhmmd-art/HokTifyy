@@ -16,7 +16,8 @@ import 'package:streambeats/screens/screen/home_views/setting_views/lastfm_setti
 import 'package:streambeats/screens/screen/home_views/setting_views/player_setting.dart';
 import 'package:streambeats/screens/screen/home_views/setting_views/updates_setting.dart';
 import 'package:streambeats/screens/screen/plugin_manager_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Icon;
+import 'package:streambeats/core/icons/vynora_icon.dart';
 import 'package:streambeats/core/theme/app_theme.dart';
 import 'package:streambeats/screens/widgets/app_icon_picker.dart';
 import 'package:streambeats/services/app_icon_service.dart';
