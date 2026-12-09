@@ -174,13 +174,11 @@ internal object Motion {
     /** Animasi yang berjalan terus (equalizer) mati saat hemat baterai. */
     fun ambient(c: Context): Boolean {
         if (!enabled(c)) return false
-        return try {
-            val powerManager: PowerManager =
-                c.getSystemService(Context.POWER_SERVICE) as PowerManager
-            !powerManager.isPowerSaveMode
-        } catch (_: Throwable) {
-            true
-        }
+
+        val powerManager = c.getSystemService(Context.POWER_SERVICE) as? PowerManager
+            ?: return true
+
+        return !powerManager.isPowerSaveMode
     }
 }
 
