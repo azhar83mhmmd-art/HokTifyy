@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon gaya iPhone (SF Symbols-like), sumber: assets/icons/ios/lyrics.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M7.4,3.8 L16.6,3.8 C18.91966,3.8 20.8,5.680339999999999 20.8,8.0 L20.8,13.0 C20.8,15.31966 18.91966,17.2 16.6,17.2 L7.4,17.2 C5.08034,17.2 3.2,15.31966 3.2,13.0 L3.2,8.0 C3.2,5.680339999999999 5.08034,3.8 7.4,3.8 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"/>
+    <path android:pathData="M8.2,17.2 L8.2,20.8 L12.6,17.2"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"/>
+    <path android:pathData="M10.35,10.4 C10.35,11.035145 9.835144999999999,11.55 9.2,11.55 C8.564855,11.55 8.049999999999999,11.035145 8.049999999999999,10.4 C8.049999999999999,9.764855 8.564855,9.25 9.2,9.25 C9.835144999999999,9.25 10.35,9.764855 10.35,10.4 Z"
+        android:fillColor="#FFFFFFFF"/>
+    <path android:pathData="M15.950000000000001,10.4 C15.950000000000001,11.035145 15.435145,11.55 14.8,11.55 C14.164855000000001,11.55 13.65,11.035145 13.65,10.4 C13.65,9.764855 14.164855000000001,9.25 14.8,9.25 C15.435145,9.25 15.950000000000001,9.764855 15.950000000000001,10.4 Z"
+        android:fillColor="#FFFFFFFF"/>
+</vector>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon gaya iPhone (SF Symbols-like), sumber: assets/icons/ios/moon.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M20.2,14.4 C19.2,14.8 18,15 16.9,15 C13,15 9.8,11.8 9.8,7.9 C9.8,6.7 10,5.6 10.5,4.5 C6.9,5.6 4.2,8.8 4.2,12.7 C4.2,17.3 7.9,21 12.5,21 C16.3,21 19.4,18.5 20.2,14.4 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"/>
+</vector>

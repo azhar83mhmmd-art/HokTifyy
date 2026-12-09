@@ -1,4 +1,5 @@
 import 'package:streambeats/routes/app_router.dart';
+import 'package:streambeats/dynamic_island/vynora_island_card.dart';
 import 'package:streambeats/core/constants/route_paths.dart';
 import 'package:go_router/go_router.dart';
 import 'package:streambeats/services/supabase_auth_service.dart';
@@ -81,6 +82,8 @@ class SettingsView extends StatelessWidget {
                     ),
                   ),
                   _ProfileSection(),
+                  const SizedBox(height: 16),
+                  const VynoraIslandCard(),
                   const SizedBox(height: 16),
                   if (AppIconService.supported)
                     _SettingsSection(
