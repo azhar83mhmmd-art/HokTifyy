@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="vynora_launch_bg">#FF000000</color>
+    <!-- Android 11 ke bawah: jendela awal hitam polos tanpa gambar. -->
+    <style name="VynoraLaunchTheme" parent="@style/LaunchTheme">
+        <item name="android:windowBackground">@color/vynora_launch_bg</item>
+        <item name="android:windowDisablePreview">false</item>
+    </style>
+</resources>

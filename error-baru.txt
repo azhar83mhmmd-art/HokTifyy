@@ -1,0 +1,130 @@
+Build Android APK	Build APK	﻿2026-12-09T06:18:57.5324753Z ##[group]Run flutter build apk --release --android-skip-build-dependency-validation \
+Build Android APK	Build APK	2026-12-09T06:18:57.5325399Z ^[[36;1mflutter build apk --release --android-skip-build-dependency-validation \^[[0m
+Build Android APK	Build APK	2026-12-09T06:18:57.5325939Z ^[[36;1m  --build-name="$VERSION" --build-number="$BUILD" \^[[0m
+Build Android APK	Build APK	2026-12-09T06:18:57.5326409Z ^[[36;1m  --dart-define=SUPABASE_URL="$SUPABASE_URL" \^[[0m
+Build Android APK	Build APK	2026-12-09T06:18:57.5326863Z ^[[36;1m  --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" \^[[0m
+Build Android APK	Build APK	2026-12-09T06:18:57.5327340Z ^[[36;1m  --dart-define=GOOGLE_WEB_CLIENT_ID="$GOOGLE_WEB_CLIENT_ID" \^[[0m
+Build Android APK	Build APK	2026-12-09T06:18:57.5327795Z ^[[36;1m  --dart-define=HOKTIFYY_REPO="azhar83mhmmd-art/HokTifyy"^[[0m
+Build Android APK	Build APK	2026-12-09T06:18:57.5341646Z shell: /usr/bin/bash -e {0}
+Build Android APK	Build APK	2026-12-09T06:18:57.5342004Z env:
+Build Android APK	Build APK	2026-12-09T06:18:57.5342420Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+Build Android APK	Build APK	2026-12-09T06:18:57.5342988Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+Build Android APK	Build APK	2026-12-09T06:18:57.5343403Z   MAVEN_ARGS: -ntp
+Build Android APK	Build APK	2026-12-09T06:18:57.5343980Z   CARGO_HOME: /home/runner/.cargo
+Build Android APK	Build APK	2026-12-09T06:18:57.5344339Z   CARGO_INCREMENTAL: 0
+Build Android APK	Build APK	2026-12-09T06:18:57.5344682Z   CARGO_TERM_COLOR: always
+Build Android APK	Build APK	2026-12-09T06:18:57.5345077Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.44.9-x64/flutter
+Build Android APK	Build APK	2026-12-09T06:18:57.5345524Z   PUB_CACHE: /home/runner/.pub-cache
+Build Android APK	Build APK	2026-12-09T06:18:57.5345879Z   VERSION: 2.0.3
+Build Android APK	Build APK	2026-12-09T06:18:57.5346196Z   BUILD: 34
+Build Android APK	Build APK	2026-12-09T06:18:57.5346491Z   TAG: v2.0.3+34
+Build Android APK	Build APK	2026-12-09T06:18:57.5346921Z   SUPABASE_URL: ***
+Build Android APK	Build APK	2026-12-09T06:18:57.5347282Z   SUPABASE_ANON_KEY: ***
+Build Android APK	Build APK	2026-12-09T06:18:57.5347805Z   GOOGLE_WEB_CLIENT_ID: ***
+Build Android APK	Build APK	2026-12-09T06:18:57.5348131Z ##[endgroup]
+Build Android APK	Build APK	2026-12-09T06:18:58.1095442Z Upgrading build.gradle.kts
+Build Android APK	Build APK	2026-12-09T06:20:07.8106364Z Running Gradle task 'assembleRelease'...                        
+Build Android APK	Build APK	2026-12-09T06:20:07.8112046Z    ✅ key.properties found - configuring release signing
+Build Android APK	Build APK	2026-12-09T06:20:07.8113471Z    Keystore file path: ***.jks
+Build Android APK	Build APK	2026-12-09T06:20:07.8114610Z    Key alias: ***
+Build Android APK	Build APK	2026-12-09T06:20:07.8115206Z    Keystore file exists: true
+Build Android APK	Build APK	2026-12-09T06:20:07.8116124Z    Keystore file path: /home/runner/work/HokTifyy/HokTifyy/android/***.jks
+Build Android APK	Build APK	2026-12-09T06:20:07.8117162Z    ✅ Release signing config created successfully with V1 & V2 signing
+Build Android APK	Build APK	2026-12-09T06:20:07.8118442Z    📦 Release build: Using release signing config
+Build Android APK	Build APK	2026-12-09T06:20:10.0009813Z Checking the license for package NDK (Side by side) 28.2.13676358 in /usr/local/lib/android/sdk/licenses
+Build Android APK	Build APK	2026-12-09T06:20:10.0010673Z License for package NDK (Side by side) 28.2.13676358 accepted.
+Build Android APK	Build APK	2026-12-09T06:20:10.0011252Z Preparing "Install NDK (Side by side) 28.2.13676358 v.28.2.13676358".
+Build Android APK	Build APK	2026-12-09T06:20:31.3999625Z "Install NDK (Side by side) 28.2.13676358 v.28.2.13676358" ready.
+Build Android APK	Build APK	2026-12-09T06:20:31.4002035Z Installing NDK (Side by side) 28.2.13676358 in /usr/local/lib/android/sdk/ndk/28.2.13676358
+Build Android APK	Build APK	2026-12-09T06:20:31.4002792Z "Install NDK (Side by side) 28.2.13676358 v.28.2.13676358" complete.
+Build Android APK	Build APK	2026-12-09T06:20:31.8004254Z "Install NDK (Side by side) 28.2.13676358 v.28.2.13676358" finished.
+Build Android APK	Build APK	2026-12-09T06:22:27.9011412Z Downloading file from: https://github.com/media-kit/libmpv-android-audio-build/releases/download/v1.1.8/default-arm64-v8a.jar
+Build Android APK	Build APK	2026-12-09T06:22:28.2999321Z Downloading file from: https://github.com/media-kit/libmpv-android-audio-build/releases/download/v1.1.8/default-armeabi-v7a.jar
+Build Android APK	Build APK	2026-12-09T06:22:28.5999769Z Downloading file from: https://github.com/media-kit/libmpv-android-audio-build/releases/download/v1.1.8/default-x86_64.jar
+Build Android APK	Build APK	2026-12-09T06:22:28.7999659Z Downloading file from: https://github.com/media-kit/libmpv-android-audio-build/releases/download/v1.1.8/default-x86.jar
+Build Android APK	Build APK	2026-12-09T06:22:53.0999584Z Checking the license for package Android SDK Platform 31 in /usr/local/lib/android/sdk/licenses
+Build Android APK	Build APK	2026-12-09T06:22:53.1000655Z License for package Android SDK Platform 31 accepted.
+Build Android APK	Build APK	2026-12-09T06:22:53.1001236Z Preparing "Install Android SDK Platform 31 (revision 1)".
+Build Android APK	Build APK	2026-12-09T06:22:55.3008325Z "Install Android SDK Platform 31 (revision 1)" ready.
+Build Android APK	Build APK	2026-12-09T06:22:55.3010120Z Installing Android SDK Platform 31 in /usr/local/lib/android/sdk/platforms/android-31
+Build Android APK	Build APK	2026-12-09T06:22:55.3011206Z "Install Android SDK Platform 31 (revision 1)" complete.
+Build Android APK	Build APK	2026-12-09T06:22:55.3011999Z "Install Android SDK Platform 31 (revision 1)" finished.
+Build Android APK	Build APK	2026-12-09T06:22:55.4003460Z Checking the license for package Android SDK Platform 33 in /usr/local/lib/android/sdk/licenses
+Build Android APK	Build APK	2026-12-09T06:22:55.4004631Z License for package Android SDK Platform 33 accepted.
+Build Android APK	Build APK	2026-12-09T06:22:55.4006831Z Preparing "Install Android SDK Platform 33 (revision 3)".
+Build Android APK	Build APK	2026-12-09T06:22:58.1001748Z "Install Android SDK Platform 33 (revision 3)" ready.
+Build Android APK	Build APK	2026-12-09T06:22:58.1003053Z Installing Android SDK Platform 33 in /usr/local/lib/android/sdk/platforms/android-33
+Build Android APK	Build APK	2026-12-09T06:22:58.1004500Z "Install Android SDK Platform 33 (revision 3)" complete.
+Build Android APK	Build APK	2026-12-09T06:22:58.1005428Z "Install Android SDK Platform 33 (revision 3)" finished.
+Build Android APK	Build APK	2026-12-09T06:22:59.3998414Z Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
+Build Android APK	Build APK	2026-12-09T06:22:59.4208230Z License for package CMake 3.22.1 accepted.
+Build Android APK	Build APK	2026-12-09T06:22:59.4208970Z Preparing "Install CMake 3.22.1 v.3.22.1".
+Build Android APK	Build APK	2026-12-09T06:23:00.1999686Z "Install CMake 3.22.1 v.3.22.1" ready.
+Build Android APK	Build APK	2026-12-09T06:23:00.2002739Z Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
+Build Android APK	Build APK	2026-12-09T06:23:00.2003806Z "Install CMake 3.22.1 v.3.22.1" complete.
+Build Android APK	Build APK	2026-12-09T06:23:00.2997090Z "Install CMake 3.22.1 v.3.22.1" finished.
+Build Android APK	Build APK	2026-12-09T06:23:01.1021206Z /home/runner/work/HokTifyy/HokTifyy/l10n.yaml: The argument "synthetic-package" no longer has any effect and should be removed. See http://flutter.dev/to/flutter-gen-deprecation
+Build Android APK	Build APK	2026-12-09T06:23:28.3004544Z Expected to find fonts for (packages/cupertino_icons/CupertinoIcons, MaterialIcons, VynoraStatsGlyph, ..., packages/iconsx_plus/MingCute, packages/iconsx_plus/AntDesign), but found (MaterialIcons, packages/iconsx_plus/AntDesign, packages/iconsx_plus/FontAwesome, packages/iconsx_plus/MingCute). This usually means you are referring to font families in an IconData class but not including them in the assets section of your pubspec.yaml, are missing the package that would include them, or are missing "uses-material-design: true".
+Build Android APK	Build APK	2026-12-09T06:23:28.4024736Z Font asset "AntDesign.ttf" was tree-shaken, reducing it from 232272 to 1160 bytes (99.5% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Build Android APK	Build APK	2026-12-09T06:23:28.4045380Z Font asset "FontAwesome.ttf" was tree-shaken, reducing it from 593984 to 2700 bytes (99.5% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Build Android APK	Build APK	2026-12-09T06:23:28.4077587Z Font asset "MingCute.ttf" was tree-shaken, reducing it from 691744 to 37108 bytes (94.6% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Build Android APK	Build APK	2026-12-09T06:23:28.4105115Z Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 14232 bytes (99.1% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Build Android APK	Build APK	2026-12-09T06:23:55.3997870Z Resolving dependencies...
+Build Android APK	Build APK	2026-12-09T06:23:55.5999299Z Downloading packages...
+Build Android APK	Build APK	2026-12-09T06:23:55.5999996Z + adaptive_number 1.0.0
+Build Android APK	Build APK	2026-12-09T06:23:55.6000345Z + args 2.4.2 (2.7.0 available)
+Build Android APK	Build APK	2026-12-09T06:23:55.6000765Z + async 2.13.1
+Build Android APK	Build APK	2026-12-09T06:23:55.6001814Z + build_tool 1.0.0 from path /home/runner/work/HokTifyy/HokTifyy/rust_builder/cargokit/gradle/../build_tool
+Build Android APK	Build APK	2026-12-09T06:23:55.6002550Z + collection 1.18.0 (1.19.1 available)
+Build Android APK	Build APK	2026-12-09T06:23:55.6002890Z + convert 3.1.1 (3.1.2 available)
+Build Android APK	Build APK	2026-12-09T06:23:55.6003213Z + crypto 3.0.3 (3.0.8 available)
+Build Android APK	Build APK	2026-12-09T06:23:55.6004215Z + ed25519_edwards 0.3.1 (0.3.2 available)
+Build Android APK	Build APK	2026-12-09T06:23:55.6004825Z + fixnum 1.1.1
+Build Android APK	Build APK	2026-12-09T06:23:55.6006227Z + github 9.17.0 (9.26.0 available)
+Build Android APK	Build APK	2026-12-09T06:23:55.6006764Z + hex 0.2.0
+Build Android APK	Build APK	2026-12-09T06:23:55.6007170Z + http 1.1.0 (1.6.0 available)
+Build Android APK	Build APK	2026-12-09T06:23:55.6007953Z + http_parser 4.0.2 (4.1.2 available)
+Build Android APK	Build APK	2026-12-09T06:23:55.6008428Z + json_annotation 4.12.0
+Build Android APK	Build APK	2026-12-09T06:23:55.6008793Z + logging 1.2.0 (1.3.0 available)
+Build Android APK	Build APK	2026-12-09T06:23:55.6009112Z + meta 1.19.0
+Build Android APK	Build APK	2026-12-09T06:23:55.6009352Z + path 1.8.0 (1.9.1 available)
+Build Android APK	Build APK	2026-12-09T06:23:55.6009673Z + petitparser 5.4.0 (7.3.0 available)
+Build Android APK	Build APK	2026-12-09T06:23:55.6010425Z + source_span 1.10.0 (1.10.2 available)
+Build Android APK	Build APK	2026-12-09T06:23:55.6010711Z + string_scanner 1.4.1
+Build Android APK	Build APK	2026-12-09T06:23:55.6011324Z + term_glyph 1.2.2
+Build Android APK	Build APK	2026-12-09T06:23:55.6011931Z + toml 0.14.0 (0.18.0 available)
+Build Android APK	Build APK	2026-12-09T06:23:55.6012492Z + typed_data 1.4.0
+Build Android APK	Build APK	2026-12-09T06:23:55.6013091Z + version 3.0.0 (3.0.2 available)
+Build Android APK	Build APK	2026-12-09T06:23:55.6013816Z + yaml 3.1.2 (3.1.4 available)
+Build Android APK	Build APK	2026-12-09T06:23:55.6014521Z Changed 25 dependencies!
+Build Android APK	Build APK	2026-12-09T06:23:55.6015296Z 15 packages have newer versions incompatible with dependency constraints.
+Build Android APK	Build APK	2026-12-09T06:23:55.6015880Z Try `dart pub outdated` for more information.
+Build Android APK	Build APK	2026-12-09T06:23:55.6016528Z Compiling bin/build_tool_runner.dart to kernel file bin/build_tool_runner.dill.
+Build Android APK	Build APK	2026-12-09T06:23:56.4999368Z INFO: Precompiled binaries are disabled
+Build Android APK	Build APK	2026-12-09T06:23:56.5998020Z INFO: Building rust_lib_streambeats for armv7-linux-androideabi
+Build Android APK	Build APK	2026-12-09T06:26:09.6001996Z INFO: Building rust_lib_streambeats for aarch64-linux-android
+Build Android APK	Build APK	2026-12-09T06:28:08.8998538Z INFO: Building rust_lib_streambeats for x86_64-linux-android
+Build Android APK	Build APK	2026-12-09T06:31:07.5015255Z Caught exception: Already watching path: /home/runner/work/HokTifyy/HokTifyy/android
+Build Android APK	Build APK	2026-12-09T06:31:12.0034754Z e: file:///home/runner/work/HokTifyy/HokTifyy/android/app/src/main/kotlin/com/***/app/Glass.kt:177:16 Return type mismatch: expected 'kotlin.Boolean', actual 'kotlin.Any'.
+Build Android APK	Build APK	2026-12-09T06:31:12.0065051Z e: file:///home/runner/work/HokTifyy/HokTifyy/android/app/src/main/kotlin/com/***/app/Glass.kt:180:13 Syntax error: Unexpected token.
+Build Android APK	Build APK	2026-12-09T06:31:12.0066586Z e: file:///home/runner/work/HokTifyy/HokTifyy/android/app/src/main/kotlin/com/***/app/Glass.kt:180:14 Unresolved reference 'powerManager'.
+Build Android APK	Build APK	2026-12-09T06:31:12.0083126Z e: file:///home/runner/work/HokTifyy/HokTifyy/android/app/src/main/kotlin/com/***/app/Glass.kt:180:26 Syntax error: Expecting an element.
+Build Android APK	Build APK	2026-12-09T06:31:12.0085589Z e: file:///home/runner/work/HokTifyy/HokTifyy/android/app/src/main/kotlin/com/***/app/Glass.kt:180:42 Syntax error: Expecting an element.
+Build Android APK	Build APK	2026-12-09T06:31:12.3008646Z 
+Build Android APK	Build APK	2026-12-09T06:31:12.3025123Z FAILURE: Build failed with an exception.
+Build Android APK	Build APK	2026-12-09T06:31:12.3030491Z 
+Build Android APK	Build APK	2026-12-09T06:31:12.3030966Z * What went wrong:
+Build Android APK	Build APK	2026-12-09T06:31:12.3031542Z Execution failed for task ':app:compileReleaseKotlin'.
+Build Android APK	Build APK	2026-12-09T06:31:12.3032653Z > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+Build Android APK	Build APK	2026-12-09T06:31:12.3033906Z    > Compilation error. See log for more details
+Build Android APK	Build APK	2026-12-09T06:31:12.3034359Z 
+Build Android APK	Build APK	2026-12-09T06:31:12.3034586Z * Try:
+Build Android APK	Build APK	2026-12-09T06:31:12.3035065Z > Run with --stacktrace option to get the stack trace.
+Build Android APK	Build APK	2026-12-09T06:31:12.3044678Z > Run with --info or --debug option to get more log output.
+Build Android APK	Build APK	2026-12-09T06:31:12.3047400Z > Run with --scan to get full insights.
+Build Android APK	Build APK	2026-12-09T06:31:12.3048252Z > Get more help at https://help.gradle.org.
+Build Android APK	Build APK	2026-12-09T06:31:12.3048655Z 
+Build Android APK	Build APK	2026-12-09T06:31:12.3048929Z BUILD FAILED in 12m 12s
+Build Android APK	Build APK	2026-12-09T06:31:12.7103152Z Running Gradle task 'assembleRelease'...                          734.6s
+Build Android APK	Build APK	2026-12-09T06:31:12.7178243Z Gradle task assembleRelease failed with exit code 1
+Build Android APK	Build APK	2026-12-09T06:31:12.7238097Z ##[error]Process completed with exit code 1.

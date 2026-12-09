@@ -1,54 +1,28 @@
-# Vynora v2: Intro, Dynamic Island, Widget
+# Vynora: Intro, Dynamic Island, dan 4 Widget
 
-Isi zip ini menimpa zip sebelumnya (struktur folder sama).
+## Isi baru
+- Intro: vynora_intro.webm diputar native di atas Flutter saat aplikasi dibuka (ketuk untuk lewati).
+- Pengaturan native "Dynamic Island & Widget" (tanpa perlu ubah Dart): tekan lama ikon aplikasi, atau lewat kartu pengantar yang muncul sekali setelah intro.
+- Widget: Pemutar (3 ukuran otomatis), Sampul, Streak, Hari Ini.
+- Streak dan Hari Ini dihitung dari lagu yang diputar (MediaSession yang sama), disimpan hanya di perangkat.
 
-## Yang baru
-1. **Animasi masuk aplikasi** memakai video `vynora_intro_v2_transparan.webm` (logo kaca + VYNORA MUSIC), diubah jadi `assets/vynora_intro.webp` supaya transparan dan tidak butuh paket tambahan.
-2. **Halaman "Dynamic Island & Widget"** baru, bergaya kaca: pratinjau island hidup, izin langkah demi langkah, posisi vertikal + preset, perilaku saat dijeda (8 dtk / 30 dtk / tetap tampil), kartu streak, galeri widget, pilihan warna.
-3. **5 widget**: Pemutar (3 ukuran otomatis), Streak, Statistik, Jam + pemutar mini, Sampul. 5 warna kaca (Aurora, Midnight, Ocean, Rose, Mono) berlaku ke semua widget.
-4. **Streak** dihitung di perangkat dari lama mendengarkan (1 menit per hari menjaga streak). Tanpa jaringan, tanpa perubahan di pemutar.
+## Pasang (Termux)
+    rm -rf ~/tmp-island && mkdir ~/tmp-island
+    unzip -o ~/storage/downloads/Vynora-widget-island.zip -d ~/tmp-island
+    cp -a ~/tmp-island/HokTifyy-main/. ~/hoktifyy/
+    rm -rf ~/tmp-island
+    cd ~/hoktifyy && git add -A && git commit -m "Intro, Island, widget baru" && git push
+    gh workflow run build-apk.yml && sleep 5 && gh run watch
 
-## Pasang (Termux, folder proyek ~/hoktifyy)
-```
-cd ~/hoktifyy
-unzip -o ~/storage/downloads/Vynora-widget-island-v2.zip -d /tmp/vy
-cp -r /tmp/vy/HokTifyy-main/* .
-```
+## Uji
+1. Buka aplikasi: intro tampil, lalu kartu pengantar (sekali).
+2. Tekan Atur sekarang: nyalakan Dynamic Island, beri izin, Tes tampilan.
+3. Tekan lama ikon aplikasi: ada "Island & Widget".
+4. Pasang keempat widget, putar lagu 1 menit, cek Streak dan Hari Ini.
 
-### 1. Intro
-`pubspec.yaml`, bagian `flutter:`:
-```
-  assets:
-    - assets/vynora_intro.webp
-```
-(jika sudah ada `assets:`, cukup tambah satu barisnya). Lalu di `main.dart`, bungkus halaman awal:
-```
-import 'package:<nama_package>/dynamic_island/vynora_splash.dart';
-...
-home: VynoraSplash(child: HalamanAwalMu()),
-```
-Ketuk layar setelah 1,2 detik untuk melewati intro. `VynoraSplash(enabled: false)` mematikannya.
-Berkas `res/drawable/launch_background.xml` dibuat hitam agar tidak ada kilatan putih sebelum intro.
-
-### 2. Menu pengaturan (ini yang tadinya tidak muncul)
-Kartu lama hanya muncul kalau barisnya ditambahkan sendiri ke halaman Pengaturan. Sekarang bisa otomatis:
-```
-python3 tools/pasang_pengaturan.py
-```
-Skrip mencari file Pengaturan, menambah import dan satu baris `VynoraHomeTile()`, dan menyimpan cadangan `.bak`. Kalau ada beberapa kandidat, jalankan ulang dengan path file-nya. Manual: tambahkan `const VynoraHomeTile()` di daftar halaman Pengaturan. `HomeFeaturesCard()` lama tetap jalan dan otomatis memakai tampilan baru.
-
-### 3. Build
-`flutter analyze`, lalu build seperti biasa (workflow dan signing tidak diubah).
-
-## Uji di perangkat
-- Buka aplikasi: intro tampil ±3,6 detik lalu masuk ke halaman awal.
-- Pengaturan > Dynamic Island & Widget: nyalakan, beri izin, geser posisi, tekan "Tes di layar".
-- Putar lagu >1 menit lalu buka halaman itu: streak jadi 1 dan batang hari ini muncul.
-- Tekan lama layar utama > Widget > Vynora: coba kelima widget, lalu ganti warna kaca dan lihat semua widget ikut berubah.
-- Widget Jam/Sampul: tombol putar mengendalikan lagu yang sama dengan aplikasi.
-
-## Arsitektur
-Tetap satu `MediaBridge` ke MediaSession audio_service. Widget dan island hanya membaca state. `ListenStats` (WidgetKit.kt) hanya mencatat menit putar per hari di SharedPreferences `vynora_stats`.
-
-## Belum disentuh
-Halaman pemutar (Now Playing seperti di screenshot) dan beranda tidak ada di zip ini, jadi tampilannya belum diubah. Kirim file Dart halaman itu untuk didesain ulang.
+## Pembaruan: splash, ikon iPhone, kaca natural
+- Splash sistem Android: kotak putih berisi ikon lama dihapus. Tema `VynoraLaunchTheme` (hitam polos, ikon splash transparan) dipasang di AndroidManifest, jadi layar langsung hitam lalu intro Vynora.
+- Ikon gaya iPhone (28 ikon): `assets/icons/ios/*.svg` (sumber), `res/drawable/ic_vy_*.xml` (native), dan `lib/ui/vy_icons.dart` (Flutter, tanpa paket tambahan): `VyIcon('home', size: 24, color: Colors.white)`.
+- Kaca lebih natural: rim putih halus (terang kiri atas, redup tengah), tanpa border pelangi, di widget, Island, kartu pengantar, dan menu native. Untuk Flutter: `VyGlass(child: ...)` di `lib/ui/vy_glass.dart`.
+- `VynoraIslandTile()` siap dipasang di halaman Pengaturan Flutter untuk membuka pengaturan Island & Widget.
+- `lib/ui/vy_player.dart`: `VyPlayerScreen` (pemutar penuh: sampul blur, seekbar, kontrol kaca). Widget mandiri, sambungkan ke handler audio_service lewat callback.

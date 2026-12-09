@@ -85,10 +85,6 @@ internal object WidgetRenderer : MediaBridge.Listener {
         handler.postDelayed(renderRun, delayMs)
     }
 
-    fun forgetAll() {
-        kinds.clear(); bgCache.clear(); artCache.clear()
-    }
-
     fun forget(id: Int) {
         kinds.remove(id); bgCache.remove(id); artCache.remove(id)
     }
@@ -111,12 +107,19 @@ internal object WidgetRenderer : MediaBridge.Listener {
     private fun renderNow() {
         val c = MediaBridge.app ?: return
         val mgr = AppWidgetManager.getInstance(c)
-        val all = ids(c, mgr)
-        if (all.isEmpty()) { shutdown(); return }
+        val players = ids(c, mgr)
+        val covers = mgr.getAppWidgetIds(ComponentName(c, VynoraCoverWidget::class.java))
+        val stats = mgr.getAppWidgetIds(ComponentName(c, StreakWidget::class.java)).size +
+            mgr.getAppWidgetIds(ComponentName(c, TodayWidget::class.java)).size
+        if (players.isEmpty() && covers.isEmpty() && stats == 0) { shutdown(); return }
         if (!MediaBridge.screenOn) { handler.removeCallbacks(tickRun); return }
         val s = MediaBridge.snapshot
-        for (id in all) {
+        for (id in players) {
             try { renderOne(c, mgr, id, s) } catch (t: Throwable) { Log.w("VynoraWidget", "render gagal", t) }
+        }
+        try { CoverRenderer.renderAll(c, mgr, covers, s) } catch (t: Throwable) { Log.w("VynoraWidget", "sampul gagal", t) }
+        if (stats > 0) {
+            try { StatRenderer.renderAll(c) } catch (t: Throwable) { Log.w("VynoraWidget", "statistik gagal", t) }
         }
         scheduleTick(s)
     }
@@ -144,12 +147,11 @@ internal object WidgetRenderer : MediaBridge.Listener {
         val sc = min(1f, 720f / max(wDp * dens, hDp * dens))
         val wPx = max(64, (wDp * dens * sc).toInt())
         val hPx = max(64, (hDp * dens * sc).toInt())
-        val theme = WidgetThemes.current(c)
-        val bgKey = s.trackKey + "|" + (s.art?.hashCode() ?: 0) + "|" + wPx + "x" + hPx + "|t" + theme.id
+        val bgKey = s.trackKey + "|" + (s.art?.hashCode() ?: 0) + "|" + wPx + "x" + hPx
         var bg = bgCache[id]?.takeIf { it.first == bgKey }?.second
         if (bg == null) {
             val accent = s.art?.let { Glass.dominant(it) } ?: Glass.CYAN
-            bg = Glass.widgetBackground(wPx, hPx, 26f * dens * sc, 1.4f * dens * sc, s.art, accent, theme)
+            bg = Glass.widgetBackground(wPx, hPx, 26f * dens * sc, 1.4f * dens * sc, s.art, accent)
             bgCache[id] = Pair(bgKey, bg)
         }
         v.setImageViewBitmap(R.id.w_bg, bg)

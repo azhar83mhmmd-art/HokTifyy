@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon gaya iPhone (SF Symbols-like), sumber: assets/icons/ios/home_fill.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M12,3.6 C12.4,3.6 12.7,3.7 13,4 L20.4,10.5 C20.8,10.8 21,11.3 21,11.8 L21,18.4 C21,19.9 19.9,21 18.4,21 L15,21 L15,15.5 C15,15.2 14.8,15 14.5,15 L9.5,15 C9.2,15 9,15.2 9,15.5 L9,21 L5.6,21 C4.1,21 3,19.9 3,18.4 L3,11.8 C3,11.3 3.2,10.8 3.6,10.5 L11,4 C11.3,3.7 11.6,3.6 12,3.6 Z"
+        android:fillColor="#FFFFFFFF"/>
+</vector>

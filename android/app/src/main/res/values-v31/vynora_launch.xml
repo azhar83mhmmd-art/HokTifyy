@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+: splash sistem dibuat hitam dengan ikon transparan (tanpa kotak putih). -->
+    <style name="VynoraLaunchTheme" parent="@style/LaunchTheme">
+        <item name="android:windowBackground">@color/vynora_launch_bg</item>
+        <item name="android:windowSplashScreenBackground">@color/vynora_launch_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/vynora_splash_blank</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@android:color/transparent</item>
+        <item name="android:windowSplashScreenAnimationDuration">0</item>
+    </style>
+</resources>

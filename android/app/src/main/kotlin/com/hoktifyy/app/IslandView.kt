@@ -61,9 +61,9 @@ internal class IslandView(context: Context, private val host: Host) : FrameLayou
         const val PAD_DP = 12f
         const val COMPACT_H_DP = 44f
         private val BORDER_COLORS = intArrayOf(
-            0xF28FE8FF.toInt(), 0xF2B69CFF.toInt(), 0x668FE8FF.toInt(), 0xF2B7F7D2.toInt(), 0xF28FE8FF.toInt()
+            0xB8FFFFFF.toInt(), 0x1AFFFFFF.toInt(), 0x59FFFFFF.toInt(), 0x14FFFFFF.toInt(), 0xB8FFFFFF.toInt()
         )
-        private val BORDER_POS = floatArrayOf(0f, 0.3f, 0.55f, 0.8f, 1f)
+        private val BORDER_POS = floatArrayOf(0f, 0.25f, 0.5f, 0.75f, 1f)
         private const val AUTO_COLLAPSE_MS = 6500L
     }
 

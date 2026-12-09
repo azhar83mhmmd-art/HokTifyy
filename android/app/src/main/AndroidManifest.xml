@@ -24,7 +24,7 @@
             android:name="com.hoktifyy.app.MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
-            android:theme="@style/LaunchTheme"
+            android:theme="@style/VynoraLaunchTheme"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:hardwareAccelerated="true"
             android:windowSoftInputMode="adjustResize">
@@ -415,40 +415,38 @@
             android:value="2" />
         <service android:name="com.hoktifyy.app.IslandService" android:exported="false" />
 
-        <receiver android:name="com.hoktifyy.app.VynoraWidget" android:exported="false" android:label="Vynora">
+        <receiver android:name="com.hoktifyy.app.VynoraWidget" android:exported="false" android:label="Vynora Pemutar">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/vynora_widget_info" />
         </receiver>
 
-        <receiver android:name="com.hoktifyy.app.VynoraStreakWidget" android:exported="false" android:label="Vynora Streak">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/vynora_widget_streak_info" />
-        </receiver>
-
-        <receiver android:name="com.hoktifyy.app.VynoraStatsWidget" android:exported="false" android:label="Vynora Statistik">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/vynora_widget_stats_info" />
-        </receiver>
-
-        <receiver android:name="com.hoktifyy.app.VynoraClockWidget" android:exported="false" android:label="Vynora Jam">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/vynora_widget_clock_info" />
-        </receiver>
-
         <receiver android:name="com.hoktifyy.app.VynoraCoverWidget" android:exported="false" android:label="Vynora Sampul">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/vynora_widget_cover_info" />
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/vynora_cover_info" />
         </receiver>
+
+        <receiver android:name="com.hoktifyy.app.StreakWidget" android:exported="false" android:label="Vynora Streak">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/vynora_streak_info" />
+        </receiver>
+
+        <receiver android:name="com.hoktifyy.app.TodayWidget" android:exported="false" android:label="Vynora Hari Ini">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/vynora_today_info" />
+        </receiver>
+
+        <activity android:name="com.hoktifyy.app.HomeSettingsActivity" android:exported="false"
+            android:label="Dynamic Island &amp; Widget"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+
     </application>
 
     <queries>

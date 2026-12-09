@@ -1,7 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon gaya iPhone (SF Symbols-like), sumber: assets/icons/ios/flame.svg -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#FFFFFFFF"
-        android:pathData="M12.6,2.2 C12.9,4.6 11.9,6.4 10.5,8 C9.1,9.6 7,11.4 7,14.6 C7,18.1 9.6,21.5 12.2,21.8 C15.4,22.1 18,19.4 18,15.9 C18,13.3 16.6,11.6 15.6,10.4 C15.5,11.8 14.9,12.8 13.9,13.1 C14.6,10.1 14.1,5.6 12.6,2.2 Z"/>
-    <path android:fillColor="#66000000"
-        android:pathData="M12.1,21.8 C10.4,21.6 9.3,20.1 9.3,18.4 C9.3,16.6 10.6,15.6 11.5,14.4 C11.9,15.4 12.6,15.9 13.3,16.1 C14.1,16.6 14.8,17.6 14.5,19.1 C14.2,20.5 13.2,21.9 12.1,21.8 Z"/>
+    <path android:pathData="M12.2,2.6 C12.6,6 16.8,8.2 16.8,13.4 C16.8,16.3 14.7,18.7 12,18.7 C9.3,18.7 7.2,16.3 7.2,13.4 C7.2,11.6 8,10.3 8.9,9.4 C9.1,10.6 9.7,11.3 10.5,11.5 C10,8.3 10.8,5 12.2,2.6 Z"
+        android:fillColor="#FFFFFFFF"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"/>
 </vector>

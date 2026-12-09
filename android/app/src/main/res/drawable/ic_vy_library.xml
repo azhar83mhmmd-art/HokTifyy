@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon gaya iPhone (SF Symbols-like), sumber: assets/icons/ios/library.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M11.5,17.4 C11.5,19.001669999999997 10.20167,20.299999999999997 8.6,20.299999999999997 C6.998329999999999,20.299999999999997 5.699999999999999,19.001669999999997 5.699999999999999,17.4 C5.699999999999999,15.798329999999998 6.998329999999999,14.499999999999998 8.6,14.499999999999998 C10.20167,14.499999999999998 11.5,15.798329999999998 11.5,17.4 Z"
+        android:fillColor="#FFFFFFFF"/>
+    <path android:pathData="M11.5,17.4 L11.5,5.4 L19,7.4 L19,10.4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"/>
+</vector>

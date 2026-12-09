@@ -1,5 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon gaya iPhone (SF Symbols-like), sumber: assets/icons/ios/pause.svg -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#FFFFFFFF"
-        android:pathData="M7,5 L9.5,5 A1,1 0 0,1 10.5,6 L10.5,18 A1,1 0 0,1 9.5,19 L7,19 A1,1 0 0,1 6,18 L6,6 A1,1 0 0,1 7,5 Z M14.5,5 L17,5 A1,1 0 0,1 18,6 L18,18 A1,1 0 0,1 17,19 L14.5,19 A1,1 0 0,1 13.5,18 L13.5,6 A1,1 0 0,1 14.5,5 Z"/>
+    <path android:pathData="M7.8,4.8 L8.7,4.8 C9.52845,4.8 10.2,5.47155 10.2,6.3 L10.2,17.7 C10.2,18.52845 9.52845,19.2 8.7,19.2 L7.8,19.2 C6.97155,19.2 6.3,18.52845 6.3,17.7 L6.3,6.3 C6.3,5.47155 6.97155,4.8 7.8,4.8 Z"
+        android:fillColor="#FFFFFFFF"/>
+    <path android:pathData="M15.3,4.8 L16.2,4.8 C17.02845,4.8 17.7,5.47155 17.7,6.3 L17.7,17.7 C17.7,18.52845 17.02845,19.2 16.2,19.2 L15.3,19.2 C14.47155,19.2 13.8,18.52845 13.8,17.7 L13.8,6.3 C13.8,5.47155 14.47155,4.8 15.3,4.8 Z"
+        android:fillColor="#FFFFFFFF"/>
 </vector>

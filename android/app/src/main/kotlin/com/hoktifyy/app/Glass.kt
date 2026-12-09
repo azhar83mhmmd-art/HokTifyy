@@ -96,11 +96,28 @@ internal object Glass {
         return out
     }
 
-    /** Latar widget: kaca tembus pandang + blur cover + sorot + border holografik bergradien. */
-    fun widgetBackground(
-        w: Int, h: Int, radius: Float, strokePx: Float, art: Bitmap?, accent: Int,
-        theme: WidgetTheme = WidgetThemes.all[0]
-    ): Bitmap {
+    /** Pinggiran kaca: kilau putih di sudut kiri atas, redup di tengah, pantulan lembut di kanan bawah. */
+    fun rim(c: Canvas, w: Int, h: Int, radius: Float, strokePx: Float) {
+        val sp = Paint(Paint.ANTI_ALIAS_FLAG)
+        sp.style = Paint.Style.STROKE
+        sp.strokeWidth = strokePx
+        sp.shader = LinearGradient(
+            0f, 0f, w.toFloat(), h.toFloat(),
+            intArrayOf(0xCCFFFFFF.toInt(), 0x33FFFFFF, 0x14FFFFFF, 0x66FFFFFF),
+            floatArrayOf(0f, 0.32f, 0.7f, 1f), Shader.TileMode.CLAMP
+        )
+        val half = strokePx / 2f
+        c.drawRoundRect(RectF(half, half, w - half, h - half), radius - half, radius - half, sp)
+        // garis dalam tipis supaya ketebalan kaca terasa
+        sp.shader = null
+        sp.color = 0x0FFFFFFF
+        sp.strokeWidth = strokePx * 0.8f
+        val g = strokePx * 1.6f
+        c.drawRoundRect(RectF(g, g, w - g, h - g), radius - g, radius - g, sp)
+    }
+
+    /** Latar widget: kaca beku natural (blur cover + tint warna lagu), sorot lembut, rim putih halus. */
+    fun widgetBackground(w: Int, h: Int, radius: Float, strokePx: Float, art: Bitmap?, accent: Int): Bitmap {
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
         val rect = RectF(0f, 0f, w.toFloat(), h.toFloat())
@@ -109,58 +126,49 @@ internal object Glass {
         c.save()
         c.clipPath(clip)
         if (art != null) {
-            p.color = 0x990B1210.toInt()
+            p.color = 0xB30B1210.toInt()
             c.drawRect(rect, p)
             val blur = blurred(art, 96, 96)
             val bp = Paint(Paint.FILTER_BITMAP_FLAG)
-            bp.alpha = 0x78
+            bp.alpha = 0x8C
             val s = max(w / 96f, h / 96f)
             val dw = 96f * s
             val dh = 96f * s
             c.drawBitmap(blur, null, RectF((w - dw) / 2f, (h - dh) / 2f, (w + dw) / 2f, (h + dh) / 2f), bp)
             blur.recycle()
-            p.color = (accent and 0x00FFFFFF) or (0x2A shl 24)
+            p.color = (accent and 0x00FFFFFF) or (0x1F shl 24)
             c.drawRect(rect, p)
         } else {
             p.shader = LinearGradient(
                 0f, 0f, w.toFloat(), h.toFloat(),
-                intArrayOf(theme.bg1, theme.bg2, theme.bg3),
+                intArrayOf(0xEB1B2A26.toInt(), 0xEB141A1E.toInt(), 0xEB1C1B2A.toInt()),
                 floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP
             )
             c.drawRect(rect, p)
             p.shader = RadialGradient(
-                w * 0.15f, h * 0.1f, max(w, h) * 0.7f,
-                intArrayOf(theme.glowA, theme.glowA and 0x00FFFFFF), null, Shader.TileMode.CLAMP
-            )
-            c.drawRect(rect, p)
-            p.shader = RadialGradient(
-                w * 0.95f, h * 1.0f, max(w, h) * 0.7f,
-                intArrayOf(theme.glowB, theme.glowB and 0x00FFFFFF), null, Shader.TileMode.CLAMP
+                w * 0.15f, h * 0.05f, max(w, h) * 0.75f,
+                intArrayOf(0x2EFFFFFF, 0x00FFFFFF), null, Shader.TileMode.CLAMP
             )
             c.drawRect(rect, p)
         }
+        // lapisan frosted: putih sangat tipis
+        p.shader = null
+        p.color = 0x0DFFFFFF
+        c.drawRect(rect, p)
+        // sorot cahaya lembut dari kiri atas
         p.shader = RadialGradient(
-            w * 0.18f, 0f, max(w, h) * 0.85f,
-            intArrayOf(0x38FFFFFF, 0x00FFFFFF), null, Shader.TileMode.CLAMP
+            w * 0.12f, 0f, max(w, h) * 0.9f,
+            intArrayOf(0x40FFFFFF, 0x00FFFFFF), null, Shader.TileMode.CLAMP
         )
         c.drawRect(rect, p)
+        // bayangan dalam bawah supaya teks terbaca
         p.shader = LinearGradient(
-            0f, h * 0.35f, 0f, h.toFloat(), 0x00000000, 0x66000000, Shader.TileMode.CLAMP
+            0f, h * 0.4f, 0f, h.toFloat(), 0x00000000, 0x59000000, Shader.TileMode.CLAMP
         )
         c.drawRect(rect, p)
         p.shader = null
         c.restore()
-
-        val sp = Paint(Paint.ANTI_ALIAS_FLAG)
-        sp.style = Paint.Style.STROKE
-        sp.strokeWidth = strokePx
-        sp.shader = LinearGradient(
-            0f, 0f, w.toFloat(), h.toFloat(),
-            intArrayOf(theme.s1, theme.s2, theme.s3, theme.s1),
-            floatArrayOf(0f, 0.38f, 0.7f, 1f), Shader.TileMode.CLAMP
-        )
-        val half = strokePx / 2f
-        c.drawRoundRect(RectF(half, half, w - half, h - half), radius - half, radius - half, sp)
+        rim(c, w, h, radius, strokePx)
         return bmp
     }
 }
@@ -174,11 +182,10 @@ internal object Motion {
     /** Animasi yang berjalan terus (equalizer) mati saat hemat baterai. */
     fun ambient(c: Context): Boolean {
         if (!enabled(c)) return false
-
-        val powerManager = c.getSystemService(Context.POWER_SERVICE) as? PowerManager
-            ?: return true
-
-        return !powerManager.isPowerSaveMode
+        return try {
+            val pm = c.getSystemService(Context.POWER_SERVICE) as PowerManager
+            pm.isPowerSaveMode.not()
+        } catch (_: Throwable) { true }
     }
 }
 
