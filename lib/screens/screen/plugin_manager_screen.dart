@@ -56,7 +56,7 @@ class _PluginManagerScreenState extends State<PluginManagerScreen> {
       child: DefaultTabController(
         length: 2,
         child: Scaffold(
-          backgroundColor: Default_Theme.themeColor,
+          backgroundColor: Colors.transparent,
           appBar: _buildAppBar(context, l10n),
           body: TabBarView(
             physics: const BouncingScrollPhysics(),
@@ -128,7 +128,7 @@ class _PluginManagerScreenState extends State<PluginManagerScreen> {
   PreferredSizeWidget _buildAppBar(
       BuildContext context, AppLocalizations l10n) {
     return AppBar(
-      backgroundColor: Default_Theme.themeColor,
+      backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       leadingWidth: 64,
@@ -1056,7 +1056,7 @@ class _PluginDetailSheet extends StatelessWidget {
   void _showKeysDialog(BuildContext context, Manifest manifest) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: Default_Theme.themeColor,
+      backgroundColor: const Color(0xE61B1C21),
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(24))),

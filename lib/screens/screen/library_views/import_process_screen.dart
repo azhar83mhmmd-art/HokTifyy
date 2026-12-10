@@ -49,7 +49,7 @@ class _ImportProcessScreenState extends State<ImportProcessScreen> {
         if (context.mounted) context.pop();
       },
       child: Scaffold(
-        backgroundColor: Default_Theme.themeColor,
+        backgroundColor: Colors.transparent,
         appBar: _buildAppBar(context),
         body: Center(
           child: ConstrainedBox(

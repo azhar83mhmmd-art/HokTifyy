@@ -25,6 +25,7 @@ class SearchTexts {
   String get recentSearches => _t('Pencarian Terbaru', 'Recent Searches');
   String get clear => _t('Hapus', 'Clear');
   String get online => 'Online';
+  String get radio => 'Radio';
   String get localLibrary => _t('Perpustakaan Lokal', 'Local Library');
   String get hint =>
       _t('Cari lagu, artis, album...', 'Search songs, artists, albums...');
@@ -101,11 +102,11 @@ const List<_MoodSpec> _moods = [
   _MoodSpec('K-Pop & J-Pop', 'K-Pop & J-Pop', 'K-Pop J-Pop Viral Hits',
       Color(0xFFEC4899)),
   _MoodSpec('Indie Akustik', 'Indie Acoustic', 'Indie Acoustic Folk Chill',
-      Color(0xFF10B981)),
+      Color(0xFF8C96A3)),
   _MoodSpec('Gas Olahraga', 'Workout Boost', 'Workout Gym Phonk EDM',
       Color(0xFFEF4444)),
   _MoodSpec('Nyetir Malam', 'Late Night Drive', 'Synthwave Night Drive Music',
-      Color(0xFF34D399)),
+      Color(0xFFDCE3EA)),
   _MoodSpec('Fokus & Belajar', 'Focus & Study', 'Lo-Fi Study Beats Instrumental',
       Color(0xFF06B6D4)),
 ];

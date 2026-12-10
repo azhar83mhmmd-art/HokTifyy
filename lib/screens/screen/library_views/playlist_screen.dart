@@ -134,7 +134,7 @@ class _PlaylistViewState extends State<PlaylistView> {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: Default_Theme.themeColor,
+      backgroundColor: Colors.transparent,
       extendBodyBehindAppBar: true,
       appBar: _buildAppBar(),
       body: BlocBuilder<CurrentPlaylistCubit, CurrentPlaylistState>(
@@ -710,7 +710,7 @@ class _PlaylistViewState extends State<PlaylistView> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: Default_Theme.themeColor,
+        backgroundColor: const Color(0xE61B1C21),
         title: Text(l10n.dialogDownloadPlaylist,
             style: const TextStyle(color: Colors.white)),
         content: Text(
@@ -772,7 +772,7 @@ class _PlaylistViewState extends State<PlaylistView> {
           builder: (sbCtx, sbSetState) {
             setStateRef = sbSetState;
             return AlertDialog(
-              backgroundColor: Default_Theme.themeColor,
+              backgroundColor: const Color(0xE61B1C21),
               contentPadding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
               content: SizedBox(
                 width: 320,

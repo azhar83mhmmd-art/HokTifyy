@@ -280,7 +280,7 @@ class _ChartScreenBodyState extends State<_ChartScreenBody> {
         if (context.mounted) context.pop();
       },
       child: Scaffold(
-        backgroundColor: Default_Theme.themeColor,
+        backgroundColor: Colors.transparent,
         extendBodyBehindAppBar: true,
         appBar: AppBar(
           backgroundColor: Colors.transparent,

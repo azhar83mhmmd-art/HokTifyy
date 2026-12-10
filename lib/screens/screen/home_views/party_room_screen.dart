@@ -65,7 +65,7 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
     final inParty = SupabasePartyService.currentRole != PartyRole.none;
     
     return Scaffold(
-      backgroundColor: Default_Theme.themeColor,
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,

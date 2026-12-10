@@ -136,7 +136,7 @@ class _RepositoryDetailScreenState extends State<RepositoryDetailScreen> {
     final repo = widget.repository;
 
     return Scaffold(
-      backgroundColor: Default_Theme.themeColor,
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,

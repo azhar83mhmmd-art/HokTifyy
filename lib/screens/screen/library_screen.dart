@@ -96,7 +96,7 @@ class _LibraryScreenViewState extends State<_LibraryScreenView> {
   void _showSharedPlaylistOpts(BuildContext context, String code, String title) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF17181D),
+      backgroundColor: const Color(0xE61B1C21),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
@@ -382,7 +382,7 @@ SliverToBoxAdapter(
                               height: 48,
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
-                                  colors: [Color(0xFF10B981), Color(0xFF047857)],
+                                  colors: [Color(0xFF8C96A3), Color(0xFF047857)],
                                   begin: Alignment.topLeft,
                                   end: Alignment.bottomRight,
                                 ),
@@ -576,8 +576,8 @@ SliverToBoxAdapter(
       pinned: false,
       automaticallyImplyLeading: false,
       titleSpacing: 16,
-      surfaceTintColor: Default_Theme.themeColor,
-      backgroundColor: Default_Theme.themeColor,
+      surfaceTintColor: const Color(0xD9121316),
+      backgroundColor: const Color(0xD9121316),
       title: Row(
         children: [
           // Judul boleh mengecil agar tombol di kanan tidak pernah terdorong keluar.

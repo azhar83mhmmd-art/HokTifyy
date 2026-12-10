@@ -174,10 +174,10 @@ class _AddToPlaylistScreenState extends State<AddToPlaylistScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      backgroundColor: Default_Theme.themeColor,
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
-        backgroundColor: Default_Theme.themeColor,
-        surfaceTintColor: Default_Theme.themeColor,
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
         leading: IconButton(
           icon: const Icon(
             Icons.arrow_back_rounded,
@@ -369,7 +369,7 @@ class _AddToPlaylistScreenState extends State<AddToPlaylistScreen> {
                                                       height: 50,
                                                       decoration: BoxDecoration(
                                                         gradient: const LinearGradient(
-                                                          colors: [Color(0xFF10B981), Color(0xFF047857)],
+                                                          colors: [Color(0xFF8C96A3), Color(0xFF047857)],
                                                           begin: Alignment.topLeft,
                                                           end: Alignment.bottomRight,
                                                         ),

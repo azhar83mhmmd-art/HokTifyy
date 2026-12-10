@@ -72,7 +72,7 @@ class VyPlayerScreen extends StatelessWidget {
     final artSize = (size.width - 64).clamp(220.0, 420.0);
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0B1210),
+      backgroundColor: Colors.transparent,
       body: Stack(
         fit: StackFit.expand,
         children: [

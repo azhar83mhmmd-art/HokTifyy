@@ -59,7 +59,7 @@ const List<FlameTier> kFlameTiers = [
   FlameTier(
     name: 'Api Hijau',
     minDays: 30,
-    colors: [0xFF0E9F6E, 0xFF34D399, 0xFFC8FFE6],
+    colors: [0xFF0E9F6E, 0xFFDCE3EA, 0xFFC8FFE6],
     blurb: 'Sebulan konsisten. Api langka berwarna zamrud.',
   ),
   FlameTier(

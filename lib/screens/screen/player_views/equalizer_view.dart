@@ -270,7 +270,7 @@ class _EqualizerViewState extends State<EqualizerView>
     const accent = Default_Theme.accentColor2;
 
     return Scaffold(
-      backgroundColor: Default_Theme.themeColor,
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,

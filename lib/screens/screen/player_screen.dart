@@ -80,7 +80,7 @@ class _AudioPlayerViewState extends State<AudioPlayerView> {
 
   void _openLyrics() {
     Navigator.of(context).push(PageRouteBuilder(
-      pageBuilder: (_, __, ___) => const FullscreenLyricsView(),
+      pageBuilder: (_, __, ___) => const GlassBackdrop(child: FullscreenLyricsView()),
       transitionsBuilder: (_, a, __, c) => FadeTransition(opacity: a, child: c),
       transitionDuration: const Duration(milliseconds: 300),
     ));
@@ -106,7 +106,7 @@ class _AudioPlayerViewState extends State<AudioPlayerView> {
         );
 
     return Scaffold(
-      backgroundColor: Default_Theme.themeColor,
+      backgroundColor: Colors.transparent,
       resizeToAvoidBottomInset: false,
       body: isMobile
           ? LayoutBuilder(

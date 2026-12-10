@@ -37,7 +37,7 @@ class _PluginRepositoryViewState extends State<PluginRepositoryView> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: Default_Theme.themeColor,
+        backgroundColor: const Color(0xE61B1C21),
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),

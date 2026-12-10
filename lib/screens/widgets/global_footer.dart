@@ -118,7 +118,7 @@ class _GlobalFooterState extends State<GlobalFooter> {
           },
           child: Scaffold(
             key: GlobalFooter.scaffoldKey,
-            backgroundColor: Default_Theme.themeColor,
+            backgroundColor: Colors.transparent,
             drawerScrimColor: Colors.black.withValues(alpha: 0.5),
             drawer: HomeSidebarDrawer(navigationShell: navigationShell),
             // Mobile: konten meluncur di belakang kaca MorphBar.
@@ -128,7 +128,7 @@ class _GlobalFooterState extends State<GlobalFooter> {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment(0, -0.1),
-                  colors: [Color(0xFF14241D), Default_Theme.themeColor],
+                  colors: [Color(0xFF1C1E24), Default_Theme.themeColor],
                 ),
               ),
               child: NotificationListener<ScrollNotification>(

@@ -1,3 +1,4 @@
+import 'package:streambeats/core/theme/app_theme.dart';
 import 'package:streambeats/core/config/app_config.dart';
 import 'dart:async';
 import 'dart:developer';
@@ -146,10 +147,11 @@ class _GlobalEventListenerState extends State<GlobalEventListener> {
             Navigator.of(dialogContext).push(
               PageRouteBuilder(
                 pageBuilder: (context, animation, secondaryAnimation) =>
-                    ChangelogScreen(
+                    GlassBackdrop(
+                        child: ChangelogScreen(
                   changelogText: s.changeLogs,
                   showOlderVersions: false,
-                ),
+                )),
                 transitionsBuilder:
                     (context, animation, secondaryAnimation, child) {
                   final tween = Tween<Offset>(

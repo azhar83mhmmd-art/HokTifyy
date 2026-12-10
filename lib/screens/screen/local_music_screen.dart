@@ -128,7 +128,7 @@ class _LocalMusicScreenState extends State<LocalMusicScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Default_Theme.themeColor,
+        backgroundColor: Colors.transparent,
         body: BlocConsumer<LocalMusicCubit, LocalMusicState>(
           listener: (context, state) {
             if (state is LocalMusicLoaded) {
@@ -515,7 +515,7 @@ class _LocalMusicScreenState extends State<LocalMusicScreen> {
       floating: true,
       pinned: false,
       surfaceTintColor: Colors.transparent,
-      backgroundColor: Default_Theme.themeColor,
+      backgroundColor: const Color(0xD9121316),
       automaticallyImplyLeading: false,
       titleSpacing: 16,
       title: AnimatedSwitcher(

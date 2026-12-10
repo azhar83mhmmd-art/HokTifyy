@@ -40,7 +40,7 @@ class HomeSidebarDrawer extends StatelessWidget {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
-          backgroundColor: const Color(0xFF17181D),
+          backgroundColor: const Color(0xE61B1C21),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
           title: const Text(
             'Kirim Umpan Balik',
@@ -126,7 +126,7 @@ class HomeSidebarDrawer extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF17181D),
+        backgroundColor: const Color(0xE61B1C21),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Text(
           'Pusat Bantuan',
@@ -184,7 +184,7 @@ class HomeSidebarDrawer extends StatelessWidget {
   void _shareApp(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0C0D10),
+      backgroundColor: const Color(0xE61B1C21),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
@@ -201,7 +201,7 @@ class HomeSidebarDrawer extends StatelessWidget {
     final currentIdx = navigationShell.currentIndex;
 
     return Drawer(
-      backgroundColor: const Color(0xFF0B0B0C),
+      backgroundColor: const Color(0xE61B1C21),
       child: SafeArea(
         child: Column(
           children: [
@@ -564,7 +564,7 @@ class HomeSidebarDrawer extends StatelessWidget {
                 width: 6,
                 height: 6,
                 decoration: const BoxDecoration(
-                  color: Color(0xFF34D399),
+                  color: Color(0xFFDCE3EA),
                   shape: BoxShape.circle,
                 ),
               )

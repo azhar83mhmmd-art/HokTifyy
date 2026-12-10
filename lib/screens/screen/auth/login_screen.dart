@@ -197,7 +197,7 @@ class _LoginBodyState extends State<_LoginBody> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Default_Theme.themeColor,
+      backgroundColor: Colors.transparent,
       body: Stack(
         children: [
           const _GlowBackground(),
@@ -560,7 +560,7 @@ class _GlowBackground extends StatelessWidget {
     return IgnorePointer(
       child: Stack(
         children: [
-          Positioned(top: -140, left: -120, child: orb(const Color(0xFF10B981), 440)),
+          Positioned(top: -140, left: -120, child: orb(const Color(0xFF8C96A3), 440)),
           Positioned(bottom: -160, right: -140, child: orb(const Color(0xFFC026D3), 460)),
         ],
       ),

@@ -100,7 +100,7 @@ class _SongInfoScreenState extends State<SongInfoScreen> {
     final imageUrl = song.thumbnail.urlHigh ?? song.thumbnail.url;
 
     return Scaffold(
-      backgroundColor: Default_Theme.themeColor,
+      backgroundColor: Colors.transparent,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,

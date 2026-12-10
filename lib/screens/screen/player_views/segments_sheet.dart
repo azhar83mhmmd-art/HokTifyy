@@ -17,7 +17,7 @@ void showSegmentsSheet(
 }) {
   showModalBottomSheet(
     context: context,
-    backgroundColor: const Color(0xFF121212),
+    backgroundColor: const Color(0xE61B1C21),
     isScrollControlled: true,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(16)),

@@ -111,7 +111,7 @@ class _StatsViewState extends State<_StatsView> {
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
     return Scaffold(
-      backgroundColor: Default_Theme.themeColor,
+      backgroundColor: Colors.transparent,
       body: SafeArea(
         bottom: false,
         child: BlocBuilder<StatsCubit, StatsState>(

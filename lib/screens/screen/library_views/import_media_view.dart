@@ -31,7 +31,7 @@ class _ImportMediaFromPlatformsViewState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Default_Theme.themeColor,
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -146,7 +146,7 @@ class _ImportMediaFromPlatformsViewState
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: Default_Theme.themeColor,
+        backgroundColor: const Color(0xE61B1C21),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
         contentPadding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
@@ -385,7 +385,7 @@ class _ImportMediaFromPlatformsViewState
     return showDialog<String>(
       context: context,
       builder: (dialogCtx) => AlertDialog(
-        backgroundColor: Default_Theme.themeColor,
+        backgroundColor: const Color(0xE61B1C21),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
         contentPadding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
@@ -480,7 +480,7 @@ class _ImportMediaFromPlatformsViewState
     return showDialog<String>(
       context: context,
       builder: (dialogCtx) => AlertDialog(
-        backgroundColor: Default_Theme.themeColor,
+        backgroundColor: const Color(0xE61B1C21),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
         contentPadding: const EdgeInsets.fromLTRB(24, 0, 24, 24),

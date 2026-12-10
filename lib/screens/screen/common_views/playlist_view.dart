@@ -122,7 +122,7 @@ class _OnlPlaylistViewState extends State<OnlPlaylistView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Default_Theme.themeColor,
+      backgroundColor: Colors.transparent,
       extendBodyBehindAppBar: true,
       appBar: _buildAppBar(),
       body: Stack(

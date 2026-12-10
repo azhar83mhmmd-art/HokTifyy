@@ -87,7 +87,7 @@ class StreamBeatsMusicPlayer extends BaseAudioHandler
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF17181D),
+        backgroundColor: const Color(0xE61B1C21),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text(
           'Keluar dari Room?',

@@ -19,7 +19,7 @@ class _ArchPainter extends CustomPainter {
     final shader = const LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
-      colors: [Color(0xFF34D399), Color(0xFFB7F7D2)],
+      colors: [Color(0xFFDCE3EA), Color(0xFFF4F7FA)],
     ).createShader(Offset.zero & size);
 
     Paint stroke(double width, double alpha) => Paint()

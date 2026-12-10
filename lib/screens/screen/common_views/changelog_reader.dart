@@ -1,3 +1,4 @@
+import 'package:streambeats/core/theme/app_theme.dart';
 import 'package:streambeats/blocs/settings_cubit/cubit/settings_cubit.dart';
 import 'package:streambeats/screens/screen/home_views/setting_views/about.dart';
 import 'package:flutter/material.dart';
@@ -256,7 +257,7 @@ class ChangelogScreen extends StatelessWidget {
             onPressed: () async {
               await Navigator.of(context).maybePop();
               Navigator.of(context).push(PageRouteBuilder(
-                pageBuilder: (_, __, ___) => const About(),
+                pageBuilder: (_, __, ___) => const GlassBackdrop(child: About()),
                 transitionsBuilder: (_, animation, secondaryAnimation, child) {
                   final offsetAnimation = Tween<Offset>(
                     begin: const Offset(0, 0.1),

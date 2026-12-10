@@ -131,7 +131,7 @@ class _FullscreenLyricsViewState extends State<FullscreenLyricsView> {
     final isDesktop = MediaQuery.of(context).size.width > 600;
 
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: Colors.transparent,
       resizeToAvoidBottomInset: false,
       body: GestureDetector(
         onTap: _toggleControls,

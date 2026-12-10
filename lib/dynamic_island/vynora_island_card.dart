@@ -211,7 +211,7 @@ class _VynoraIslandCardState extends State<VynoraIslandCard> with WidgetsBinding
           color: const Color(0x1FB7F7D2),
           borderRadius: BorderRadius.circular(16),
         ),
-        child: Center(child: VyIcon(name, size: 26, color: const Color(0xFFB7F7D2))),
+        child: Center(child: VyIcon(name, size: 26, color: const Color(0xFFF4F7FA))),
       );
 
   Widget _pill(String text, String icon, VoidCallback? onTap, {bool primary = false}) {

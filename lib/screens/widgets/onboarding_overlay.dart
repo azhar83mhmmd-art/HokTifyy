@@ -176,7 +176,7 @@ class _OnboardingOverlayState extends State<OnboardingOverlay> {
         builder: (context) {
           final l10n = AppLocalizations.of(context);
           if (l10n == null) {
-            return const Scaffold(backgroundColor: Default_Theme.themeColor);
+            return const Scaffold(backgroundColor: Colors.transparent);
           }
 
           final languageItems = _buildLanguageItems(l10n);
@@ -190,7 +190,7 @@ class _OnboardingOverlayState extends State<OnboardingOverlay> {
           final textTheme = Theme.of(context).textTheme;
 
           return Scaffold(
-            backgroundColor: Default_Theme.themeColor,
+            backgroundColor: Colors.transparent,
             body: Container(
               decoration: BoxDecoration(
                 gradient: LinearGradient(

@@ -637,7 +637,7 @@ class ProgressBarGradients {
 
   static const cyberBlue = [Color(0xFF00F2FF), Color(0xFF007BFF)];
 
-  static const neonLime = [Color(0xFF81FF8A), Color(0xFF1DB954)];
+  static const neonLime = [Color(0xFF81FF8A), Color(0xFFDCE3EA)];
 
   static const solarFlare = [Color(0xFFFFD200), Color(0xFFFF7B00)];
 }

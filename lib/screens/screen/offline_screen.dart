@@ -163,8 +163,8 @@ SliverToBoxAdapter(
     return SliverAppBar(
       floating: true,
       pinned: true,
-      surfaceTintColor: Default_Theme.themeColor,
-      backgroundColor: Default_Theme.themeColor,
+      surfaceTintColor: const Color(0xD9121316),
+      backgroundColor: const Color(0xD9121316),
       title: AnimatedSwitcher(
         duration: const Duration(milliseconds: 350),
         transitionBuilder: (Widget child, Animation<double> animation) {

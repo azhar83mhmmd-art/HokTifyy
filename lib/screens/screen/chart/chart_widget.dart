@@ -101,7 +101,7 @@ class ChartWidget extends StatelessWidget {
                     width: 44,
                     height: 44,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFB7F7D2),
+                      color: Color(0xFFF4F7FA),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(MingCute.play_fill,

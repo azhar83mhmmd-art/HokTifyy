@@ -38,21 +38,21 @@ class _PlaylistEditViewState extends State<PlaylistEditView> {
 
         if (isLoading) {
           return const Scaffold(
-            backgroundColor: Default_Theme.themeColor,
+            backgroundColor: Colors.transparent,
             body: Center(child: CircularProgressIndicator()),
           );
         }
 
         return Scaffold(
-          backgroundColor: Default_Theme.themeColor,
+          backgroundColor: Colors.transparent,
           body: CustomScrollView(
             slivers: [
               SliverAppBar(
                 floating: true,
                 centerTitle: true,
-                surfaceTintColor: Default_Theme.themeColor,
+                surfaceTintColor: const Color(0xD9121316),
                 foregroundColor: Default_Theme.primaryColor1,
-                backgroundColor: Default_Theme.themeColor,
+                backgroundColor: const Color(0xD9121316),
                 title: Text(
                   'Edit Playlist',
                   style: Default_Theme.secondoryTextStyleMedium.merge(

@@ -13,7 +13,7 @@ class StatisticsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Default_Theme.themeColor,
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -58,7 +58,7 @@ class StatisticsView extends StatelessWidget {
                             'Total Diputar',
                             '${historyTracks.length}',
                             MingCute.music_2_line,
-                            const Color(0xFF34D399),
+                            const Color(0xFFDCE3EA),
                           ),
                           _buildStatCard(
                             context,
@@ -323,7 +323,7 @@ class StatisticsView extends StatelessWidget {
                   child: LinearProgressIndicator(
                     value: ratio,
                     backgroundColor: Colors.white.withValues(alpha: 0.05),
-                    valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF34D399)),
+                    valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFDCE3EA)),
                     minHeight: 6,
                   ),
                 ),
