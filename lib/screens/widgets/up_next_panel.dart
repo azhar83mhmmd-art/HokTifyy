@@ -25,7 +25,8 @@ class _UpNextStyles {
         fontWeight: FontWeight.w500),
   );
   static const panelBorderRadius =
-      BorderRadius.vertical(top: Radius.circular(25));
+      BorderRadius.only(
+      topLeft: Radius.circular(28), topRight: Radius.circular(28));
   static const desktopBorderRadius = BorderRadius.all(Radius.circular(25));
 }
 
@@ -238,7 +239,7 @@ class _PanelContent extends StatelessWidget {
             filter: ImageFilter.blur(sigmaX: 25, sigmaY: 25),
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.85),
+                color: const Color(0x8C2A3040),
                 borderRadius: _UpNextStyles.panelBorderRadius,
                 border: Border(
                     top: BorderSide(
@@ -369,8 +370,8 @@ class _ClearQueueButton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.06),
-          borderRadius: BorderRadius.circular(20),
+          color: Colors.white.withValues(alpha: 0.10),
+          borderRadius: BorderRadius.circular(24),
           border: Border.all(
             color: Colors.white.withValues(alpha: 0.18),
             width: 1,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:streambeats/core/theme/app_theme.dart';
 
 /// Kaca ringan untuk kartu/chip di daftar (tanpa BackdropFilter per item,
 /// supaya tetap mulus di Android menengah): isian putih tembus pandang
@@ -23,21 +24,14 @@ class GlassCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final r = BorderRadius.circular(radius);
+    final r = vynoraShape(radius);
     final base = tint ?? Colors.white;
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: r,
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            base.withValues(alpha: selected ? 0.30 : 0.13),
-            base.withValues(alpha: selected ? 0.16 : 0.05),
-          ],
-        ),
+        color: base.withValues(alpha: selected ? 0.16 : 0.065),
         border: Border.all(
-          color: Colors.white.withValues(alpha: selected ? 0.38 : 0.16),
+          color: Colors.white.withValues(alpha: selected ? 0.30 : 0.09),
           width: 1,
         ),
       ),

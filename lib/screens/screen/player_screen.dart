@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart' as material;
 import 'package:streambeats/screens/widgets/radial_quick_menu.dart';
 import 'dart:async';
 import 'dart:math' as math;
@@ -465,11 +466,11 @@ class CoverImageVolSlider extends StatelessWidget {
                         child: DecoratedBox(
                           key: ArtworkAnchors.cover,
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(28),
+                            borderRadius: vynoraShape(30),
                             boxShadow: [
                               BoxShadow(
-                                color: tint.withValues(alpha: 0.65),
-                                blurRadius: 46,
+                                color: Colors.black.withValues(alpha: 0.35),
+                                blurRadius: 32,
                                 spreadRadius: -6,
                                 offset: const Offset(0, 20),
                               ),
@@ -478,7 +479,7 @@ class CoverImageVolSlider extends StatelessWidget {
                           child: RadialMenuArtwork(
                             track: currentTrack,
                             child: ClipRRect(
-                              borderRadius: BorderRadius.circular(28),
+                              borderRadius: vynoraShape(30),
                               child: LoadImageCached(
                                 imageUrl: highResUrl,
                                 fallbackUrl: lowResUrl,
@@ -581,6 +582,22 @@ class _SongInfoRow extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         const _DownloadButton(),
+        IconButton(
+          tooltip: 'Buat Story',
+          icon: const material.Icon(material.Icons.ios_share_rounded,
+              color: Colors.white),
+          onPressed: () {
+            final mi = context
+                .read<StreamBeatsPlayerCubit>()
+                .streambeatsPlayer
+                .mediaItem
+                .valueOrNull;
+            openStoryStudio(context,
+                title: mi?.title,
+                artist: mi?.artist,
+                artUrl: mi?.artUri?.toString());
+          },
+        ),
         const PlayerLikeButton(),
       ],
     );

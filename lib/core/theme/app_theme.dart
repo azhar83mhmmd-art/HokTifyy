@@ -26,7 +26,7 @@ class AppTheme {
   // token tambahan untuk komponen
   static const surfaceColor = Color(0xE61B1C21);       // kartu, dialog, sheet
   static const surfaceHighColor = Color(0xEB27282E);   // snackbar, menu, chip
-  static const outlineColor = Color(0x29FFFFFF);       // garis tipis
+  static const outlineColor = Color(0x1AFFFFFF);       // garis tipis
   static const brandGradient = LinearGradient(
     colors: [Color(0x40FFFFFF), Color(0x1AFFFFFF)],
     begin: Alignment.topLeft,
@@ -138,7 +138,7 @@ class AppTheme {
         color: surfaceHighColor,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: vynoraShape(16),
           side: const BorderSide(color: outlineColor),
         ),
         textStyle: const TextStyle(color: primaryColor1),
@@ -159,7 +159,7 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: vynoraShape(18),
           side: const BorderSide(color: outlineColor),
         ),
       ),
@@ -167,7 +167,7 @@ class AppTheme {
         backgroundColor: surfaceColor,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: vynoraShape(24),
           side: const BorderSide(color: outlineColor),
         ),
       ),
@@ -176,7 +176,8 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         modalBackgroundColor: surfaceColor,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(28), topRight: Radius.circular(28)),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
@@ -185,7 +186,7 @@ class AppTheme {
         contentTextStyle: const TextStyle(color: primaryColor1, fontSize: 14),
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: vynoraShape(16),
           side: const BorderSide(color: outlineColor),
         ),
       ),
@@ -240,6 +241,25 @@ class AppTheme {
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.all(Radius.circular(16))),
       ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: const Color(0x14FFFFFF),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(18),
+            borderSide: const BorderSide(color: outlineColor)),
+        focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(18),
+            borderSide: const BorderSide(color: Color(0x80FFFFFF))),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(18)),
+      ),
+      tabBarTheme: const TabBarThemeData(
+        dividerColor: Colors.transparent,
+        indicatorColor: primaryColor1,
+        labelColor: primaryColor1,
+        unselectedLabelColor: primaryColor2,
+      ),
       dividerTheme: const DividerThemeData(color: outlineColor, thickness: 1),
     );
   }
@@ -247,7 +267,10 @@ class AppTheme {
 
 typedef Default_Theme = AppTheme;
 
-/// Latar lembut netral supaya efek kaca terlihat.
+/// Satu bentuk sudut untuk seluruh aplikasi.
+BorderRadius vynoraShape(double r) => BorderRadius.circular(r);
+
+/// Latar tenang: gelap netral dengan satu cahaya halus dari atas.
 class GlassBackdrop extends StatelessWidget {
   const GlassBackdrop({super.key, required this.child});
   final Widget child;
@@ -256,9 +279,10 @@ class GlassBackdrop extends StatelessWidget {
   Widget build(BuildContext context) => DecoratedBox(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF2A2D34), Color(0xFF0C0D10), Color(0xFF1B1D23)],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            stops: [0, .45],
+            colors: [Color(0xFF1D1F24), Color(0xFF101114)],
           ),
         ),
         child: child,
