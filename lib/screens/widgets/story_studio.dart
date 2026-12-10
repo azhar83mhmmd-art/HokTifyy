@@ -427,7 +427,7 @@ class _StoryStudioState extends State<StoryStudio> {
             for (final e in _moods.entries)
               _glass(
                 on: _tint == e.value.$1,
-                tap: () => setState(() => (_tint, _italic, _spin) = e.value),
+                tap: () => setState(() { _tint = e.value.$1; _italic = e.value.$2; _spin = e.value.$3; }),
                 child: Row(children: [
                   CircleAvatar(radius: 8, backgroundColor: e.value.$1),
                   const SizedBox(width: 8),
