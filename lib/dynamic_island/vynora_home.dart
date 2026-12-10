@@ -10,6 +10,7 @@ class HomeStatus {
     required this.offsetDp,
     required this.canPinWidget,
     required this.widgetCount,
+    this.style = 0,
   });
 
   final bool supported;
@@ -19,6 +20,9 @@ class HomeStatus {
   final int offsetDp;
   final bool canPinWidget;
   final int widgetCount;
+
+  /// Gaya island: 0 = hitam, 1 = kaca bening, 2 = warna lagu.
+  final int style;
 
   static const HomeStatus empty = HomeStatus(
     supported: false,
@@ -39,8 +43,20 @@ class HomeStatus {
       offsetDp: (m['offsetDp'] as num?)?.toInt() ?? 0,
       canPinWidget: m['canPinWidget'] == true,
       widgetCount: (m['widgetCount'] as num?)?.toInt() ?? 0,
+      style: ((m['style'] as num?)?.toInt() ?? VynoraHome._localStyle).clamp(0, 2).toInt(),
     );
   }
+
+  HomeStatus copyWith({int? style}) => HomeStatus(
+        supported: supported,
+        hasPermission: hasPermission,
+        enabled: enabled,
+        running: running,
+        offsetDp: offsetDp,
+        canPinWidget: canPinWidget,
+        widgetCount: widgetCount,
+        style: style ?? this.style,
+      );
 
   /// Island benar-benar aktif: dinyalakan pengguna dan izin overlay sudah ada.
   bool get active => enabled && hasPermission;
@@ -52,6 +68,10 @@ class VynoraHome {
   VynoraHome._();
 
   static const MethodChannel _channel = MethodChannel('vynora/home');
+
+  /// Gaya terakhir yang dipilih. Dipakai bila sisi Android belum melaporkan
+  /// atau belum mendukung gaya, supaya pilihan di kartu tidak mental balik.
+  static int _localStyle = 0;
 
   static Future<HomeStatus> status() async {
     try {
@@ -76,6 +96,26 @@ class VynoraHome {
     } on MissingPluginException {
       return HomeStatus.empty;
     }
+  }
+
+  /// Mengganti gaya island (0 hitam, 1 kaca bening, 2 warna lagu).
+  /// Mengembalikan status terbaru; gaya tetap tersimpan di sisi Dart
+  /// walaupun Android belum menangani metode `setStyle`.
+  static Future<HomeStatus> setStyle(int style) async {
+    final v = style.clamp(0, 2).toInt();
+    _localStyle = v;
+    try {
+      final m = await _channel.invokeMapMethod<String, dynamic>(
+        'setStyle',
+        <String, dynamic>{'style': v},
+      );
+      if (m != null) return HomeStatus.fromMap(m).copyWith(style: v);
+    } on PlatformException {
+      // jatuh ke status biasa di bawah
+    } on MissingPluginException {
+      // Android belum punya setStyle
+    }
+    return (await status()).copyWith(style: v);
   }
 
   /// Membuka layar izin "Tampil di atas aplikasi lain".
