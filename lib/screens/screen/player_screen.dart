@@ -1,5 +1,8 @@
 import 'package:streambeats/screens/widgets/radial_quick_menu.dart';
 import 'dart:async';
+import 'dart:math' as math;
+import 'package:streambeats/screens/widgets/story_studio.dart';
+import 'package:streambeats/screens/widgets/story_stats.dart';
 import 'dart:ui' show FontFeature, ImageFilter;
 
 import 'package:streambeats/blocs/downloader/cubit/downloader_cubit.dart';
@@ -37,7 +40,7 @@ import '../../blocs/mini_player/mini_player_cubit.dart';
 import 'player_views/fullscreen_lyrics_view.dart';
 
 /// Warna latar bawaan (violet gelap) bila sampul belum punya palet.
-const Color _kDefaultTint = Color(0xFF2D2057);
+const Color _kDefaultTint = Color(0xFF2A2D34);
 
 String _fmt(Duration d) {
   if (d.isNegative) d = Duration.zero;
@@ -191,6 +194,7 @@ class _PlayerUIState extends State<_PlayerUI> {
   void initState() {
     super.initState();
     final player = widget.musicPlayer;
+    StoryStats.attach(player);
     _mediaSub = player.mediaItem.listen((mi) {
       final artUri = mi?.artUri?.toString();
       if (artUri != _lastArtUri) {
@@ -237,7 +241,15 @@ class _PlayerUIState extends State<_PlayerUI> {
         _PlayerBackdrop(tint: _tint, artUri: _lastArtUri),
         SafeArea(
           bottom: false,
-          child: Column(
+          // Layar pendek / landscape: bisa digulir, tidak overflow.
+          child: LayoutBuilder(
+            builder: (context, box) => SingleChildScrollView(
+              physics: box.maxHeight < 660
+                  ? const ClampingScrollPhysics()
+                  : const NeverScrollableScrollPhysics(),
+              child: SizedBox(
+                height: math.max(box.maxHeight, 660),
+                child: Column(
             children: [
               _PlayerTopBar(
                 showQueueTab: widget.showQueueTab,
@@ -249,7 +261,8 @@ class _PlayerUIState extends State<_PlayerUI> {
               Expanded(
                 child: Padding(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 42, vertical: 10),
+                      EdgeInsets.symmetric(
+                      horizontal: compact ? 28 : 42, vertical: 10),
                   child: CoverImageVolSlider(tint: _tint),
                 ),
               ),
@@ -262,6 +275,9 @@ class _PlayerUIState extends State<_PlayerUI> {
               ),
               const SizedBox(height: 72),
             ],
+                ),
+              ),
+            ),
           ),
         ),
       ],
@@ -867,7 +883,7 @@ class _PlayPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const fg = Color(0xFF06281D);
+    const fg = Color(0xFF15161A);
     return BlocBuilder<MiniPlayerCubit, MiniPlayerState>(
       builder: (context, state) {
         Widget icon;
@@ -1128,6 +1144,19 @@ class _ChipsRow extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
+          HokPillChip(
+            icon: Icons.ios_share_rounded,
+            label: 'Story',
+            highlighted: true,
+            onTap: () {
+              final mi = musicPlayer.mediaItem.valueOrNull;
+              openStoryStudio(context,
+                  title: mi?.title,
+                  artist: mi?.artist,
+                  artUrl: mi?.artUri?.toString());
+            },
+          ),
+          const SizedBox(width: 8),
           HokPillChip(
             icon: Icons.graphic_eq_rounded,
             label: 'EQ',

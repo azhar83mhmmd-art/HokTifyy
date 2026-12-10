@@ -187,7 +187,7 @@ class GlassCircleButton extends StatelessWidget {
         child: GlassSurface(
           circle: true,
           blur: blur,
-          tint: const Color(0xFF3A3D4A),
+          tint: const Color(0x2EFFFFFF),
           fillAlpha: 0.55,
           borderAlpha: 0.16,
           child: Center(
@@ -372,7 +372,7 @@ class _QuickTile extends StatelessWidget {
         onTap: onTap,
         child: GlassSurface(
           radius: 18,
-          tint: const Color(0xFF22242F),
+          tint: const Color(0x1AFFFFFF),
           fillAlpha: 0.74,
           borderAlpha: isCurrent ? 0.45 : 0.07,
           borderColor: isCurrent ? Default_Theme.accentColor2 : Colors.white,
@@ -437,7 +437,7 @@ class GlassStreakCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       child: GlassSurface(
         radius: 26,
-        tint: const Color(0xFF22242F),
+        tint: const Color(0x1AFFFFFF),
         fillAlpha: 0.70,
         borderAlpha: 0.08,
         padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
@@ -647,7 +647,7 @@ class GlassMoodChips extends StatelessWidget {
               },
               child: GlassSurface(
                 radius: 999,
-                tint: const Color(0xFF22242F),
+                tint: const Color(0x1AFFFFFF),
                 fillAlpha: 0.72,
                 borderAlpha: 0.08,
                 padding:
@@ -904,7 +904,7 @@ class _GlassPickListState extends State<GlassPickList> {
               height: 34,
               child: GlassSurface(
                 circle: true,
-                tint: const Color(0xFF22242F),
+                tint: const Color(0x1AFFFFFF),
                 fillAlpha: 0.85,
                 borderAlpha: 0.08,
                 child: const Center(

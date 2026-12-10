@@ -14,21 +14,21 @@ class AppTheme {
   // ---- Palet Vynora (hijau zamrud di atas hitam-charcoal) ----------------------
   static const themeColor = Color(0xFF000000);         // latar utama (tonal gelap, gaya Sonara)
   static const primaryColor1 = Color(0xFFFFFFFF);      // putih (teks utama)
-  static const primaryColor2 = Color(0xFFB4BDB8);      // teks sekunder
-  static const accentColor1 = Color(0xFF34D399);       // zamrud utama
-  static const accentColor1light = Color(0xFFA7F3D0);  // zamrud muda
-  static const accentColor2 = Color(0xFFB7F7D2);       // aksen terang (ikon/teks/tombol)
+  static const primaryColor2 = Color(0xFFB9BDC4);      // teks sekunder
+  static const accentColor1 = Color(0xFFDCE3EA);       // zamrud utama
+  static const accentColor1light = Color(0xFFF1F4F7);  // zamrud muda
+  static const accentColor2 = Color(0xFFF4F7FA);       // aksen terang (ikon/teks/tombol)
   // Token tonal Material 3 (Sonara): wadah aktif / pill navigasi
-  static const primaryContainerColor = Color(0xFF0E4B38);
-  static const onPrimaryContainerColor = Color(0xFFD3FBE6);
+  static const primaryContainerColor = Color(0x29FFFFFF);
+  static const onPrimaryContainerColor = Color(0xFFFFFFFF);
   static const successColor = Color(0xFF5EFF43);
 
   // token tambahan untuk komponen
-  static const surfaceColor = Color(0xFF16171C);       // kartu, dialog, sheet
-  static const surfaceHighColor = Color(0xFF202127);   // snackbar, menu, chip
-  static const outlineColor = Color(0x14FFFFFF);       // garis tipis
+  static const surfaceColor = Color(0xE61B1C21);       // kartu, dialog, sheet
+  static const surfaceHighColor = Color(0xEB27282E);   // snackbar, menu, chip
+  static const outlineColor = Color(0x29FFFFFF);       // garis tipis
   static const brandGradient = LinearGradient(
-    colors: [Color(0xFF10B981), Color(0xFF6EE7B7)],
+    colors: [Color(0x40FFFFFF), Color(0x1AFFFFFF)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
@@ -40,14 +40,19 @@ class AppTheme {
       surface: themeColor,
       surfaceContainerHighest: surfaceHighColor,
       outline: outlineColor,
-      onPrimary: Color(0xFF06281D), // teks gelap di atas tombol zamrud terang
+      onPrimary: Color(0xFF15161A), // teks gelap di atas tombol zamrud terang
       onSecondary: Colors.white,
       onSurface: Colors.white,  // Teks putih di atas background hitam
     );
 
     return ThemeData(
       useMaterial3: true,
-      scaffoldBackgroundColor: themeColor,
+      scaffoldBackgroundColor: Colors.transparent,
+      // Setiap halaman diberi latar kaca yang sama.
+      pageTransitionsTheme: const PageTransitionsTheme(builders: {
+        TargetPlatform.android: _GlassTransition(),
+        TargetPlatform.iOS: _GlassTransition(),
+      }),
       dialogBackgroundColor: surfaceColor,
       primaryColorDark: accentColor2,
       fontFamily: 'Inter',
@@ -95,9 +100,11 @@ class AppTheme {
         thickness: WidgetStateProperty.all(5),
       ),
       appBarTheme: const AppBarTheme(
-        backgroundColor: themeColor,
+        backgroundColor: Colors.transparent,
         foregroundColor: primaryColor1,
-        surfaceTintColor: themeColor,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
         iconTheme: IconThemeData(color: primaryColor1),
       ),
       progressIndicatorTheme:
@@ -113,8 +120,8 @@ class AppTheme {
         trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
         trackColor: WidgetStateProperty.resolveWith((states) =>
             states.contains(WidgetState.selected)
-                ? accentColor1
-                : Colors.white24),
+                ? Colors.white54
+                : Colors.white10),
       ),
       sliderTheme: SliderThemeData(
         activeTrackColor: accentColor2,
@@ -124,7 +131,7 @@ class AppTheme {
         trackHeight: 4,
       ),
       searchBarTheme: const SearchBarThemeData(
-        backgroundColor: WidgetStatePropertyAll(surfaceColor),
+        backgroundColor: WidgetStatePropertyAll(Color(0x1FFFFFFF)),
         elevation: WidgetStatePropertyAll(0),
       ),
       popupMenuTheme: PopupMenuThemeData(
@@ -184,8 +191,9 @@ class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: accentColor1,
+          backgroundColor: const Color(0x2EFFFFFF),
           foregroundColor: Colors.white,
+          side: const BorderSide(color: Color(0x40FFFFFF)),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
       ),
@@ -206,8 +214,8 @@ class AppTheme {
         style: TextButton.styleFrom(foregroundColor: accentColor1light),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: surfaceHighColor,
-        selectedColor: accentColor1.withValues(alpha: 0.35),
+        backgroundColor: const Color(0x14FFFFFF),
+        selectedColor: const Color(0x40FFFFFF),
         side: const BorderSide(color: outlineColor),
         labelStyle: const TextStyle(color: primaryColor1),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
@@ -238,3 +246,31 @@ class AppTheme {
 }
 
 typedef Default_Theme = AppTheme;
+
+/// Latar lembut netral supaya efek kaca terlihat.
+class GlassBackdrop extends StatelessWidget {
+  const GlassBackdrop({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF2A2D34), Color(0xFF0C0D10), Color(0xFF1B1D23)],
+          ),
+        ),
+        child: child,
+      );
+}
+
+class _GlassTransition extends PageTransitionsBuilder {
+  const _GlassTransition();
+
+  @override
+  Widget buildTransitions<T>(PageRoute<T> route, BuildContext context,
+          Animation<double> animation, Animation<double> secondary, Widget child) =>
+      const FadeUpwardsPageTransitionsBuilder().buildTransitions(
+          route, context, animation, secondary, GlassBackdrop(child: child));
+}

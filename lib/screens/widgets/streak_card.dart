@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:streambeats/core/icons/vynora_icon.dart';
 import 'package:streambeats/core/theme/app_theme.dart';
 import 'package:streambeats/screens/widgets/glass_card.dart';
+import 'package:streambeats/screens/widgets/story_studio.dart';
 import 'package:streambeats/services/streak/streak_service.dart';
 
 const _grayCols = <Color>[Color(0xFF4A4F57), Color(0xFF7C838D), Color(0xFFB9BFC7)];
@@ -107,7 +108,7 @@ class _StreakCardState extends State<StreakCard> with WidgetsBindingObserver {
             onLongPress: () => showStreakCelebration(context, s),
             child: GlassCard(
               radius: 22,
-              tint: gray ? _grayCols[0] : Color(tier.colors[1]),
+              tint: Colors.white,
               onTap: () => showFlameSheet(context),
               padding: const EdgeInsets.fromLTRB(14, 12, 16, 12),
               child: Row(
@@ -157,6 +158,20 @@ class _StreakCardState extends State<StreakCard> with WidgetsBindingObserver {
                             color: Colors.white.withValues(alpha: 0.72),
                           ),
                         ),
+                        if (_tierIndex(tier) + 1 < kFlameTiers.length) ...[
+                          const SizedBox(height: 8),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(9),
+                            child: LinearProgressIndicator(
+                              minHeight: 5,
+                              value: (s.count /
+                                      kFlameTiers[_tierIndex(tier) + 1].minDays)
+                                  .clamp(0.0, 1.0),
+                              color: gray ? _grayCols[2] : Color(tier.colors[1]),
+                              backgroundColor: Colors.white12,
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -217,6 +232,7 @@ Future<void> showFlameSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
+    useRootNavigator: true,
     backgroundColor: Colors.transparent,
     builder: (ctx) => const _FlameSheet(),
   );
@@ -235,9 +251,13 @@ class _FlameSheet extends StatelessWidget {
       minChildSize: 0.4,
       maxChildSize: 0.95,
       expand: false,
-      builder: (context, controller) => Container(
+      builder: (context, controller) => ClipRRect(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+        child: BackdropFilter(
+          filter: ui.ImageFilter.blur(sigmaX: 28, sigmaY: 28),
+          child: Container(
         decoration: BoxDecoration(
-          color: Default_Theme.themeColor,
+          color: const Color(0xB31B1C21),
           borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
           border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
         ),
@@ -276,19 +296,27 @@ class _FlameSheet extends StatelessWidget {
                           height: 1.4,
                           color: Colors.white.withValues(alpha: 0.7)),
                     ),
+                    const SizedBox(height: 14),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton(
+                        onPressed: () => openStoryStudio(context),
+                        child: const Text('Buat Story'),
+                      ),
+                    ),
                     const SizedBox(height: 16),
                   ],
                 ),
               ),
             ),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 140),
               sliver: SliverGrid(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
+                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 220,
                   mainAxisSpacing: 12,
                   crossAxisSpacing: 12,
-                  childAspectRatio: 0.86,
+                  childAspectRatio: 0.84,
                 ),
                 delegate: SliverChildBuilderDelegate(
                   (context, i) => _TierCard(
@@ -302,6 +330,8 @@ class _FlameSheet extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
         ),
       ),
     );
@@ -331,7 +361,7 @@ class _TierCard extends StatelessWidget {
             : '$left hari lagi';
     return Container(
       decoration: BoxDecoration(
-        color: Default_Theme.surfaceColor,
+        color: Colors.white.withValues(alpha: 0.07),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
           color: current
@@ -340,8 +370,11 @@ class _TierCard extends StatelessWidget {
           width: current ? 2 : 1,
         ),
       ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+      padding: const EdgeInsets.all(8),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Opacity(
             opacity: unlocked ? 1 : 0.55,
@@ -376,6 +409,7 @@ class _TierCard extends StatelessWidget {
             ],
           ),
         ],
+      ),
       ),
     );
   }
@@ -625,115 +659,120 @@ class _FlameIconState extends State<FlameIcon>
 }
 
 class _FlamePainter extends CustomPainter {
-  _FlamePainter({
-    required this.tier,
-    required this.level,
-    required this.t,
-    required this.lit,
-  });
+  _FlamePainter({required this.tier, required this.level, required this.t, required this.lit});
   final FlameTier tier;
   final int level;
   final double t;
   final bool lit;
 
-  // dx, lebar, tinggi, fase, miring (semua relatif terhadap ukuran)
-  static const _tg = <(double, double, double, double, double)>[
-    (0.0, .46, .84, 0.0, 0.0),
-    (-.20, .30, .55, 1.3, -.07),
-    (.20, .30, .50, 2.4, .07),
-    (-.31, .20, .34, 3.1, -.10),
-    (.31, .20, .32, 4.2, .10),
-  ];
-
-  Path _tongue(double cx, double by, double w, double h, double lean, double wob) {
-    final tx = cx + lean;
-    final ty = by - h;
-    return Path()
-      ..moveTo(cx - w / 2, by)
-      ..cubicTo(cx - w * .62, by - h * .34, cx - w * .14 + wob, by - h * .64, tx, ty)
-      ..cubicTo(cx + w * .22 + wob, by - h * .58, cx + w * .62, by - h * .32, cx + w / 2, by)
-      ..quadraticBezierTo(cx, by + w * .30, cx - w / 2, by)
-      ..close();
-  }
-
-  List<Color> _colors() {
-    if (!lit) return _grayCols;
-    if (tier.minDays >= 200) {
-      Color hue(double o) =>
-          HSVColor.fromAHSV(1, ((t + o) % 1.0) * 360, 0.8, 1).toColor();
-      return [hue(0), hue(.33), hue(.66)];
+  /// Bentuk lidah api dalam koordinat 0..1; ujungnya meliuk mengikuti [ph].
+  Path _shape(int style, double s, double ph) {
+    Offset o(double x, double y) =>
+        Offset((x + math.sin(ph + y * 5) * .03 * (1 - y)) * s, y * s);
+    final p = Path()..moveTo(o(.5, .91).dx, o(.5, .91).dy);
+    void c(double a, double b, double d, double e, double x, double y) {
+      final u = o(a, b), v = o(d, e), w = o(x, y);
+      p.cubicTo(u.dx, u.dy, v.dx, v.dy, w.dx, w.dy);
     }
-    return [for (final c in tier.colors) Color(c)];
+
+    c(.29, .91, .17, .81, .17, .66);
+    if (style == 0) {
+      c(.17, .47, .52, .36, .45, .08);
+      c(.67, .24, .83, .45, .83, .66);
+    } else if (style == 1) {
+      c(.17, .47, .49, .39, .43, .08);
+      c(.63, .17, .57, .33, .66, .44);
+      c(.71, .42, .73, .37, .72, .30);
+      c(.80, .43, .83, .55, .83, .66);
+    } else {
+      c(.17, .52, .24, .45, .30, .35);
+      c(.29, .47, .34, .52, .40, .49);
+      c(.51, .38, .37, .25, .43, .05);
+      c(.65, .17, .54, .34, .66, .45);
+      c(.73, .43, .75, .36, .73, .27);
+      c(.85, .42, .83, .54, .83, .66);
+    }
+    c(.83, .81, .71, .91, .5, .91);
+    return p..close();
   }
 
   @override
   void paint(Canvas canvas, Size size) {
     final s = size.width;
-    final cols = _colors();
+    final cols = lit ? [for (final c in tier.colors) Color(c)] : _grayCols;
     final ph = lit ? t * 2 * math.pi : 0.0;
-    final by = s * .90;
-    final n = level >= 3 ? 5 : (level >= 1 ? 3 : 1);
-    final boost = level >= 5 ? 1.08 : 1.0;
+    final style = level <= 1 ? 0 : (level <= 2 ? 1 : 2);
+    final center = Offset(s * .5, s * .6);
+    final bounds = Offset.zero & size;
 
     if (lit) {
-      final center = Offset(s * .5, s * .58);
       canvas.drawCircle(
         center,
         s * .5,
         Paint()
           ..shader = RadialGradient(colors: [
-            cols[1].withValues(alpha: .42 + .06 * math.sin(ph * 2)),
+            cols[1].withValues(alpha: .50 + .08 * math.sin(ph * 2)),
             cols[1].withValues(alpha: 0),
           ]).createShader(Rect.fromCircle(center: center, radius: s * .5)),
       );
-    }
-
-    final area = Rect.fromLTWH(0, s * .05, s, by - s * .05);
-    Shader grad(Color a, Color b) => LinearGradient(
-          begin: Alignment.bottomCenter,
-          end: Alignment.topCenter,
-          colors: [a, b],
-        ).createShader(area);
-
-    // Lapis: 0 luar, 1 tengah, 2 inti.
-    for (var layer = 0; layer < 3; layer++) {
-      final k = const [1.0, .68, .36][layer];
-      final paint = Paint()
-        ..shader = layer == 0
-            ? grad(cols[0], cols[1])
-            : layer == 1
-                ? grad(cols[1], cols[2])
-                : grad(cols[2], Colors.white);
-      final order = layer == 2 ? [0] : [for (var i = n - 1; i >= 0; i--) i];
-      for (final i in order) {
-        final g = _tg[i];
-        final off = g.$4;
-        final lean = g.$5 * s + math.sin(ph + off) * s * .035 * (i == 0 ? 1 : 1.4);
-        final wob = math.sin(ph * 2 + off) * s * .03;
-        final flick = 1 + math.sin(ph * 3 + off) * (lit ? .045 : 0);
-        canvas.drawPath(
-          _tongue(
-            s * (.5 + g.$1 * k.clamp(.5, 1.0)),
-            by - (layer == 0 ? 0 : s * .012 * layer),
-            s * g.$2 * k,
-            s * g.$3 * k * flick * boost,
-            lean * k,
-            wob * k,
-          ),
-          paint,
-        );
+      if (tier.minDays >= 100) {
+        final ray = Paint()
+          ..color = cols[2].withValues(alpha: .35)
+          ..strokeWidth = s * .018
+          ..strokeCap = StrokeCap.round;
+        for (var i = 0; i < 12; i++) {
+          final d = Offset.fromDirection(i * math.pi / 6 + t * math.pi / 6);
+          canvas.drawLine(center + d * s * .39, center + d * s * .47, ray);
+        }
       }
     }
 
+    canvas.drawOval(
+      Rect.fromCenter(center: Offset(s * .5, s * .93), width: s * .8, height: s * .07),
+      Paint()
+        ..color = cols[1].withValues(alpha: .35)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, s * .025),
+    );
+
+    Paint fill(List<Color> c) => Paint()
+      ..isAntiAlias = true
+      ..shader = LinearGradient(
+              begin: Alignment.bottomCenter, end: Alignment.topCenter, colors: c)
+          .createShader(bounds);
+
+    void layer(Path path, double k, Paint paint) {
+      canvas.save();
+      canvas.translate(s * .5 * (1 - k), s * .89 * (1 - k));
+      canvas.scale(k);
+      canvas.drawPath(path, paint);
+      canvas.restore();
+    }
+
+    final outer = _shape(style, s, ph);
+    canvas.drawPath(outer, fill([cols[0], Color.lerp(cols[0], cols[1], .55)!]));
+    layer(outer, .84, fill([cols[1], Color.lerp(cols[1], cols[2], .35)!]));
+    layer(_shape(0, s, ph + 1.6), .56, fill([Colors.white, cols[2]]));
+    layer(_shape(0, s, ph + 3.1), .30, Paint()
+      ..color = Colors.white.withValues(alpha: lit ? .95 : .55)
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, s * .02));
+    canvas.drawPath(
+      outer,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = s * .014
+        ..color = Colors.white.withValues(alpha: .22),
+    );
+
     if (lit) {
-      final count = 3 + level;
-      final p = Paint()..color = cols[2];
-      for (var i = 0; i < count; i++) {
-        final life = (t + i / count) % 1.0;
-        final x = s * (.5 + .24 * math.sin(i * 2.4 + life * 5));
-        final y = by - life * s * .98;
-        p.color = cols[2].withValues(alpha: (1 - life) * .9);
-        canvas.drawCircle(Offset(x, y), s * (.016 + .012 * (1 - life)), p);
+      final n = 4 + level;
+      for (var i = 0; i < n; i++) {
+        final life = (t + i / n) % 1.0;
+        final x = s * (.5 + .34 * math.sin(i * 2.4 + life * 3));
+        canvas.drawCircle(
+          Offset(x, s * (.75 - life * .72)),
+          s * (.008 + .014 * (1 - life)),
+          Paint()..color = cols[2].withValues(alpha: math.sin(life * math.pi)),
+        );
       }
     }
   }

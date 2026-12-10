@@ -36,13 +36,13 @@ class SettingsView extends StatelessWidget {
     final bottomSpace = media.padding.bottom + (canPop ? 32 : 168);
 
     return Scaffold(
-      backgroundColor: Default_Theme.themeColor,
+      backgroundColor: Colors.transparent,
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.center,
-            colors: [Color(0xFF14241D), Default_Theme.themeColor],
+            colors: [Color(0x14FFFFFF), Colors.transparent],
           ),
         ),
         child: SafeArea(
@@ -257,7 +257,7 @@ class _SettingsSection extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 24),
       decoration: BoxDecoration(
-        color: Default_Theme.surfaceColor.withValues(alpha: 0.92),
+        color: Colors.white.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(24),
       ),
       child: ClipRRect(

@@ -366,9 +366,9 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
                 clipBehavior: Clip.hardEdge,
                 children: [
                   // Pinggiran warna (aberasi kromatik) di kiri/kanan huruf.
-                  magnified(tinted(const Color(0x9900E5FF)),
+                  magnified(tinted(const Color(0x66FFFFFF)),
                       shift: const Offset(-1.6, 0)),
-                  magnified(tinted(const Color(0x99FF4DD8)),
+                  magnified(tinted(const Color(0x40FFFFFF)),
                       shift: const Offset(1.6, 0)),
                   magnified(glyphRow()),
                 ],
@@ -660,9 +660,9 @@ class _GlassPainter extends CustomPainter {
           // Tepi holografik: putih, cyan, violet, magenta.
           colors: [
             Colors.white.withValues(alpha: 0.50),
-            const Color(0xFF7DE8FF).withValues(alpha: 0.30),
-            const Color(0xFFB9A4FF).withValues(alpha: 0.22),
-            const Color(0xFFFF8AE6).withValues(alpha: 0.30),
+            const Color(0xFFF4F7FA).withValues(alpha: 0.30),
+            const Color(0xFFDCE3EA).withValues(alpha: 0.22),
+            const Color(0xFFE9EDF2).withValues(alpha: 0.30),
           ],
         ).createShader(bounds),
     );
@@ -694,7 +694,7 @@ class _GlassLens extends StatelessWidget {
               borderRadius: BorderRadius.circular(r),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFFB9A4FF)
+                  color: const Color(0xFFDCE3EA)
                       .withValues(alpha: pressed ? 0.42 : 0.22),
                   blurRadius: pressed ? 24 : 16,
                   spreadRadius: pressed ? 1 : 0,
@@ -751,10 +751,10 @@ class _LensPainter extends CustomPainter {
 
     // Tepi atas & bawah: spektrum refraksi.
     final spectrum = [
-      const Color(0xFF7DE8FF).withValues(alpha: 0.75),
-      const Color(0xFFFF8AE6).withValues(alpha: 0.60),
-      const Color(0xFFFFF29A).withValues(alpha: 0.65),
-      const Color(0xFF8AA6FF).withValues(alpha: 0.70),
+      const Color(0xFFF4F7FA).withValues(alpha: 0.75),
+      const Color(0xFFE9EDF2).withValues(alpha: 0.60),
+      const Color(0xFFFFFFFF).withValues(alpha: 0.65),
+      const Color(0xFFC9D1DA).withValues(alpha: 0.70),
     ];
     final edge = Paint()
       ..style = PaintingStyle.stroke
@@ -1364,7 +1364,7 @@ class _PlayPauseButtonState extends State<_PlayPauseButton>
             Border.all(color: Colors.white.withValues(alpha: 0.22), width: 1),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFB9A4FF).withValues(alpha: 0.25),
+            color: const Color(0xFFDCE3EA).withValues(alpha: 0.25),
             blurRadius: 14,
             blurStyle: BlurStyle.outer,
           ),

@@ -14,6 +14,7 @@ import 'package:flutter/material.dart' hide Icon;
 import 'package:streambeats/core/icons/vynora_icon.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:streambeats/screens/widgets/story_stats.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
 import 'package:responsive_framework/responsive_framework.dart';
@@ -75,6 +76,7 @@ class _MiniPlayerCardState extends State<MiniPlayerCard>
   @override
   void initState() {
     super.initState();
+    StoryStats.attach(context.read<StreamBeatsPlayerCubit>().streambeatsPlayer);
     _snapController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 300),
