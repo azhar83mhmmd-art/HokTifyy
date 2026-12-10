@@ -1,3 +1,4 @@
+import 'package:streambeats/screens/screen/wrapped/wrapped_screen.dart';
 import 'package:streambeats/routes/app_router.dart';
 import 'package:streambeats/dynamic_island/vynora_island_card.dart';
 import 'package:streambeats/core/constants/route_paths.dart';
@@ -103,6 +104,26 @@ class SettingsView extends StatelessWidget {
                         ),
                       ],
                     ),
+                  _SettingsSection(
+                    children: [
+                      _SettingsTile(
+                        title: 'Vynora Wrapped',
+                        subtitle: 'Rekap musik, video, dan gambar',
+                        icon: MingCute.chart_bar_fill,
+                        iconColor: Default_Theme.accentColor2,
+                        onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                            builder: (_) => const WrappedScreen(identity: false))),
+                      ),
+                      _SettingsTile(
+                        title: 'Vynora Identity',
+                        subtitle: 'Kartu gaya dengarmu',
+                        icon: MingCute.chart_bar_fill,
+                        iconColor: Default_Theme.accentColor2,
+                        onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                            builder: (_) => const WrappedScreen(identity: true))),
+                      ),
+                    ],
+                  ),
                   _SettingsSection(
                     children: [
                       _SettingsTile(

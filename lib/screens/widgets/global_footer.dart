@@ -1,3 +1,5 @@
+import 'package:streambeats/blocs/media_player/streambeats_player_cubit.dart';
+import 'package:streambeats/screens/widgets/story_stats.dart';
 import 'package:streambeats/core/widgets/stats_icon.dart';
 import 'dart:io' as io;
 import 'dart:ui' show ImageFilter;
@@ -83,6 +85,7 @@ class _GlobalFooterState extends State<GlobalFooter> {
   @override
   Widget build(BuildContext context) {
     context.watch<PlayerOverlayCubit>();
+    StoryStats.attach(context.read<StreamBeatsPlayerCubit>().streambeatsPlayer);
     final navigationShell = widget.navigationShell;
     final isMobile = io.Platform.isAndroid ||
         io.Platform.isIOS ||
@@ -123,14 +126,7 @@ class _GlobalFooterState extends State<GlobalFooter> {
             drawer: HomeSidebarDrawer(navigationShell: navigationShell),
             // Mobile: konten meluncur di belakang kaca MorphBar.
             extendBody: isMobile,
-            body: DecoratedBox(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment(0, -0.1),
-                  colors: [Color(0xFF1C1E24), Default_Theme.themeColor],
-                ),
-              ),
+            body: GlassBackdrop(
               child: NotificationListener<ScrollNotification>(
               onNotification: _onScroll,
               child: isMobile

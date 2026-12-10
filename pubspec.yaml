@@ -8,6 +8,7 @@ environment:
   sdk: '>=3.3.0 <4.0.0'
   
 dependencies:
+  gal: ^2.3.0
   image_picker: any
   flutter_quick_video_encoder: ^1.7.2
   flutter:
