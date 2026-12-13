@@ -101,7 +101,7 @@ class VynoraIconTile extends StatelessWidget {
   const VynoraIconTile({
     super.key,
     required this.icon,
-    this.size = 40,
+    this.size = 36,
     this.background,
     this.color,
   });
@@ -116,11 +116,10 @@ class VynoraIconTile extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          color: background ?? AppTheme.darkSlate,
-          borderRadius: BorderRadius.circular(size * 0.32),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+          color: background ?? const Color(0xFF7C8089),
+          borderRadius: BorderRadius.circular(size * 0.28),
         ),
-        child: Icon(icon, size: size * 0.52, color: color ?? AppTheme.softWhite),
+        child: Icon(icon, size: size * 0.6, color: color ?? Colors.white),
       );
 }
 
@@ -142,29 +141,49 @@ class VynoraToggle extends StatelessWidget {
           },
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOutCubic,
-            width: 52,
-            height: 32,
-            padding: const EdgeInsets.all(3),
+            width: 61,
+            height: 27,
+            padding: const EdgeInsets.all(2),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              color: value
-                  ? AppTheme.vynoraAccent.withValues(alpha: 0.9)
-                  : Colors.white.withValues(alpha: 0.14),
+              color: value ? const Color(0xFF30A14E) : const Color(0xFF3A3D42),
+              borderRadius: BorderRadius.circular(14),
             ),
             child: AnimatedAlign(
               duration: const Duration(milliseconds: 220),
               curve: Curves.easeOutCubic,
               alignment: value ? Alignment.centerRight : Alignment.centerLeft,
               child: Container(
-                width: 26,
-                height: 26,
-                decoration: const BoxDecoration(
+                width: 38,
+                height: 23,
+                decoration: BoxDecoration(
                   color: Colors.white,
-                  shape: BoxShape.circle,
+                  borderRadius: BorderRadius.circular(12),
                 ),
               ),
             ),
+          ),
+        ),
+      );
+}
+
+/// Tombol kembali bulat bergaya kaca.
+class VynoraBackButton extends StatelessWidget {
+  const VynoraBackButton({super.key});
+
+  @override
+  Widget build(BuildContext context) => Center(
+        child: GestureDetector(
+          onTap: () => Navigator.maybePop(context),
+          child: Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.white.withValues(alpha: 0.07),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.24)),
+            ),
+            child: const Icon(Icons.arrow_back_ios_new_rounded,
+                size: 19, color: Colors.white),
           ),
         ),
       );

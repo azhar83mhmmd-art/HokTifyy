@@ -123,26 +123,35 @@ class _DynamicIslandScreenState extends State<DynamicIslandScreen>
       builder: (context, c, _) {
         final appearance =
             resolveIslandAppearance(c, cover: _coverColor, systemDark: _systemDark);
-        return Scaffold(
+        return DecoratedBox(
+          decoration: const BoxDecoration(
+            color: Color(0xFF0F1114),
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.center,
+              colors: [Color(0xFF1E2A44), Color(0xFF0F1114)],
+            ),
+          ),
+          child: Scaffold(
           backgroundColor: Colors.transparent,
           appBar: AppBar(
             centerTitle: true,
+            backgroundColor: Colors.transparent,
+            scrolledUnderElevation: 0,
+            toolbarHeight: 72,
             title: const Text('Dynamic Island dan widget',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
-            leading: Padding(
-              padding: const EdgeInsets.all(6),
-              child: IconButton.filledTonal(
-                style: IconButton.styleFrom(
-                    backgroundColor: Colors.white.withValues(alpha: 0.10)),
-                icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
-                onPressed: () => Navigator.maybePop(context),
-              ),
-            ),
+            leadingWidth: 72,
+            leading: const VynoraBackButton(),
           ),
-          body: ListView(
+          body: Column(children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: _preview(c, appearance),
+            ),
+            Expanded(child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 140),
             children: [
-              _preview(c, appearance),
               Padding(
                 padding: const EdgeInsets.fromLTRB(8, 12, 8, 18),
                 child: Text(
@@ -227,7 +236,9 @@ class _DynamicIslandScreenState extends State<DynamicIslandScreen>
                     'Pasang widget Vynora ke layar utama', _chev(), _widgetSheet),
               ]),
             ],
-          ),
+          )),
+          ]),
+        ),
         );
       },
     );
@@ -331,7 +342,7 @@ class _DynamicIslandScreenState extends State<DynamicIslandScreen>
           padding: const EdgeInsets.fromLTRB(4, 14, 0, 10),
           child: Text(t,
               style: const TextStyle(
-                  fontSize: 14, fontWeight: FontWeight.w700, color: AppTheme.mutedGray)),
+                  fontSize: 14, fontWeight: FontWeight.w500, color: AppTheme.mutedGray)),
         );
 
     return DecoratedBox(
@@ -713,9 +724,8 @@ class _DynamicIslandScreenState extends State<DynamicIslandScreen>
   // ------------------------------------------------------------- pembantu
 
   BoxDecoration _groupDecoration() => BoxDecoration(
-        color: AppTheme.deepCharcoal.withValues(alpha: 0.9),
+        color: const Color(0xFF1A1D20),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
       );
 
   Widget _group(List<Widget> rows) => DecoratedBox(
@@ -725,7 +735,7 @@ class _DynamicIslandScreenState extends State<DynamicIslandScreen>
           child: Column(children: [
             for (var i = 0; i < rows.length; i++) ...[
               if (i > 0)
-                Divider(height: 1, indent: 72, color: Colors.white.withValues(alpha: 0.06)),
+                Divider(height: 1, indent: 68, color: Colors.white.withValues(alpha: 0.06)),
               rows[i],
             ],
           ]),
@@ -739,11 +749,11 @@ class _DynamicIslandScreenState extends State<DynamicIslandScreen>
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           child: Row(children: [
-            VynoraIconTile(icon: icon, size: 42),
+            VynoraIconTile(icon: icon),
             const SizedBox(width: 14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                Text(title, style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w500)),
                 if (subtitle != null) ...[
                   const SizedBox(height: 3),
                   Text(subtitle,
@@ -779,7 +789,7 @@ class _Label extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(8, 26, 8, 10),
         child: Text(text,
             style: const TextStyle(
-                fontSize: 14, fontWeight: FontWeight.w700, color: AppTheme.mutedGray)),
+                fontSize: 14, fontWeight: FontWeight.w500, color: AppTheme.mutedGray)),
       );
 }
 

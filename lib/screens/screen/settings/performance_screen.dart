@@ -186,22 +186,26 @@ class _PerformaScreenState extends State<PerformaScreen> {
       listenable: ps.any,
       builder: (context, _) {
         final editable = ps.mode.value == PerfMode.custom;
-        return Scaffold(
+        return DecoratedBox(
+          decoration: const BoxDecoration(
+            color: Color(0xFF0F1114),
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.center,
+              colors: [Color(0xFF342333), Color(0xFF0F1114)],
+            ),
+          ),
+          child: Scaffold(
           backgroundColor: Colors.transparent,
           appBar: AppBar(
             centerTitle: true,
+            backgroundColor: Colors.transparent,
+            scrolledUnderElevation: 0,
+            toolbarHeight: 72,
             title: const Text('Performa',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
-            leading: Padding(
-              padding: const EdgeInsets.all(6),
-              child: IconButton.filledTonal(
-                style: IconButton.styleFrom(
-                  backgroundColor: Colors.white.withValues(alpha: 0.10),
-                ),
-                icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
-                onPressed: () => Navigator.maybePop(context),
-              ),
-            ),
+            leadingWidth: 72,
+            leading: const VynoraBackButton(),
           ),
           body: ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 140),
@@ -212,7 +216,7 @@ class _PerformaScreenState extends State<PerformaScreen> {
                 _SettingRow(
                   icon: Icons.tune_rounded,
                   title: 'Mode performa',
-                  subtitle: _modeDesc(ps.mode.value),
+                  subtitle: '',
                   trailing: _ValueChip(_modeValue()),
                   onTap: _pickMode,
                 ),
@@ -246,8 +250,7 @@ class _PerformaScreenState extends State<PerformaScreen> {
                 _SettingRow(
                   icon: Icons.image_outlined,
                   title: 'Kualitas gambar',
-                  subtitle:
-                      'Hemat memakai sampul beresolusi rendah agar lebih ringan.',
+                  subtitle: '',
                   trailing: _ValueChip(
                       ps.imageQuality.value == CoverImageQuality.saver
                           ? 'Hemat'
@@ -282,7 +285,7 @@ class _PerformaScreenState extends State<PerformaScreen> {
                 _SettingRow(
                   icon: Icons.videocam_outlined,
                   title: 'Kualitas video yang dibagikan',
-                  subtitle: 'Resolusi video Story saat dibagikan.',
+                  subtitle: '',
                   trailing: _ValueChip('${ps.sharedVideoHeight.value}p',
                       muted: !editable),
                   enabled: editable,
@@ -313,6 +316,7 @@ class _PerformaScreenState extends State<PerformaScreen> {
               ),
             ],
           ),
+        ),
         );
       },
     );
@@ -323,11 +327,14 @@ class _PerformaScreenState extends State<PerformaScreen> {
     return _SettingRow(
       icon: icon,
       title: title,
-      subtitle: subtitle,
+      subtitle: title == 'Muat layar lebih awal' ? subtitle : '',
       enabled: editable,
       trailing: IgnorePointer(
         ignoring: !editable,
-        child: VynoraToggle(value: n.value, onChanged: (v) => n.value = v),
+        child: Opacity(
+          opacity: editable ? 1 : 0.55,
+          child: VynoraToggle(value: n.value, onChanged: (v) => n.value = v),
+        ),
       ),
       onTap: editable ? () {
         HapticFeedback.selectionClick();
@@ -358,36 +365,12 @@ class _IndicatorCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final flags = ps.activeFlags;
-    final p90 = ps.lastP90Ms.value;
-    final perfLine = p90 == null
-        ? 'Performa ponsel belum diuji. Jalankan Tes ponsel.'
-        : 'Performa ponsel: ${_label(ps.autoResolved.value)} · '
-            '${p90.toStringAsFixed(1).replaceAll('.', ',')} md per frame';
     return VynoraGlassCard(
       radius: 28,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              ShaderMask(
-                shaderCallback: (r) => AppTheme.vynoraGradient.createShader(r),
-                child: Text('${ps.activeCount}',
-                    style: const TextStyle(
-                        fontSize: 34,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white)),
-              ),
-              const SizedBox(width: 8),
-              Text('dari ${PerformanceSettings.effectCount} efek aktif',
-                  style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: AppTheme.mutedGray)),
-            ],
-          ),
-          const SizedBox(height: 16),
           Row(
             children: [
               for (var i = 0; i < flags.length; i++)
@@ -407,8 +390,8 @@ class _IndicatorCard extends StatelessWidget {
                                     begin: Alignment.topCenter,
                                     end: Alignment.bottomCenter,
                                     colors: [
-                                      AppTheme.vynoraAccent,
-                                      AppTheme.vynoraAccentAlt
+                                      Color(0xFFFF8560),
+                                      Color(0xFFFFB547)
                                     ],
                                   )
                                 : null,
@@ -429,20 +412,12 @@ class _IndicatorCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
-          Text(perfLine,
-              style: const TextStyle(
-                  fontSize: 13, color: AppTheme.mutedGray, height: 1.3)),
+          Text('${ps.activeCount} dari ${PerformanceSettings.effectCount} efek aktif',
+              style: const TextStyle(fontSize: 14, color: AppTheme.mutedGray)),
         ],
       ),
     );
   }
-
-  static String _label(PerfMode m) => switch (m) {
-        PerfMode.max => 'Maksimal',
-        PerfMode.balanced => 'Seimbang',
-        PerfMode.saver => 'Hemat daya',
-        _ => 'Seimbang',
-      };
 }
 
 class _SectionLabel extends StatelessWidget {
@@ -455,7 +430,7 @@ class _SectionLabel extends StatelessWidget {
         child: Text(text,
             style: const TextStyle(
                 fontSize: 14,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w500,
                 color: AppTheme.mutedGray,
                 letterSpacing: 0.3)),
       );
@@ -468,9 +443,8 @@ class _Group extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
         decoration: BoxDecoration(
-          color: AppTheme.deepCharcoal.withValues(alpha: 0.9),
+          color: const Color(0xFF1A1D20),
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(24),
@@ -481,7 +455,7 @@ class _Group extends StatelessWidget {
                   Divider(
                       height: 1,
                       thickness: 1,
-                      indent: 72,
+                      indent: 68,
                       color: Colors.white.withValues(alpha: 0.06)),
                 children[i],
               ],
@@ -512,12 +486,12 @@ class _SettingRow extends StatelessWidget {
   Widget build(BuildContext context) => InkWell(
         onTap: onTap,
         child: Opacity(
-          opacity: enabled ? 1 : 0.55,
+          opacity: 1,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             child: Row(
               children: [
-                VynoraIconTile(icon: icon, size: 42),
+                VynoraIconTile(icon: icon),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(
@@ -525,9 +499,8 @@ class _SettingRow extends StatelessWidget {
                     children: [
                       Text(title,
                           style: const TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.w700)),
-                      const SizedBox(height: 3),
-                      Text(subtitle,
+                              fontSize: 16.5, fontWeight: FontWeight.w500)),
+                      if (subtitle.isNotEmpty) Text(subtitle,
                           style: const TextStyle(
                               fontSize: 13,
                               height: 1.3,
@@ -550,26 +523,8 @@ class _ValueChip extends StatelessWidget {
   final bool muted;
 
   @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(text,
-                style: TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w700,
-                    color: muted ? AppTheme.mutedGray : AppTheme.softWhite)),
-            const SizedBox(width: 2),
-            const Icon(Icons.unfold_more_rounded,
-                size: 16, color: AppTheme.mutedGray),
-          ],
-        ),
-      );
+  Widget build(BuildContext context) => Text(text,
+      style: const TextStyle(fontSize: 16, color: AppTheme.mutedGray));
 }
 
 class _TestDialog extends StatelessWidget {

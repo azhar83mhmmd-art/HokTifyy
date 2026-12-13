@@ -3,7 +3,7 @@ import 'package:streambeats/screens/screen/wrapped/wrapped_screen.dart';
 import 'package:streambeats/routes/app_router.dart';
 import 'package:streambeats/screens/screen/settings/performance_screen.dart';
 import 'package:streambeats/screens/screen/settings/download_screen.dart';
-import 'package:streambeats/dynamic_island/vynora_island_card.dart';
+import 'package:streambeats/screens/screen/settings/dynamic_island_screen.dart';
 import 'package:streambeats/core/constants/route_paths.dart';
 import 'package:go_router/go_router.dart';
 import 'package:streambeats/services/supabase_auth_service.dart';
@@ -48,25 +48,17 @@ _SettingsTile(title: 'Musik lokal', subtitle: '', icon: Icons.library_music_roun
 ]),
 _SettingsSection(children: [
 _SettingsTile(title: 'Tampilan', subtitle: '', icon: MingCute.palette_line, iconColor: Colors.white, onTap: () => _push(context, const AppUISettings())),
-_SettingsTile(title: 'Dynamic Island dan widget', subtitle: '', icon: Icons.smartphone_rounded, iconColor: Colors.white, onTap: () => _push(context, _GroupPage(
-    title: 'Dynamic Island dan widget',
-    children: [
-      const VynoraIslandCard(),
-      const SizedBox(height: 16),
-      if (AppIconService.supported)
-        _SettingsSection(children: [
-          _SettingsTile(title: 'Ikon aplikasi', subtitle: '', icon: Icons.apps_rounded, iconColor: Colors.white,
-            onTap: () async {
-              final cur = await AppIconService.current();
-              if (!context.mounted) return;
-              await showAppIconPicker(context, cur);
-            }),
-        ]),
-    ]))),
+_SettingsTile(title: 'Dynamic Island dan widget', subtitle: '', icon: Icons.smartphone_rounded, iconColor: Colors.white, onTap: () => _push(context, const DynamicIslandScreen())),
 _SettingsTile(title: 'Performa', subtitle: '', icon: Icons.speed_rounded, iconColor: Colors.white, onTap: () => PerformaScreen.open(context)),
 ]),
 _SettingsSection(children: [
 _SettingsTile(title: 'Umum', subtitle: '', icon: Icons.settings_rounded, iconColor: Colors.white, onTap: () => _push(context, _GroupPage(title: 'Umum', children: [_SettingsSection(children: [
+if (AppIconService.supported)
+_SettingsTile(title: 'Ikon aplikasi', subtitle: '', icon: Icons.apps_rounded, iconColor: Colors.white, onTap: () async {
+  final cur = await AppIconService.current();
+  if (!context.mounted) return;
+  await showAppIconPicker(context, cur);
+}),
 _SettingsTile(title: 'Negara', subtitle: '', icon: Icons.public_rounded, iconColor: Colors.white, onTap: () => _push(context, const CountrySettings())),
 _SettingsTile(title: 'Plugin', subtitle: '', icon: MingCute.plugin_2_fill, iconColor: Colors.white, onTap: () => _push(context, const PluginManagerScreen())),
 _SettingsTile(title: 'Default plugin', subtitle: '', icon: MingCute.settings_6_fill, iconColor: Colors.white, onTap: () => _push(context, const PluginDefaultsSettings())),
