@@ -123,7 +123,7 @@ class _AudioPlayerViewState extends State<AudioPlayerView> {
                   children: [
                     Positioned.fill(child: playerUi(true)),
                     UpNextPanel(
-                      peekHeight: 60.0,
+                      peekHeight: 76.0,
                       parentHeight: constraints.maxHeight,
                       controller: _upNextPanelController,
                     ),
@@ -153,7 +153,7 @@ class _AudioPlayerViewState extends State<AudioPlayerView> {
                     child: SizedBox(
                       height: MediaQuery.of(context).size.height * 0.8,
                       child: UpNextPanel(
-                        peekHeight: 60,
+                        peekHeight: 76,
                         parentHeight: MediaQuery.of(context).size.height * 0.8,
                         isDesktopMode: true,
                         controller: _upNextPanelController,
@@ -242,53 +242,41 @@ class _PlayerUIState extends State<_PlayerUI> {
 
   @override
   Widget build(BuildContext context) {
-    final compact = MediaQuery.of(context).size.height < 760;
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        _PlayerBackdrop(tint: _tint, artUri: _lastArtUri),
-        SafeArea(
-          bottom: false,
-          // Layar pendek / landscape: bisa digulir, tidak overflow.
-          child: LayoutBuilder(
-            builder: (context, box) => SingleChildScrollView(
-              physics: box.maxHeight < 660
-                  ? const ClampingScrollPhysics()
-                  : const NeverScrollableScrollPhysics(),
-              child: SizedBox(
-                height: math.max(box.maxHeight, 660),
-                child: Column(
-            children: [
-              _PlayerTopBar(
-                showQueueTab: widget.showQueueTab,
-                onClose: widget.onClose,
-                onMore: widget.onMore,
-                onLyrics: widget.onLyrics,
-                onQueue: widget.onQueue,
-              ),
-              Expanded(
-                child: Padding(
-                  padding:
-                      EdgeInsets.symmetric(
-                      horizontal: compact ? 28 : 42, vertical: 10),
-                  child: CoverImageVolSlider(tint: _tint),
+    return LayoutBuilder(
+      builder: (context, box) => Stack(
+        fit: StackFit.expand,
+        children: [
+          _PlayerBackdrop(tint: _tint, artUri: _lastArtUri),
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            height: box.maxHeight * 0.6,
+            child: CoverImageVolSlider(tint: _tint),
+          ),
+          SafeArea(
+            child: Column(
+              children: [
+                _PlayerTopBar(onClose: widget.onClose, onMore: widget.onMore),
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: SingleChildScrollView(
+                      reverse: true,
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: PlayerCtrlWidgets(
+                        musicPlayer: widget.musicPlayer,
+                        onLyrics: widget.onLyrics,
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: PlayerCtrlWidgets(
-                  musicPlayer: widget.musicPlayer,
-                  compact: compact,
-                ),
-              ),
-              const SizedBox(height: 72),
-            ],
-                ),
-              ),
+                const SizedBox(height: 92),
+              ],
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -349,53 +337,60 @@ class _PlayerBackdrop extends StatelessWidget {
 }
 
 class _PlayerTopBar extends StatelessWidget {
-  final bool showQueueTab;
   final VoidCallback onClose;
   final VoidCallback onMore;
-  final VoidCallback onLyrics;
-  final VoidCallback onQueue;
-
-  const _PlayerTopBar({
-    required this.showQueueTab,
-    required this.onClose,
-    required this.onMore,
-    required this.onLyrics,
-    required this.onQueue,
-  });
+  const _PlayerTopBar({required this.onClose, required this.onMore});
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final labels = ['Diputar', 'Lirik', if (showQueueTab) l10n.playerQueue];
-    final icons = [
-      MingCute.music_2_line,
-      MingCute.align_center_line,
-      if (showQueueTab) MingCute.list_check_3_line,
-    ];
-
+    final player = context.read<StreamBeatsPlayerCubit>().streambeatsPlayer;
+    const shadow = [Shadow(color: Colors.black54, blurRadius: 10)];
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+      padding: const EdgeInsets.fromLTRB(8, 8, 16, 0),
       child: Row(
         children: [
-          _RoundIconButton(
-              icon: Icons.keyboard_arrow_down_rounded, onTap: onClose),
+          IconButton(
+            onPressed: onClose,
+            icon: const material.Icon(Icons.keyboard_arrow_down_rounded,
+                color: Colors.white, size: 30, shadows: shadow),
+          ),
           Expanded(
-            child: Center(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: HokSegmentedTabs(
-                  labels: labels,
-                  icons: icons,
-                  selectedIndex: 0,
-                  onChanged: (i) {
-                    if (i == 1) onLyrics();
-                    if (i == 2) onQueue();
-                  },
-                ),
+            child: StreamBuilder<MediaItem?>(
+              stream: player.mediaItem,
+              builder: (context, snap) => Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Lagu sekarang',
+                      style: TextStyle(
+                          color: Colors.white, fontSize: 13, shadows: shadow)),
+                  Text(snap.data?.album ?? 'HokTifyy',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                          shadows: shadow)),
+                ],
               ),
             ),
           ),
-          _RoundIconButton(icon: MingCute.more_2_fill, onTap: onMore),
+          Container(
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: 0.28),
+              borderRadius: BorderRadius.circular(30),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+            ),
+            child: Row(
+              children: [
+                const _DownloadButton(),
+                IconButton(
+                  onPressed: onMore,
+                  icon: const Icon(MingCute.more_2_fill, color: Colors.white),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -460,7 +455,6 @@ class CoverImageVolSlider extends StatelessWidget {
             builder: (context, playingSnap) {
               final playing = playingSnap.data ?? false;
               final fx = PerformanceSettings.instance;
-              final moving = fx.movingCover.value;
               final saverImg = fx.imageQuality.value == CoverImageQuality.saver;
               return SizedBox.expand(
                 child: Center(
@@ -468,50 +462,26 @@ class CoverImageVolSlider extends StatelessWidget {
                     valueListenable: ArtworkAnchors.coverOpacity,
                     builder: (context, o, child) =>
                         Opacity(opacity: o, child: child),
-                    child: AspectRatio(
-                    aspectRatio: 1.0,
-                    child: AnimatedScale(
-                      scale: (playing || !moving) ? 1.0 : 0.93,
-                      duration: Duration(
-                          milliseconds: fx.smoothAnim.value ? 450 : 0),
-                      curve: Curves.easeOutCubic,
-                      child: KeyedSubtree(
-                        child: DecoratedBox(
-                          key: ArtworkAnchors.cover,
-                          decoration: BoxDecoration(
-                            borderRadius: vynoraShape(30),
-                            boxShadow: [
-                              // cahaya lembut dari warna sampul
-                              BoxShadow(
-                                color: Color.lerp(tint, Colors.white, 0.25)!
-                                    .withValues(
-                                        alpha: !moving ? 0.25 : (playing ? 0.45 : 0.18)),
-                                blurRadius: 64,
-                                spreadRadius: 2,
-                              ),
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.35),
-                                blurRadius: 32,
-                                spreadRadius: -6,
-                                offset: const Offset(0, 20),
-                              ),
-                            ],
-                          ),
-                          child: RadialMenuArtwork(
-                            track: currentTrack,
-                            child: ClipRRect(
-                              borderRadius: vynoraShape(30),
-                              child: LoadImageCached(
-                                imageUrl: saverImg ? lowResUrl : highResUrl,
-                                fallbackUrl: lowResUrl,
-                                fit: BoxFit.cover,
-                              ),
-                            ),
+                    child: ShaderMask(
+                      blendMode: BlendMode.dstIn,
+                      shaderCallback: (r) => const LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Colors.white, Colors.white, Colors.transparent],
+                        stops: [0.0, 0.7, 1.0],
+                      ).createShader(r),
+                      child: SizedBox.expand(
+                        key: ArtworkAnchors.cover,
+                        child: RadialMenuArtwork(
+                          track: currentTrack,
+                          child: LoadImageCached(
+                            imageUrl: saverImg ? lowResUrl : highResUrl,
+                            fallbackUrl: lowResUrl,
+                            fit: BoxFit.cover,
                           ),
                         ),
                       ),
                     ),
-                  ),
                   ),
                 ),
               );
@@ -529,9 +499,23 @@ class CoverImageVolSlider extends StatelessWidget {
 
 class PlayerCtrlWidgets extends StatelessWidget {
   final StreamBeatsMusicPlayer musicPlayer;
-  final bool compact;
+  final VoidCallback onLyrics;
   const PlayerCtrlWidgets(
-      {super.key, required this.musicPlayer, this.compact = false});
+      {super.key, required this.musicPlayer, required this.onLyrics});
+
+  void _openTools(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: const Color(0xFF1A1D21),
+      showDragHandle: true,
+      builder: (_) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+          child: _ChipsRow(musicPlayer: musicPlayer),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -541,14 +525,33 @@ class PlayerCtrlWidgets extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           const _SongInfoRow(),
-          const SizedBox(height: 6),
+          const SizedBox(height: 18),
           _PlayerSeek(musicPlayer: musicPlayer),
-          const SizedBox(height: 6),
-          _MainControls(musicPlayer: musicPlayer),
-          const SizedBox(height: 8),
-          const _ShuffleLoopRow(),
-          SizedBox(height: compact ? 6 : 10),
-          _ChipsRow(musicPlayer: musicPlayer),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              IconButton(
+                tooltip: 'Lirik',
+                onPressed: onLyrics,
+                icon: const Icon(MingCute.align_center_line,
+                    color: Colors.white, size: 28),
+              ),
+              _TonalPillButton(
+                  icon: MingCute.skip_previous_fill,
+                  onTap: musicPlayer.skipToPrevious),
+              _PlayPill(musicPlayer: musicPlayer),
+              _TonalPillButton(
+                  icon: MingCute.skip_forward_fill,
+                  onTap: musicPlayer.skipToNext),
+              IconButton(
+                tooltip: 'Alat',
+                onPressed: () => _openTools(context),
+                icon: const material.Icon(Icons.tune_rounded,
+                    color: Colors.white, size: 28),
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -601,15 +604,6 @@ class _SongInfoRow extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        StreamBuilder<bool>(
-          stream: player.engine.playingStream,
-          initialData: player.engine.playing,
-          builder: (context, snap) => Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6),
-            child: VynoraWaveform(playing: snap.data ?? false),
-          ),
-        ),
-        const _DownloadButton(),
         if (kStoryEnabled)
         IconButton(
           tooltip: 'Buat Story',
@@ -627,7 +621,16 @@ class _SongInfoRow extends StatelessWidget {
                 artUrl: mi?.artUri?.toString());
           },
         ),
-        const PlayerLikeButton(),
+        Container(
+          width: 52,
+          height: 52,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: Colors.white.withValues(alpha: 0.1),
+          ),
+          child: const PlayerLikeButton(),
+        ),
       ],
     );
   }
@@ -779,91 +782,70 @@ class PlayerLikeButtonState extends State<PlayerLikeButton> {
 }
 
 /// Progress bar bergelombang + waktu + lompat 10 detik (gaya Sonara).
-class _PlayerSeek extends StatelessWidget {
+class _PlayerSeek extends StatefulWidget {
   final StreamBeatsMusicPlayer musicPlayer;
   const _PlayerSeek({required this.musicPlayer});
 
   @override
-  Widget build(BuildContext context) {
-    final playerCubit = context.read<StreamBeatsPlayerCubit>();
-    final labelStyle = TextStyle(
-      fontSize: 12.5,
-      fontWeight: FontWeight.w600,
-      color: Default_Theme.primaryColor1.withValues(alpha: 0.65),
-      fontFeatures: const [FontFeature.tabularFigures()],
-    );
-
-    return RepaintBoundary(
-      child: StreamBuilder<ProgressBarStreams>(
-        stream: playerCubit.progressStreams,
-        builder: (context, snapshot) {
-          final data = snapshot.data;
-          final pos = data?.position ?? Duration.zero;
-          final dur = data?.duration ?? Duration.zero;
-          final remaining = dur - pos;
-
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              WavySeekBar(
-                position: pos,
-                duration: dur,
-                isPlaying: data?.isPlaying ?? false,
-                onSeek: playerCubit.streambeatsPlayer.seek,
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(_fmt(pos), style: labelStyle),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _SkipSecButton(
-                          icon: Icons.replay_10_rounded,
-                          onTap: () => musicPlayer
-                              .seekNSecBackward(const Duration(seconds: 10)),
-                        ),
-                        const SizedBox(width: 6),
-                        _SkipSecButton(
-                          icon: Icons.forward_10_rounded,
-                          onTap: () => musicPlayer
-                              .seekNSecForward(const Duration(seconds: 10)),
-                        ),
-                      ],
-                    ),
-                    Text(dur == Duration.zero ? '--:--' : '-${_fmt(remaining)}',
-                        style: labelStyle),
-                  ],
-                ),
-              ),
-            ],
-          );
-        },
-      ),
-    );
-  }
+  State<_PlayerSeek> createState() => _PlayerSeekState();
 }
 
-class _SkipSecButton extends StatelessWidget {
-  final IconData icon;
-  final VoidCallback onTap;
-  const _SkipSecButton({required this.icon, required this.onTap});
+class _PlayerSeekState extends State<_PlayerSeek> {
+  double? _drag;
 
   @override
   Widget build(BuildContext context) {
-    return InkResponse(
-      radius: 22,
-      onTap: () {
-        HapticFeedback.selectionClick();
-        onTap();
+    final cubit = context.read<StreamBeatsPlayerCubit>();
+    const label = TextStyle(
+        color: Colors.white,
+        fontSize: 12.5,
+        fontWeight: FontWeight.w700,
+        fontFeatures: [FontFeature.tabularFigures()]);
+    return StreamBuilder<ProgressBarStreams>(
+      stream: cubit.progressStreams,
+      builder: (context, snap) {
+        final dur = snap.data?.duration ?? Duration.zero;
+        final max = math.max(dur.inMilliseconds.toDouble(), 1.0);
+        final value = (_drag ??
+                (snap.data?.position.inMilliseconds.toDouble() ?? 0))
+            .clamp(0.0, max)
+            .toDouble();
+        final pos = Duration(milliseconds: value.round());
+        return Column(
+          children: [
+            SliderTheme(
+              data: SliderTheme.of(context).copyWith(
+                trackHeight: _drag == null ? 7 : 11,
+                thumbShape: SliderComponentShape.noThumb,
+                overlayShape: SliderComponentShape.noOverlay,
+                activeTrackColor: Colors.white.withValues(alpha: 0.75),
+                inactiveTrackColor: Colors.white.withValues(alpha: 0.22),
+              ),
+              child: SizedBox(
+                height: 32,
+                child: Slider(
+                  value: value,
+                  max: max,
+                  onChanged: (v) => setState(() => _drag = v),
+                  onChangeEnd: (v) {
+                    cubit.streambeatsPlayer
+                        .seek(Duration(milliseconds: v.round()));
+                    setState(() => _drag = null);
+                  },
+                ),
+              ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(_fmt(pos), style: label),
+                Text(dur == Duration.zero ? '--:--' : '-${_fmt(dur - pos)}',
+                    style: label),
+              ],
+            ),
+          ],
+        );
       },
-      child: Padding(
-        padding: const EdgeInsets.all(4),
-        child: Icon(icon,
-            size: 24, color: Default_Theme.primaryColor1.withValues(alpha: 0.8)),
-      ),
     );
   }
 }
@@ -910,7 +892,7 @@ class _TonalPillButton extends StatelessWidget {
           onTap();
         },
         child: SizedBox(
-          width: 76,
+          width: 60,
           height: 68,
           child: Icon(icon, size: 30, color: Default_Theme.primaryColor1),
         ),
@@ -925,7 +907,7 @@ class _PlayPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const fg = Color(0xFF15161A);
+    const fg = Colors.white;
     return BlocBuilder<MiniPlayerCubit, MiniPlayerState>(
       builder: (context, state) {
         Widget icon;
@@ -965,24 +947,10 @@ class _PlayPill extends StatelessWidget {
                   HapticFeedback.mediumImpact();
                   onTap!();
                 },
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 280),
-            curve: Curves.easeOutCubic,
-            width: 124,
-            height: 68,
-            decoration: BoxDecoration(
-              gradient: AppTheme.vynoraGradient,
-              boxShadow: [
-                BoxShadow(
-                  color: AppTheme.vynoraAccent
-                      .withValues(alpha: state.isPlaying ? 0.35 : 0.18),
-                  blurRadius: 24,
-                  offset: const Offset(0, 8),
-                ),
-              ],
-              // Berubah bentuk: pil penuh saat jeda, persegi-bulat saat main.
-              borderRadius: BorderRadius.circular(state.isPlaying ? 24 : 34),
-            ),
+          behavior: HitTestBehavior.opaque,
+          child: SizedBox(
+            width: 76,
+            height: 72,
             child: Center(
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 200),

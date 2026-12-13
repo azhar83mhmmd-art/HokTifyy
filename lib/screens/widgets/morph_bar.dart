@@ -1010,12 +1010,18 @@ class _IslandState extends State<_Island> with SingleTickerProviderStateMixin {
                 Row(
                   children: [
                     const SizedBox(width: 10),
-                    _RotatingDisc(
-                      size: discSize,
-                      imageUrl: thumb,
-                      fallbackUrl: track.thumbnail.url,
-                      trackKey: track.id,
-                      isPlaying: s.isPlaying,
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: Image.network(
+                        thumb,
+                        width: discSize,
+                        height: discSize,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => SizedBox.square(
+                          dimension: discSize,
+                          child: const ColoredBox(color: Color(0xFF2A2D34)),
+                        ),
+                      ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -1042,7 +1048,7 @@ class _IslandState extends State<_Island> with SingleTickerProviderStateMixin {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 14,
+                                fontSize: 16,
                                 fontWeight: FontWeight.w700,
                                 color: Colors.white,
                                 letterSpacing: 0.1,
@@ -1076,17 +1082,9 @@ class _IslandState extends State<_Island> with SingleTickerProviderStateMixin {
                         ),
                       ),
                     ),
-                    _extraButton(
-                      extra,
-                      MingCute.skip_previous_fill,
-                      () => context
-                          .read<StreamBeatsPlayerCubit>()
-                          .streambeatsPlayer
-                          .skipToPrevious(),
-                    ),
                     _PlayPauseButton(state: s),
                     _extraButton(
-                      extra,
+                      0.0,
                       MingCute.skip_forward_fill,
                       () => context
                           .read<StreamBeatsPlayerCubit>()

@@ -7,8 +7,10 @@ import 'package:streambeats/core/theme/app_theme.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:streambeats/services/player/player_engine.dart';
 
 import 'song_tile.dart';
+import 'package:streambeats/utils/load_image.dart';
 import 'more_bottom_sheet.dart';
 
 class _UpNextStyles {
@@ -236,12 +238,15 @@ class _PanelContent extends StatelessWidget {
         child: ClipRRect(
           borderRadius: _UpNextStyles.panelBorderRadius,
           child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 25, sigmaY: 25),
+            filter: ImageFilter.blur(
+                sigmaX: isExpanded ? 25 : 0, sigmaY: isExpanded ? 25 : 0),
             child: Container(
               decoration: BoxDecoration(
-                color: const Color(0x8C2A3040),
+                color: isExpanded
+                    ? const Color(0xF2261E26)
+                    : Colors.transparent,
                 borderRadius: _UpNextStyles.panelBorderRadius,
-                border: Border(
+                border: !isExpanded ? null : Border(
                     top: BorderSide(
                         color: Colors.white.withValues(alpha: 0.1),
                         width: 0.5)),
@@ -310,92 +315,252 @@ class _CompactHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Center(
+    if (isExpanded) {
+      return Align(
+        alignment: Alignment.topCenter,
+        child: Container(
+          margin: const EdgeInsets.only(top: 10),
+          width: 46,
+          height: 6,
+          decoration: BoxDecoration(
+              color: Colors.white24, borderRadius: BorderRadius.circular(3)),
+        ),
+      );
+    }
+    final player = context.read<StreamBeatsPlayerCubit>().streambeatsPlayer;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 6, 16, 8),
+      padding: const EdgeInsets.only(left: 10, right: 6),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(40),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+      ),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.queue_music_rounded,
-              color: Default_Theme.primaryColor2.withValues(alpha: 0.8),
-              size: 18),
-          const SizedBox(width: 8),
-          Text(l10n.upNextTitle, style: _UpNextStyles.headerTextStyle),
-          const SizedBox(width: 6),
-          AnimatedRotation(
-            turns: isExpanded ? 0.5 : 0,
-            duration: const Duration(milliseconds: 200),
-            child: Icon(Icons.keyboard_arrow_up_rounded,
-                color: Default_Theme.primaryColor2.withValues(alpha: 0.5),
-                size: 20),
+          Expanded(
+            child: StreamBuilder<List<MediaItem>>(
+              stream: player.queue,
+              builder: (context, q) => StreamBuilder<MediaItem?>(
+                stream: player.mediaItem,
+                builder: (context, m) {
+                  final list = q.data ?? const <MediaItem>[];
+                  final i = list.indexWhere((e) => e.id == m.data?.id);
+                  final item =
+                      i >= 0 && i + 1 < list.length ? list[i + 1] : null;
+                  final next = item?.title;
+                  final art = item?.artUri?.toString() ?? '';
+                  final info = Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Setelah ini', style: _UpNextStyles.queueCountStyle),
+                      Text(next ?? l10n.upNextTitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: _UpNextStyles.headerTextStyle),
+                    ],
+                  );
+                  return Row(
+                    children: [
+                      if (art.isNotEmpty) ...[
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
+                          child: SizedBox.square(
+                            dimension: 42,
+                            child: LoadImageCached(
+                                imageUrl: art,
+                                fallbackUrl: art,
+                                fit: BoxFit.cover),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                      ],
+                      Expanded(child: info),
+                      Container(width: 1, height: 30, color: Colors.white24),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ),
+          StreamBuilder<bool>(
+            stream: player.shuffleMode,
+            builder: (context, s) => IconButton(
+              tooltip: l10n.tooltipShuffle,
+              onPressed: () => player.shuffle(!(s.data ?? false)),
+              icon: Icon(Icons.shuffle_rounded,
+                  color: (s.data ?? false) ? Colors.white : Colors.white38),
+            ),
+          ),
+          StreamBuilder(
+            stream: player.loopMode,
+            builder: (context, s) {
+              final mode = s.data?.name ?? 'off';
+              return IconButton(
+                tooltip: 'Ulangi',
+                onPressed: () => player.setLoopMode(mode == 'off'
+                    ? LoopMode.all
+                    : mode == 'all'
+                        ? LoopMode.one
+                        : LoopMode.off),
+                icon: Icon(
+                    mode == 'one'
+                        ? Icons.repeat_one_rounded
+                        : Icons.repeat_rounded,
+                    color: mode == 'off' ? Colors.white38 : Colors.white),
+              );
+            },
           ),
         ],
       ),
     );
   }
+}
+
+final ValueNotifier<bool> _editQueue = ValueNotifier(false);
+
+String _clock(DateTime t) =>
+    '${t.hour.toString().padLeft(2, '0')}.${t.minute.toString().padLeft(2, '0')}';
+
+String _length(Duration? d) => d == null
+    ? ''
+    : '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
+
+/// Perkiraan jam mulai tiap lagu setelah lagu aktif, plus jam selesai.
+(Map<int, DateTime>, DateTime?) _schedule(
+    List<MediaItem> list, int current, DateTime startedAt) {
+  final starts = <int, DateTime>{};
+  if (current < 0) return (starts, null);
+  final first = list[current].duration;
+  if (first == null) return (starts, null);
+  var t = startedAt.add(first);
+  for (var i = current + 1; i < list.length; i++) {
+    starts[i] = t;
+    final d = list[i].duration;
+    if (d == null) return (starts, null);
+    t = t.add(d);
+  }
+  return (starts, t);
 }
 
 class _QueueInfoRow extends StatelessWidget {
   final StreamBeatsPlayerCubit playerCubit;
   const _QueueInfoRow({required this.playerCubit});
 
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          StreamBuilder<List<MediaItem>>(
-            stream: playerCubit.streambeatsPlayer.queue,
-            builder: (context, snapshot) {
-              return Text(l10n.upNextItemsInQueue(snapshot.data?.length ?? 0),
-                  style: _UpNextStyles.queueCountStyle);
-            },
-          ),
-          _ClearQueueButton(playerCubit: playerCubit),
-        ],
-      ),
-    );
-  }
-}
+  Widget _textButton(String label, VoidCallback onTap) => TextButton(
+        onPressed: onTap,
+        child: Text(label,
+            style: const TextStyle(
+                color: Colors.white,
+                fontSize: 15,
+                fontWeight: FontWeight.w700)),
+      );
 
-class _ClearQueueButton extends StatelessWidget {
-  final StreamBeatsPlayerCubit playerCubit;
-  const _ClearQueueButton({required this.playerCubit});
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () => playerCubit.streambeatsPlayer.clearQueue(),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.10),
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(
-            color: Colors.white.withValues(alpha: 0.18),
-            width: 1,
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.playlist_remove_rounded,
-              size: 15,
-              color: Default_Theme.primaryColor2.withValues(alpha: 0.75),
-            ),
-            const SizedBox(width: 6),
-            Text(
-              'Clear',
-              style: Default_Theme.secondoryTextStyleMedium.copyWith(
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-                color: Default_Theme.primaryColor2.withValues(alpha: 0.75),
+  Widget _pill(IconData icon, String label, bool on, VoidCallback onTap) =>
+      Expanded(
+        child: Material(
+          color: Colors.white.withValues(alpha: on ? 0.28 : 0.11),
+          shape: const StadiumBorder(),
+          child: InkWell(
+            customBorder: const StadiumBorder(),
+            onTap: onTap,
+            child: SizedBox(
+              height: 46,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(icon, color: Colors.white, size: 20),
+                  const SizedBox(width: 8),
+                  Text(label,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700)),
+                ],
               ),
             ),
-          ],
+          ),
         ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final player = playerCubit.streambeatsPlayer;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('Antrean',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 32,
+                            fontWeight: FontWeight.w800)),
+                    StreamBuilder<List<MediaItem>>(
+                      stream: player.queue,
+                      builder: (context, q) => StreamBuilder<MediaItem?>(
+                        stream: player.mediaItem,
+                        builder: (context, m) {
+                          final list = q.data ?? const <MediaItem>[];
+                          final i = list.indexWhere((e) => e.id == m.data?.id);
+                          final end = _schedule(list, i, DateTime.now()).$2;
+                          return Text(
+                              end == null
+                                  ? '${list.length} lagu'
+                                  : 'Selesai pukul ${_clock(end)}',
+                              style: _UpNextStyles.queueCountStyle);
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              _textButton('Kosongkan', player.clearQueue),
+              ValueListenableBuilder<bool>(
+                valueListenable: _editQueue,
+                builder: (context, edit, _) => _textButton(
+                    edit ? 'Selesai' : 'Ubah', () => _editQueue.value = !edit),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              StreamBuilder<bool>(
+                stream: player.shuffleMode,
+                builder: (context, s) {
+                  final on = s.data ?? false;
+                  return _pill(Icons.shuffle_rounded, 'Acak', on,
+                      () => player.shuffle(!on));
+                },
+              ),
+              const SizedBox(width: 10),
+              StreamBuilder(
+                stream: player.loopMode,
+                builder: (context, s) {
+                  final mode = s.data?.name ?? 'off';
+                  return _pill(
+                      mode == 'one'
+                          ? Icons.repeat_one_rounded
+                          : Icons.repeat_rounded,
+                      'Ulangi',
+                      mode != 'off',
+                      () => player.setLoopMode(mode == 'off'
+                          ? LoopMode.all
+                          : mode == 'all'
+                              ? LoopMode.one
+                              : LoopMode.off));
+                },
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -532,8 +697,9 @@ class _SongListSliver extends StatefulWidget {
 
 class _SongListSliverState extends State<_SongListSliver> {
   String? _lastPlayingId;
-  static const double _itemHeight = 70.0;
-  static const double _headerOffset = 60.0;
+  DateTime _startedAt = DateTime.now();
+  static const double _itemHeight = 84.0;
+  static const double _headerOffset = 134.0;
 
   void _scrollToCurrentSong(List<MediaItem> queue, String currentId) {
     if (!widget.scrollController.hasClients) {
@@ -570,6 +736,7 @@ class _SongListSliverState extends State<_SongListSliver> {
             final currentId = mediaSnapshot.data?.id;
             if (currentId != null && currentId != _lastPlayingId) {
               _lastPlayingId = currentId;
+              _startedAt = DateTime.now();
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 _scrollToCurrentSong(queue, currentId);
               });
@@ -579,22 +746,160 @@ class _SongListSliverState extends State<_SongListSliver> {
             final uniqueQueue =
                 queue.where((m) => seenIds.add(m.id)).toList(growable: false);
 
+            final current = uniqueQueue.indexWhere((e) => e.id == currentId);
+            final starts = _schedule(uniqueQueue, current, _startedAt).$1;
+
             return SliverReorderableList(
               itemCount: uniqueQueue.length,
               onReorder: widget.playerCubit.streambeatsPlayer.moveQueueItem,
               itemBuilder: (context, index) {
-                return _QueueItem(
-                  key: ValueKey('mobile_${uniqueQueue[index].id}'),
-                  mediaItem: uniqueQueue[index],
+                final item = uniqueQueue[index];
+                return _QueueRow(
+                  key: ValueKey('mobile_${item.id}'),
+                  item: item,
                   index: index,
+                  isCurrent: index == current,
+                  startsAt: starts[index],
                   playerCubit: widget.playerCubit,
-                  isDesktop: false,
                 );
               },
             );
           },
         );
       },
+    );
+  }
+}
+
+class _QueueRow extends StatelessWidget {
+  final MediaItem item;
+  final int index;
+  final bool isCurrent;
+  final DateTime? startsAt;
+  final StreamBeatsPlayerCubit playerCubit;
+  const _QueueRow({
+    super.key,
+    required this.item,
+    required this.index,
+    required this.isCurrent,
+    required this.startsAt,
+    required this.playerCubit,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final player = playerCubit.streambeatsPlayer;
+    final art = item.artUri?.toString() ?? '';
+    final meta = [item.artist ?? '', _length(item.duration)]
+        .where((e) => e.isNotEmpty)
+        .join(' · ');
+    return ReorderableDelayedDragStartListener(
+      index: index,
+      child: Dismissible(
+        key: ValueKey('dismiss_${item.id}'),
+        direction: DismissDirection.startToEnd,
+        background: Container(
+          alignment: Alignment.centerLeft,
+          padding: const EdgeInsets.only(left: 24),
+          color: Colors.red.withValues(alpha: 0.8),
+          child: const Icon(Icons.delete, color: Colors.white),
+        ),
+        onDismissed: (_) => player.removeQueueItemAt(index),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Material(
+            color: Colors.white.withValues(alpha: isCurrent ? 0.1 : 0),
+            borderRadius: BorderRadius.circular(18),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(18),
+              onTap: () => player.skipToQueueItem(index),
+              child: SizedBox(
+                height: 84,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: Row(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: SizedBox.square(
+                          dimension: 62,
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              LoadImageCached(
+                                  imageUrl: art,
+                                  fallbackUrl: art,
+                                  fit: BoxFit.cover),
+                              if (isCurrent)
+                                const ColoredBox(
+                                  color: Colors.black45,
+                                  child: Icon(Icons.equalizer_rounded,
+                                      color: Colors.white, size: 30),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(item.title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w700)),
+                            const SizedBox(height: 3),
+                            Text(meta,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                    color: Colors.white60, fontSize: 14.5)),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      ValueListenableBuilder<bool>(
+                        valueListenable: _editQueue,
+                        builder: (context, edit, _) => edit
+                            ? Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  IconButton(
+                                    onPressed: () =>
+                                        player.removeQueueItemAt(index),
+                                    icon: const Icon(
+                                        Icons.remove_circle_rounded,
+                                        color: Colors.redAccent),
+                                  ),
+                                  ReorderableDragStartListener(
+                                    index: index,
+                                    child: const Icon(Icons.drag_handle_rounded,
+                                        color: Colors.white60),
+                                  ),
+                                ],
+                              )
+                            : Text(
+                                isCurrent
+                                    ? 'Sekarang'
+                                    : startsAt == null
+                                        ? ''
+                                        : _clock(startsAt!),
+                                style: const TextStyle(
+                                    color: Colors.white70, fontSize: 14.5)),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
