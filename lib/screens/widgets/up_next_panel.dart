@@ -330,7 +330,7 @@ class _CompactHeader extends StatelessWidget {
     final player = context.read<StreamBeatsPlayerCubit>().streambeatsPlayer;
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 6, 16, 8),
-      padding: const EdgeInsets.only(left: 10, right: 6),
+      padding: const EdgeInsets.only(left: 20, right: 6),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(40),
@@ -346,11 +346,9 @@ class _CompactHeader extends StatelessWidget {
                 builder: (context, m) {
                   final list = q.data ?? const <MediaItem>[];
                   final i = list.indexWhere((e) => e.id == m.data?.id);
-                  final item =
-                      i >= 0 && i + 1 < list.length ? list[i + 1] : null;
-                  final next = item?.title;
-                  final art = item?.artUri?.toString() ?? '';
-                  final info = Column(
+                  final next =
+                      i >= 0 && i + 1 < list.length ? list[i + 1].title : null;
+                  return Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -359,25 +357,6 @@ class _CompactHeader extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: _UpNextStyles.headerTextStyle),
-                    ],
-                  );
-                  return Row(
-                    children: [
-                      if (art.isNotEmpty) ...[
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: SizedBox.square(
-                            dimension: 42,
-                            child: LoadImageCached(
-                                imageUrl: art,
-                                fallbackUrl: art,
-                                fit: BoxFit.cover),
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                      ],
-                      Expanded(child: info),
-                      Container(width: 1, height: 30, color: Colors.white24),
                     ],
                   );
                 },

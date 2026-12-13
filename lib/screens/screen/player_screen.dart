@@ -621,16 +621,7 @@ class _SongInfoRow extends StatelessWidget {
                 artUrl: mi?.artUri?.toString());
           },
         ),
-        Container(
-          width: 52,
-          height: 52,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: Colors.white.withValues(alpha: 0.1),
-          ),
-          child: const PlayerLikeButton(),
-        ),
+        const PlayerLikeButton(),
       ],
     );
   }
