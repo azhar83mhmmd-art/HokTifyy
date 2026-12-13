@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:streambeats/screens/screen/wrapped/wrapped_screen.dart';
 import 'package:streambeats/routes/app_router.dart';
 import 'package:streambeats/screens/screen/settings/performance_screen.dart';
@@ -27,20 +28,79 @@ import 'package:streambeats/services/app_icon_service.dart';
 import 'package:streambeats/l10n/app_localizations.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
 
+void _push(BuildContext context, Widget screen) {
+  Navigator.push(context, CupertinoPageRoute(builder: (_) => screen));
+}
+
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final isId = Localizations.localeOf(context).languageCode == 'id';
-    final canPop = Navigator.of(context).canPop();
-    final media = MediaQuery.of(context);
-    // Sebagai tab, konten meluncur di belakang MorphBar: beri ruang bawah.
-    final bottomSpace = media.padding.bottom + (canPop ? 32 : 168);
+  Widget build(BuildContext context) => _GroupPage(
+        title: AppLocalizations.of(context)!.settingsTitle,
+        children: [
+_ProfileSection(),
+const SizedBox(height: 16),
+_SettingsSection(children: [
+_SettingsTile(title: 'Pemutaran', subtitle: '', icon: Icons.play_arrow_rounded, iconColor: Colors.white, onTap: () => _push(context, const PlayerSettings())),
+_SettingsTile(title: 'Unduhan', subtitle: '', icon: MingCute.download_3_fill, iconColor: Colors.white, onTap: () => _push(context, const DownloadSettings())),
+_SettingsTile(title: 'Musik lokal', subtitle: '', icon: Icons.library_music_rounded, iconColor: Colors.white, onTap: () => _push(context, const LocalMusicSettings())),
+]),
+_SettingsSection(children: [
+_SettingsTile(title: 'Tampilan', subtitle: '', icon: MingCute.palette_line, iconColor: Colors.white, onTap: () => _push(context, const AppUISettings())),
+_SettingsTile(title: 'Dynamic Island dan widget', subtitle: '', icon: Icons.smartphone_rounded, iconColor: Colors.white, onTap: () => _push(context, _GroupPage(
+    title: 'Dynamic Island dan widget',
+    children: [
+      const VynoraIslandCard(),
+      const SizedBox(height: 16),
+      if (AppIconService.supported)
+        _SettingsSection(children: [
+          _SettingsTile(title: 'Ikon aplikasi', subtitle: '', icon: Icons.apps_rounded, iconColor: Colors.white,
+            onTap: () async {
+              final cur = await AppIconService.current();
+              if (!context.mounted) return;
+              await showAppIconPicker(context, cur);
+            }),
+        ]),
+    ]))),
+_SettingsTile(title: 'Performa', subtitle: '', icon: Icons.speed_rounded, iconColor: Colors.white, onTap: () => PerformaScreen.open(context)),
+]),
+_SettingsSection(children: [
+_SettingsTile(title: 'Umum', subtitle: '', icon: Icons.settings_rounded, iconColor: Colors.white, onTap: () => _push(context, _GroupPage(title: 'Umum', children: [_SettingsSection(children: [
+_SettingsTile(title: 'Negara', subtitle: '', icon: Icons.public_rounded, iconColor: Colors.white, onTap: () => _push(context, const CountrySettings())),
+_SettingsTile(title: 'Plugin', subtitle: '', icon: MingCute.plugin_2_fill, iconColor: Colors.white, onTap: () => _push(context, const PluginManagerScreen())),
+_SettingsTile(title: 'Default plugin', subtitle: '', icon: MingCute.settings_6_fill, iconColor: Colors.white, onTap: () => _push(context, const PluginDefaultsSettings())),
+_SettingsTile(title: 'Last.fm', subtitle: '', icon: Icons.radio_rounded, iconColor: Colors.white, onTap: () => _push(context, const LastDotFM())),
+_SettingsTile(title: 'Pembaruan', subtitle: '', icon: Icons.system_update_rounded, iconColor: Colors.white, onTap: () => _push(context, const UpdatesSettings())),
+_SettingsTile(title: 'Unduh APK', subtitle: '', icon: MingCute.download_3_fill, iconColor: Colors.white, onTap: () => DownloadApkScreen.open(context)),
+]),]))),
+_SettingsTile(title: 'Data', subtitle: '', icon: Icons.storage_rounded, iconColor: Colors.white, onTap: () => _push(context, _GroupPage(title: 'Data', children: [_SettingsSection(children: [
+_SettingsTile(title: 'Penyimpanan', subtitle: '', icon: Icons.storage_rounded, iconColor: Colors.white, onTap: () => _push(context, const BackupSettings())),
+_SettingsTile(title: 'Statistik dan Peringkat', subtitle: '', icon: MingCute.chart_bar_fill, iconColor: Colors.white, onTap: () => context.pushNamed(RoutePaths.statsScreen)),
+_SettingsTile(title: 'Vynora Wrapped', subtitle: '', icon: Icons.auto_awesome_rounded, iconColor: Colors.white, onTap: () => _push(context, const WrappedScreen(identity: false))),
+_SettingsTile(title: 'Vynora Identity', subtitle: '', icon: Icons.badge_rounded, iconColor: Colors.white, onTap: () => _push(context, const WrappedScreen(identity: true))),
+]),]))),
+]),
+_SettingsSection(children: [
+_SettingsTile(title: 'Info HokTifyy', subtitle: '', icon: Icons.info_outline_rounded, iconColor: Colors.white, onTap: () => _push(context, const About())),
+]),
+        ],
+      );
+}
 
+/// Halaman bergaya iPhone: judul di tengah, tombol kembali kaca, grup membulat.
+class _GroupPage extends StatelessWidget {
+  final String title;
+  final List<Widget> children;
+  const _GroupPage({required this.title, required this.children});
+
+  @override
+  Widget build(BuildContext context) {
+    final canPop = Navigator.of(context).canPop();
+    final bottom = MediaQuery.of(context).padding.bottom + (canPop ? 100 : 168);
     return Scaffold(
-      backgroundColor: Colors.transparent,
-      body: Container(
+      backgroundColor: const Color(0xFF0E1013),
+      body: DecoratedBox(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
@@ -53,28 +113,29 @@ class SettingsView extends StatelessWidget {
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 640),
-              child: ListView(
-                physics: const BouncingScrollPhysics(
-                    parent: AlwaysScrollableScrollPhysics()),
-                padding: EdgeInsets.fromLTRB(16, 8, 16, bottomSpace),
+              child: Column(
                 children: [
                   SizedBox(
-                    height: 76,
+                    height: 72,
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
-                        Text(
-                          AppLocalizations.of(context)!.settingsTitle,
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 68),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(title,
+                                style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w700)),
+                          ),
                         ),
                         if (canPop)
-                          Align(
-                            alignment: Alignment.centerLeft,
+                          Positioned(
+                            left: 14,
                             child: IconButton(
-                              tooltip: isId ? 'Kembali' : 'Back',
+                              tooltip: 'Kembali',
                               onPressed: () => Navigator.of(context).maybePop(),
                               style: IconButton.styleFrom(
                                 fixedSize: const Size.square(48),
@@ -84,209 +145,28 @@ class SettingsView extends StatelessWidget {
                                     color:
                                         Colors.white.withValues(alpha: 0.22)),
                               ),
-                              icon: const Icon(Icons.arrow_back_rounded,
+                              icon: const Icon(Icons.arrow_back_ios_new_rounded,
                                   color: Colors.white),
                             ),
                           ),
                       ],
                     ),
                   ),
-                  _ProfileSection(),
-                  const SizedBox(height: 16),
-                  const VynoraIslandCard(),
-                  const SizedBox(height: 16),
-                  if (AppIconService.supported)
-                    _SettingsSection(
-                      children: [
-                        _SettingsTile(
-                          title: 'Ikon aplikasi',
-                          subtitle: 'Pilih dari 25 gaya ikon',
-                          icon: MingCute.palette_line,
-                          iconColor: Default_Theme.accentColor2,
-                          isHighlightIcon: true,
-                          onTap: () async {
-                            final cur = await AppIconService.current();
-                            if (!context.mounted) return;
-                            await showAppIconPicker(context, cur);
-                          },
-                        ),
-                      ],
+                  const Divider(height: 1, color: Color(0x1AFFFFFF)),
+                  Expanded(
+                    child: ListView(
+                      physics: const BouncingScrollPhysics(
+                          parent: AlwaysScrollableScrollPhysics()),
+                      padding: EdgeInsets.fromLTRB(16, 16, 16, bottom),
+                      children: children,
                     ),
-                  _SettingsSection(
-                    children: [
-                      _SettingsTile(
-                        title: 'Vynora Wrapped',
-                        subtitle: 'Rekap musik, video, dan gambar',
-                        icon: MingCute.chart_bar_fill,
-                        iconColor: Default_Theme.accentColor2,
-                        onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                            builder: (_) => const WrappedScreen(identity: false))),
-                      ),
-                      _SettingsTile(
-                        title: 'Vynora Identity',
-                        subtitle: 'Kartu gaya dengarmu',
-                        icon: MingCute.chart_bar_fill,
-                        iconColor: Default_Theme.accentColor2,
-                        onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                            builder: (_) => const WrappedScreen(identity: true))),
-                      ),
-                    ],
                   ),
-                  _SettingsSection(
-                    children: [
-                      _SettingsTile(
-                        title: isId ? 'Statistik dan Peringkat' : 'Stats & Leaderboard',
-                        subtitle: isId
-                            ? 'Papan peringkat pendengar terbaik'
-                            : 'The most dedicated listeners',
-                        icon: MingCute.chart_bar_fill,
-                        iconColor: Default_Theme.accentColor2,
-                        isHighlightIcon: true,
-                        onTap: () => context.pushNamed(RoutePaths.statsScreen),
-                      ),
-                    ],
-                  ),
-
-              _SettingsSection(
-                children: [
-                  _SettingsTile(
-                    title: AppLocalizations.of(context)!.settingsPlugins,
-                    subtitle:
-                        AppLocalizations.of(context)!.settingsPluginsSubtitle,
-                    icon: MingCute.plugin_2_fill,
-                    iconColor: Default_Theme.accentColor2,
-                    isHighlightIcon:
-                        true, // Gives the accent color a bit more pop
-                    onTap: () =>
-                        _navigate(context, const PluginManagerScreen()),
-                  ),
-                  _SettingsTile(
-                    title: AppLocalizations.of(context)!.settingsPluginDefaults,
-                    subtitle: AppLocalizations.of(context)!
-                        .settingsPluginDefaultsSubtitle,
-                    icon: MingCute.settings_6_fill,
-                    iconColor: Default_Theme.accentColor2,
-                    onTap: () =>
-                        _navigate(context, const PluginDefaultsSettings()),
-                  ),
-                  _SettingsTile(
-                    title: 'Performa',
-                    subtitle: 'Efek kaca, animasi, dan refresh rate',
-                    icon: MingCute.settings_6_fill,
-                    iconColor: Default_Theme.accentColor2,
-                    onTap: () => PerformaScreen.open(context),
-                  ),
-                  _SettingsTile(
-                    title: 'Unduh APK',
-                    subtitle: 'Rilis GitHub dan informasi build',
-                    icon: MingCute.download_3_fill,
-                    iconColor: Default_Theme.accentColor2,
-                    onTap: () => DownloadApkScreen.open(context),
-                  ),
-                  _SettingsTile(
-                    title: AppLocalizations.of(context)!.settingsUpdates,
-                    subtitle:
-                        AppLocalizations.of(context)!.settingsUpdatesSubtitle,
-                    icon: MingCute.download_3_fill,
-                    iconColor: Default_Theme.accentColor2,
-                    onTap: () => _navigate(context, const UpdatesSettings()),
-                  ),
-                ],
-              ),
-
-              _SettingsSection(
-                children: [
-                  _SettingsTile(
-                    title: AppLocalizations.of(context)!.settingsPlayer,
-                    subtitle:
-                        AppLocalizations.of(context)!.settingsPlayerSubtitle,
-                    icon: MingCute.airpods_fill,
-                    iconColor: Default_Theme.accentColor2,
-                    onTap: () => _navigate(context, const PlayerSettings()),
-                  ),
-                  _SettingsTile(
-                    title: AppLocalizations.of(context)!.settingsDownloads,
-                    subtitle:
-                        AppLocalizations.of(context)!.settingsDownloadsSubtitle,
-                    icon: MingCute.folder_download_fill,
-                    iconColor: Default_Theme.accentColor2,
-                    onTap: () => _navigate(context, const DownloadSettings()),
-                  ),
-                  _SettingsTile(
-                    title: AppLocalizations.of(context)!.settingsLocalTracks,
-                    subtitle: AppLocalizations.of(context)!
-                        .settingsLocalTracksSubtitle,
-                    icon: MingCute.music_2_fill,
-                    iconColor: Default_Theme.accentColor2,
-                    onTap: () => _navigate(context, const LocalMusicSettings()),
-                  ),
-                ],
-              ),
-
-              _SettingsSection(
-                children: [
-                  _SettingsTile(
-                    title: AppLocalizations.of(context)!.settingsUIElements,
-                    subtitle: AppLocalizations.of(context)!
-                        .settingsUIElementsSubtitle,
-                    icon: MingCute.display_fill,
-                    iconColor: Default_Theme.accentColor2,
-                    onTap: () => _navigate(context, const AppUISettings()),
-                  ),
-                  _SettingsTile(
-                    title:
-                        AppLocalizations.of(context)!.settingsLanguageCountry,
-                    subtitle: AppLocalizations.of(context)!
-                        .settingsLanguageCountrySubtitle,
-                    icon: MingCute.globe_fill,
-                    iconColor: Default_Theme.accentColor2,
-                    onTap: () => _navigate(context, const CountrySettings()),
-                  ),
-                  _SettingsTile(
-                    title: AppLocalizations.of(context)!.settingsStorage,
-                    subtitle:
-                        AppLocalizations.of(context)!.settingsStorageSubtitle,
-                    icon: MingCute.coin_2_fill,
-                    iconColor: Default_Theme.accentColor2,
-                    onTap: () => _navigate(context, const BackupSettings()),
-                  ),
-                  _SettingsTile(
-                    title: AppLocalizations.of(context)!.settingsLastFM,
-                    subtitle:
-                        AppLocalizations.of(context)!.settingsLastFMSubtitle,
-                    icon: FontAwesome.lastfm_brand,
-                    iconColor: Default_Theme.accentColor2,
-                    onTap: () => _navigate(context, const LastDotFM()),
-                  ),
-                ],
-              ),
-
-              _SettingsSection(
-                children: [
-                  _SettingsTile(
-                    title: AppLocalizations.of(context)!.settingsAbout,
-                    subtitle:
-                        AppLocalizations.of(context)!.settingsAboutSubtitle,
-                    icon: MingCute.github_fill,
-                    iconColor: Default_Theme.accentColor2,
-                    onTap: () => _navigate(context, const About()),
-                  ),
-                ],
-              ),
-
                 ],
               ),
             ),
           ),
         ),
       ),
-    );
-  }
-
-  void _navigate(BuildContext context, Widget screen) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => screen),
     );
   }
 }
