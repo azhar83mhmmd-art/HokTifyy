@@ -28,7 +28,7 @@ class GlobalEventsCubit extends Cubit<GlobalEventsState> {
 
     // Pop up update selalu ditampilkan selama ada versi baru
     // (tidak lagi bergantung pada toggle "notifikasi update").
-    if (updates["results"] == true) {
+    if (AppConfig.autoUpdateCheck && updates["results"] == true) {
       emit(UpdateAvailable(
         newVersion: updates["newVer"],
         newBuild: updates["newBuild"],

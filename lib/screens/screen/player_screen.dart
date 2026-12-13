@@ -30,6 +30,8 @@ import 'package:streambeats/services/player/player_engine.dart';
 import 'package:streambeats/screens/widgets/like_widget.dart';
 import 'package:streambeats/screens/widgets/snackbar.dart';
 import 'package:streambeats/core/theme/app_theme.dart';
+import 'package:streambeats/core/widgets/vynora_ui.dart';
+import 'package:streambeats/core/performance/performance_settings.dart';
 import 'package:streambeats/screens/widgets/liquid_art_background.dart';
 import 'package:streambeats/utils/load_image.dart';
 import 'package:streambeats/screens/widgets/artwork_anchors.dart';
@@ -39,6 +41,10 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../blocs/media_player/streambeats_player_cubit.dart';
 import '../../blocs/mini_player/mini_player_cubit.dart';
 import 'player_views/fullscreen_lyrics_view.dart';
+
+/// Story dinonaktifkan sementara dari tampilan. Implementasi (story_studio.dart,
+/// StoryStats) tetap utuh; ubah ke true untuk mengaktifkannya kembali.
+const bool kStoryEnabled = false;
 
 /// Warna latar bawaan (violet gelap) bila sampul belum punya palet.
 const Color _kDefaultTint = Color(0xFF2A2D34);
@@ -195,6 +201,7 @@ class _PlayerUIState extends State<_PlayerUI> {
   void initState() {
     super.initState();
     final player = widget.musicPlayer;
+    PerformanceSettings.instance.ensureLoaded();
     StoryStats.attach(player);
     _mediaSub = player.mediaItem.listen((mi) {
       final artUri = mi?.artUri?.toString();
@@ -272,6 +279,7 @@ class _PlayerUIState extends State<_PlayerUI> {
                 child: PlayerCtrlWidgets(
                   musicPlayer: widget.musicPlayer,
                   compact: compact,
+                  onQueue: widget.onQueue,
                 ),
               ),
               const SizedBox(height: 72),
@@ -403,15 +411,16 @@ class _RoundIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white.withValues(alpha: 0.07),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
+      color: Colors.white.withValues(alpha: 0.10),
+      shape: CircleBorder(
+        side: BorderSide(color: Colors.white.withValues(alpha: 0.14)),
       ),
       child: InkWell(
-        customBorder: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16)),
-        onTap: onTap,
+        customBorder: const CircleBorder(),
+        onTap: () {
+          HapticFeedback.selectionClick();
+          onTap();
+        },
         child: SizedBox(
           width: 44,
           height: 44,
@@ -444,11 +453,16 @@ class CoverImageVolSlider extends StatelessWidget {
           final lowResUrl =
               currentTrack.thumbnail.urlLow ?? currentTrack.thumbnail.url;
 
-          return StreamBuilder<bool>(
+          return ListenableBuilder(
+            listenable: PerformanceSettings.instance.appearance,
+            builder: (context, _) => StreamBuilder<bool>(
             stream: player.engine.playingStream,
             initialData: player.engine.playing,
             builder: (context, playingSnap) {
               final playing = playingSnap.data ?? false;
+              final fx = PerformanceSettings.instance;
+              final moving = fx.movingCover.value;
+              final saverImg = fx.imageQuality.value == CoverImageQuality.saver;
               return SizedBox.expand(
                 child: Center(
                   child: ValueListenableBuilder<double>(
@@ -458,16 +472,24 @@ class CoverImageVolSlider extends StatelessWidget {
                     child: AspectRatio(
                     aspectRatio: 1.0,
                     child: AnimatedScale(
-                      scale: playing ? 1.0 : 0.93,
-                      duration: const Duration(milliseconds: 450),
+                      scale: (playing || !moving) ? 1.0 : 0.93,
+                      duration: Duration(
+                          milliseconds: fx.smoothAnim.value ? 450 : 0),
                       curve: Curves.easeOutCubic,
-                      child: SoundArcs(
-                        isPlaying: playing,
+                      child: KeyedSubtree(
                         child: DecoratedBox(
                           key: ArtworkAnchors.cover,
                           decoration: BoxDecoration(
                             borderRadius: vynoraShape(30),
                             boxShadow: [
+                              // cahaya lembut dari warna sampul
+                              BoxShadow(
+                                color: Color.lerp(tint, Colors.white, 0.25)!
+                                    .withValues(
+                                        alpha: !moving ? 0.25 : (playing ? 0.45 : 0.18)),
+                                blurRadius: 64,
+                                spreadRadius: 2,
+                              ),
                               BoxShadow(
                                 color: Colors.black.withValues(alpha: 0.35),
                                 blurRadius: 32,
@@ -481,7 +503,7 @@ class CoverImageVolSlider extends StatelessWidget {
                             child: ClipRRect(
                               borderRadius: vynoraShape(30),
                               child: LoadImageCached(
-                                imageUrl: highResUrl,
+                                imageUrl: saverImg ? lowResUrl : highResUrl,
                                 fallbackUrl: lowResUrl,
                                 fit: BoxFit.cover,
                               ),
@@ -495,7 +517,7 @@ class CoverImageVolSlider extends StatelessWidget {
                 ),
               );
             },
-          );
+          ));
         },
       ),
     );
@@ -509,8 +531,12 @@ class CoverImageVolSlider extends StatelessWidget {
 class PlayerCtrlWidgets extends StatelessWidget {
   final StreamBeatsMusicPlayer musicPlayer;
   final bool compact;
+  final VoidCallback? onQueue;
   const PlayerCtrlWidgets(
-      {super.key, required this.musicPlayer, this.compact = false});
+      {super.key,
+      required this.musicPlayer,
+      this.compact = false,
+      this.onQueue});
 
   @override
   Widget build(BuildContext context) {
@@ -525,8 +551,7 @@ class PlayerCtrlWidgets extends StatelessWidget {
           const SizedBox(height: 6),
           _MainControls(musicPlayer: musicPlayer),
           const SizedBox(height: 8),
-          const _ShuffleLoopRow(),
-          if (!compact) const _VolumeRow(),
+          _NextUpBar(onTap: onQueue),
           SizedBox(height: compact ? 6 : 10),
           _ChipsRow(musicPlayer: musicPlayer),
         ],
@@ -581,7 +606,16 @@ class _SongInfoRow extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
+        StreamBuilder<bool>(
+          stream: player.engine.playingStream,
+          initialData: player.engine.playing,
+          builder: (context, snap) => Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            child: VynoraWaveform(playing: snap.data ?? false),
+          ),
+        ),
         const _DownloadButton(),
+        if (kStoryEnabled)
         IconButton(
           tooltip: 'Buat Story',
           icon: const material.Icon(material.Icons.ios_share_rounded,
@@ -873,11 +907,7 @@ class _TonalPillButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white.withValues(alpha: 0.10),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(22),
-        side: BorderSide(color: Colors.white.withValues(alpha: 0.14)),
-      ),
+      color: Colors.transparent,
       child: InkWell(
         borderRadius: BorderRadius.circular(22),
         onTap: () {
@@ -946,16 +976,17 @@ class _PlayPill extends StatelessWidget {
             width: 124,
             height: 68,
             decoration: BoxDecoration(
-              color: Default_Theme.accentColor2,
-              // Berubah bentuk: pil penuh saat jeda, persegi-bulat saat main.
-              borderRadius: BorderRadius.circular(state.isPlaying ? 24 : 34),
+              gradient: AppTheme.vynoraGradient,
               boxShadow: [
                 BoxShadow(
-                  color: Default_Theme.accentColor1.withValues(alpha: 0.38),
-                  blurRadius: 26,
+                  color: AppTheme.vynoraAccent
+                      .withValues(alpha: state.isPlaying ? 0.35 : 0.18),
+                  blurRadius: 24,
                   offset: const Offset(0, 8),
                 ),
               ],
+              // Berubah bentuk: pil penuh saat jeda, persegi-bulat saat main.
+              borderRadius: BorderRadius.circular(state.isPlaying ? 24 : 34),
             ),
             child: Center(
               child: AnimatedSwitcher(
@@ -973,17 +1004,89 @@ class _PlayPill extends StatelessWidget {
 }
 
 /// Baris "Acak" (kiri) dan "Ulangi" (kanan) seperti di Sonara.
-class _ShuffleLoopRow extends StatelessWidget {
-  const _ShuffleLoopRow();
+/// Panel "Setelah ini": lagu berikutnya + acak & ulangi.
+class _NextUpBar extends StatelessWidget {
+  final VoidCallback? onTap;
+  const _NextUpBar({this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return const Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        _ShuffleControl(),
-        _LoopControl(),
-      ],
+    final player = context.read<StreamBeatsPlayerCubit>().streambeatsPlayer;
+    return VynoraGlassCard(
+      padding: const EdgeInsets.all(8),
+      radius: 20,
+      child: Row(
+        children: [
+          Expanded(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onTap,
+              child: StreamBuilder<List<MediaItem>>(
+                stream: player.queue,
+                builder: (_, queue) => StreamBuilder<MediaItem?>(
+                  stream: player.mediaItem,
+                  builder: (_, current) => StreamBuilder<bool>(
+                    stream: player.shuffleMode,
+                    builder: (_, shuffle) {
+                      final list = queue.data ?? const <MediaItem>[];
+                      final i =
+                          list.indexWhere((m) => m.id == current.data?.id);
+                      // Saat acak, urutan antrean bukan urutan putar.
+                      final random = shuffle.data ?? false;
+                      final next = !random && i >= 0 && i + 1 < list.length
+                          ? list[i + 1]
+                          : null;
+                      const fallback = SizedBox(
+                          width: 40,
+                          height: 40,
+                          child: material.Icon(Icons.queue_music_rounded));
+                      return Row(
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: next?.artUri == null
+                                ? fallback
+                                : Image.network('${next!.artUri}',
+                                    width: 40,
+                                    height: 40,
+                                    cacheWidth: 120,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (_, __, ___) => fallback),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text('Setelah ini',
+                                    style: TextStyle(
+                                        fontSize: 11.5, color: Colors.white60)),
+                                Text(
+                                  next?.title ??
+                                      (random ? 'Diacak' : 'Lihat antrean'),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: Colors.white),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const _ShuffleControl(),
+          const _LoopControl(),
+        ],
+      ),
     );
   }
 }
@@ -1011,16 +1114,7 @@ class _LabelPill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 18, color: color.withValues(alpha: active ? 1 : 0.8)),
-          const SizedBox(width: 7),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w600,
-              color: color.withValues(alpha: active ? 1 : 0.8),
-            ),
-          ),
+          Icon(icon, size: 20, color: color.withValues(alpha: active ? 1 : 0.8)),
         ],
       ),
     );
@@ -1161,19 +1255,6 @@ class _ChipsRow extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          HokPillChip(
-            icon: Icons.ios_share_rounded,
-            label: 'Story',
-            highlighted: true,
-            onTap: () {
-              final mi = musicPlayer.mediaItem.valueOrNull;
-              openStoryStudio(context,
-                  title: mi?.title,
-                  artist: mi?.artist,
-                  artUrl: mi?.artUri?.toString());
-            },
-          ),
-          const SizedBox(width: 8),
           HokPillChip(
             icon: Icons.graphic_eq_rounded,
             label: 'EQ',

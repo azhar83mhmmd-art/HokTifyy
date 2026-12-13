@@ -1,3 +1,4 @@
+import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 
 class AppTheme {
@@ -23,12 +24,26 @@ class AppTheme {
   static const onPrimaryContainerColor = Color(0xFFFFFFFF);
   static const successColor = Color(0xFF5EFF43);
 
+  // ---- Sistem warna Vynora v13 -------------------------------------------------
+  static const deepCharcoal = Color(0xFF16171B);   // wadah / kartu dasar
+  static const midnightBlack = Color(0xFF08090B);  // latar terdalam
+  static const darkSlate = Color(0xFF23252B);      // wadah terangkat, sheet
+  static const softWhite = Color(0xFFF3F1EE);      // teks utama yang lebih lembut
+  static const mutedGray = Color(0xFF8E9199);      // teks sekunder / ikon nonaktif
+  static const vynoraAccent = Color(0xFF9B8CFF);   // aksen khas: violet aurora
+  static const vynoraAccentAlt = Color(0xFF5CE1E6); // pasangan aksen: cyan aurora
+  static const vynoraGradient = LinearGradient(
+    colors: [vynoraAccent, vynoraAccentAlt],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
   // token tambahan untuk komponen
   static const surfaceColor = Color(0xE61B1C21);       // kartu, dialog, sheet
   static const surfaceHighColor = Color(0xEB27282E);   // snackbar, menu, chip
   static const outlineColor = Color(0x1AFFFFFF);       // garis tipis
   static const brandGradient = LinearGradient(
-    colors: [Color(0x40FFFFFF), Color(0x1AFFFFFF)],
+    colors: [Color(0xFFFFFFFF), Color(0xFFDCE3EA)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
@@ -79,18 +94,33 @@ class AppTheme {
         displayLarge: TextStyle(color: Colors.white, fontFamily: 'Inter'),
         displayMedium: TextStyle(color: Colors.white, fontFamily: 'Inter'),
         displaySmall: TextStyle(color: Colors.white, fontFamily: 'Inter'),
-        headlineLarge: TextStyle(color: Colors.white, fontFamily: 'Inter'),
-        headlineMedium: TextStyle(color: Colors.white, fontFamily: 'Inter'),
-        headlineSmall: TextStyle(color: Colors.white, fontFamily: 'Inter'),
-        titleLarge: TextStyle(color: Colors.white, fontFamily: 'Inter'),
-        titleMedium: TextStyle(color: Colors.white, fontFamily: 'Inter'),
-        titleSmall: TextStyle(color: Colors.white, fontFamily: 'Inter'),
-        bodyLarge: TextStyle(color: Colors.white, fontFamily: 'Inter'),
-        bodyMedium: TextStyle(color: Colors.white, fontFamily: 'Inter'),
-        bodySmall: TextStyle(color: Colors.white, fontFamily: 'Inter'),
-        labelLarge: TextStyle(color: Colors.white, fontFamily: 'Inter'),
-        labelMedium: TextStyle(color: Colors.white, fontFamily: 'Inter'),
-        labelSmall: TextStyle(color: Colors.white, fontFamily: 'Inter'),
+        headlineLarge: TextStyle(
+            color: Colors.white, fontFamily: 'Inter', fontSize: 30,
+            fontWeight: FontWeight.w800, letterSpacing: -0.6),
+        headlineMedium: TextStyle(
+            color: Colors.white, fontFamily: 'Inter', fontSize: 26,
+            fontWeight: FontWeight.w800, letterSpacing: -0.5),
+        headlineSmall: TextStyle(
+            color: Colors.white, fontFamily: 'Inter', fontSize: 22,
+            fontWeight: FontWeight.w700, letterSpacing: -0.3),
+        titleLarge: TextStyle(
+            color: Colors.white, fontFamily: 'Inter', fontSize: 20,
+            fontWeight: FontWeight.w700),
+        titleMedium: TextStyle(
+            color: Colors.white, fontFamily: 'Inter', fontSize: 16,
+            fontWeight: FontWeight.w600),
+        titleSmall: TextStyle(
+            color: Colors.white, fontFamily: 'Inter', fontSize: 14,
+            fontWeight: FontWeight.w600),
+        bodyLarge: TextStyle(color: Colors.white, fontFamily: 'Inter', fontSize: 16),
+        bodyMedium: TextStyle(color: Colors.white, fontFamily: 'Inter', fontSize: 14),
+        // subtitle lebih lembut, minimal 12.5 agar tetap terbaca
+        bodySmall: TextStyle(color: mutedGray, fontFamily: 'Inter', fontSize: 12.5),
+        labelLarge: TextStyle(
+            color: Colors.white, fontFamily: 'Inter', fontSize: 14,
+            fontWeight: FontWeight.w600),
+        labelMedium: TextStyle(color: Colors.white, fontFamily: 'Inter', fontSize: 12.5),
+        labelSmall: TextStyle(color: mutedGray, fontFamily: 'Inter', fontSize: 11.5),
       ),
       iconTheme: const IconThemeData(color: primaryColor1),
       scrollbarTheme: ScrollbarThemeData(
@@ -108,7 +138,7 @@ class AppTheme {
         iconTheme: IconThemeData(color: primaryColor1),
       ),
       progressIndicatorTheme:
-          const ProgressIndicatorThemeData(color: accentColor1),
+          const ProgressIndicatorThemeData(color: vynoraAccent),
       textSelectionTheme: TextSelectionThemeData(
         cursorColor: accentColor2,
         selectionColor: accentColor1.withValues(alpha: 0.35),
@@ -120,14 +150,14 @@ class AppTheme {
         trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
         trackColor: WidgetStateProperty.resolveWith((states) =>
             states.contains(WidgetState.selected)
-                ? Colors.white54
+                ? vynoraAccent.withValues(alpha: 0.85)
                 : Colors.white10),
       ),
       sliderTheme: SliderThemeData(
-        activeTrackColor: accentColor2,
+        activeTrackColor: vynoraAccent,
         inactiveTrackColor: Colors.white.withValues(alpha: 0.14),
         thumbColor: Colors.white,
-        overlayColor: accentColor1.withValues(alpha: 0.18),
+        overlayColor: vynoraAccent.withValues(alpha: 0.18),
         trackHeight: 4,
       ),
       searchBarTheme: const SearchBarThemeData(
@@ -297,4 +327,17 @@ class _GlassTransition extends PageTransitionsBuilder {
           Animation<double> animation, Animation<double> secondary, Widget child) =>
       const FadeUpwardsPageTransitionsBuilder().buildTransitions(
           route, context, animation, secondary, GlassBackdrop(child: child));
+}
+
+/// Kaca buram untuk app bar, termasuk area status bar.
+class GlassBar extends StatelessWidget {
+  const GlassBar({super.key});
+
+  @override
+  Widget build(BuildContext context) => ClipRect(
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+          child: const ColoredBox(color: Color(0x660E0F12)),
+        ),
+      );
 }

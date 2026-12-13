@@ -164,7 +164,8 @@ SliverToBoxAdapter(
       floating: true,
       pinned: true,
       surfaceTintColor: const Color(0xD9121316),
-      backgroundColor: const Color(0xD9121316),
+      backgroundColor: Colors.transparent,
+      flexibleSpace: const GlassBar(),
       title: AnimatedSwitcher(
         duration: const Duration(milliseconds: 350),
         transitionBuilder: (Widget child, Animation<double> animation) {

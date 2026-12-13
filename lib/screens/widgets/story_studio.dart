@@ -1,3 +1,4 @@
+import 'package:streambeats/core/performance/performance_settings.dart';
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -35,7 +36,7 @@ class _StoryStudioState extends State<StoryStudio> {
   final _lyric = TextEditingController();
   final _to = TextEditingController();
   late final _modes = [
-    if (widget.title != null) ...['Kartu', 'Piringan', 'Poster', 'Lirik', 'Untuk Kamu', 'Stiker'],
+    if (widget.title != null) ...['Tiket', 'Polaroid', 'Kartu', 'Piringan', 'Poster', 'Lirik', 'Untuk Kamu', 'Stiker'],
     'Rekap',
     'Streak',
   ];
@@ -77,18 +78,25 @@ class _StoryStudioState extends State<StoryStudio> {
     }
   }
 
-  /// Video 15 detik tanpa suara, 720x1280.
+  /// Video 15 detik tanpa suara, 720x1280 atau 1080x1920 (pengaturan Performa).
   Future<void> _video() async {
+    await PerformanceSettings.instance.ensureLoaded();
+    final vh = PerformanceSettings.instance.sharedVideoHeight.value >= 1080
+        ? 1080
+        : 720;
+    final vw = vh == 1080 ? 1080 : 720;
+    final vHeight = vh == 1080 ? 1920 : 1280;
+    if (!mounted) return;
     setState(() => _busy = true);
     final messenger = ScaffoldMessenger.of(context);
     const fps = 15, frames = fps * 15;
     try {
       final path = '${Directory.systemTemp.path}/vynora_story.mp4';
       await FlutterQuickVideoEncoder.setup(
-        width: 720,
-        height: 1280,
+        width: vw,
+        height: vHeight,
         fps: fps,
-        videoBitrate: 3000000,
+        videoBitrate: vw == 1080 ? 6000000 : 3000000,
         profileLevel: ProfileLevel.any,
         audioChannels: 0,
         audioBitrate: 0,
@@ -100,7 +108,7 @@ class _StoryStudioState extends State<StoryStudio> {
         setState(() => _t = i / frames);
         await WidgetsBinding.instance.endOfFrame;
         final b = _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
-        final img = await b.toImage(pixelRatio: 2);
+        final img = await b.toImage(pixelRatio: vw / b.size.width);
         final data = await img.toByteData(format: ui.ImageByteFormat.rawRgba);
         img.dispose();
         await FlutterQuickVideoEncoder.appendVideoFrame(data!.buffer.asUint8List());
@@ -178,6 +186,25 @@ class _StoryStudioState extends State<StoryStudio> {
       _text(widget.artist ?? '', 16, w: FontWeight.w500, a: .75),
     ];
     final body = switch (_mode) {
+      'Tiket' => <Widget>[_ticket()],
+      'Polaroid' => <Widget>[
+          Transform.rotate(
+            angle: -.05 + .02 * math.sin((_t ?? 0) * 4 * math.pi),
+            child: Container(
+              width: 270,
+              padding: const EdgeInsets.fromLTRB(14, 14, 14, 18),
+              decoration: const BoxDecoration(
+                  color: Color(0xFFF7F4EE),
+                  boxShadow: [BoxShadow(color: Colors.black54, blurRadius: 28, offset: Offset(0, 14))]),
+              child: Column(children: [
+                _art(242, 2),
+                const SizedBox(height: 14),
+                _ink(widget.title ?? '', 21),
+                _ink(widget.artist ?? '', 14, w: FontWeight.w500),
+              ]),
+            ),
+          ),
+        ],
       'Kartu' => <Widget>[
           Container(
             padding: const EdgeInsets.all(18),
@@ -337,6 +364,50 @@ class _StoryStudioState extends State<StoryStudio> {
     );
   }
 
+  Widget _ink(String v, double size, {FontWeight w = FontWeight.w800}) => Text(v,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      textAlign: TextAlign.center,
+      style: TextStyle(fontSize: size, fontWeight: w, color: const Color(0xFF17181C)));
+
+  /// Tiket konser: lagu jadi "acara", dengan garis sobek dan barcode.
+  Widget _ticket() {
+    final now = DateTime.now();
+    final seed = '${widget.title ?? ''}v';
+    return Container(
+      width: 286,
+      decoration: BoxDecoration(
+          color: const Color(0xFFF7F4EE), borderRadius: BorderRadius.circular(18)),
+      child: Column(children: [
+        Padding(padding: const EdgeInsets.all(14), child: _art(258, 10)),
+        _ink(widget.title ?? '', 22),
+        _ink(widget.artist ?? '', 14, w: FontWeight.w500),
+        const SizedBox(height: 14),
+        Row(children: [
+          for (var i = 0; i < 26; i++)
+            Expanded(
+                child: Container(
+                    height: 2,
+                    margin: const EdgeInsets.symmetric(horizontal: 2),
+                    color: const Color(0x5517181C))),
+        ]),
+        const SizedBox(height: 12),
+        _ink('TIKET DENGAR  ${now.day}/${now.month}/${now.year}', 12),
+        const SizedBox(height: 10),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          for (var i = 0; i < 48; i++)
+            Container(
+              width: 1.0 + (seed.codeUnitAt(i % seed.length) + i) % 3,
+              height: 34,
+              margin: const EdgeInsets.only(right: 2),
+              color: const Color(0xFF17181C),
+            ),
+        ]),
+        const SizedBox(height: 16),
+      ]),
+    );
+  }
+
   List<String> get _lines => _lyric.text
       .split('\n')
       .where((l) => l.trim().isNotEmpty)
@@ -344,6 +415,8 @@ class _StoryStudioState extends State<StoryStudio> {
       .toList();
 
   static const _icons = {
+    'Tiket': Icons.confirmation_number_rounded,
+    'Polaroid': Icons.photo_rounded,
     'Kartu': Icons.crop_portrait_rounded,
     'Piringan': Icons.album_rounded,
     'Poster': Icons.image_rounded,

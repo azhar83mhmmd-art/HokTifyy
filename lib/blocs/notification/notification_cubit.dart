@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:developer';
 
+import 'package:streambeats/core/config/app_config.dart';
 import 'package:streambeats/core/models/app_notification.dart';
 import 'package:streambeats/services/streambeats_updater_tools.dart';
 import 'package:streambeats/services/db/dao/notification_dao.dart';
@@ -17,7 +18,7 @@ class NotificationCubit extends Cubit<NotificationState> {
       : _notificationDao = notificationDao,
         super(NotificationInitial()) {
     getLatestVersion().then((value) {
-      if (value["results"]) {
+      if (AppConfig.autoUpdateCheck && value["results"]) {
         if (int.parse(value["currBuild"]) < int.parse(value["newBuild"])) {
           _notificationDao.putNotification(
             title: "Update Available",

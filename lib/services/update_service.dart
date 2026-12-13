@@ -37,7 +37,7 @@ class UpdateService {
   /// rilis terbaru, pop up akan terus muncul sampai pengguna memperbarui.
   /// Aktif hanya jika dibuild dengan --dart-define=HOKTIFYY_REPO=user/repo.
   static Future<void> checkUpdate([BuildContext? context]) async {
-    if (!AppConfig.updatesEnabled) return;
+    if (!AppConfig.autoUpdateCheck || !AppConfig.updatesEnabled) return;
 
     // Update sudah diketahui -> tampilkan lagi langsung tanpa request jaringan.
     final pending = _pending;

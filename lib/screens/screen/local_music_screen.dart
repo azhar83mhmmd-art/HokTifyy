@@ -515,7 +515,8 @@ class _LocalMusicScreenState extends State<LocalMusicScreen> {
       floating: true,
       pinned: false,
       surfaceTintColor: Colors.transparent,
-      backgroundColor: const Color(0xD9121316),
+      backgroundColor: Colors.transparent,
+      flexibleSpace: const GlassBar(),
       automaticallyImplyLeading: false,
       titleSpacing: 16,
       title: AnimatedSwitcher(

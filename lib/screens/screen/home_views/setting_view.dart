@@ -1,5 +1,7 @@
 import 'package:streambeats/screens/screen/wrapped/wrapped_screen.dart';
 import 'package:streambeats/routes/app_router.dart';
+import 'package:streambeats/screens/screen/settings/performance_screen.dart';
+import 'package:streambeats/screens/screen/settings/download_screen.dart';
 import 'package:streambeats/dynamic_island/vynora_island_card.dart';
 import 'package:streambeats/core/constants/route_paths.dart';
 import 'package:go_router/go_router.dart';
@@ -160,6 +162,20 @@ class SettingsView extends StatelessWidget {
                     iconColor: Default_Theme.accentColor2,
                     onTap: () =>
                         _navigate(context, const PluginDefaultsSettings()),
+                  ),
+                  _SettingsTile(
+                    title: 'Performa',
+                    subtitle: 'Efek kaca, animasi, dan refresh rate',
+                    icon: MingCute.settings_6_fill,
+                    iconColor: Default_Theme.accentColor2,
+                    onTap: () => PerformaScreen.open(context),
+                  ),
+                  _SettingsTile(
+                    title: 'Unduh APK',
+                    subtitle: 'Rilis GitHub dan informasi build',
+                    icon: MingCute.download_3_fill,
+                    iconColor: Default_Theme.accentColor2,
+                    onTap: () => DownloadApkScreen.open(context),
                   ),
                   _SettingsTile(
                     title: AppLocalizations.of(context)!.settingsUpdates,

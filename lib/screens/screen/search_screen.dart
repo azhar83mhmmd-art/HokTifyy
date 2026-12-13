@@ -550,6 +550,7 @@ class _FloatingSearchBarSliver extends StatelessWidget {
       floating: true,
       snap: true,
       backgroundColor: Colors.transparent,
+      flexibleSpace: const GlassBar(),
       shadowColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
       titleSpacing: 16,
@@ -591,7 +592,7 @@ class _FloatingSearchBarSliver extends StatelessWidget {
             filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
             child: Container(
               decoration: BoxDecoration(
-                color: Default_Theme.surfaceHighColor.withValues(alpha: 0.92),
+                color: Colors.white.withValues(alpha: 0.09),
                 borderRadius: BorderRadius.circular(28),
                 border: Border.all(
                     color: Colors.white.withValues(alpha: 0.07), width: 1),
@@ -625,7 +626,10 @@ class _FloatingSearchBarSliver extends StatelessWidget {
                         }
                       },
                       decoration: InputDecoration(
+                        filled: false,
                         border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
                         isDense: true,
                         contentPadding:
                             const EdgeInsets.symmetric(vertical: 14),

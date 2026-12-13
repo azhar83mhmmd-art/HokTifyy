@@ -1,3 +1,4 @@
+import 'package:streambeats/core/performance/performance_settings.dart';
 import 'package:streambeats/screens/screen/auth/login_screen.dart';
 import 'package:streambeats/services/login_gate_service.dart';
 import 'package:streambeats/core/config/app_config.dart';
@@ -60,7 +61,6 @@ import 'package:media_kit/media_kit.dart';
 import 'package:share_handler/share_handler.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 import 'blocs/media_player/streambeats_player_cubit.dart';
-import 'package:flutter_displaymode/flutter_displaymode.dart';
 import 'package:streambeats/services/discord_service.dart';
 import 'package:streambeats/services/supabase_party_service.dart';
 import 'package:streambeats/services/db/legacy/legacy_migration_service.dart'
@@ -146,7 +146,8 @@ Future<void> importItems(String path) async {
 
 Future<void> setHighRefreshRate() async {
   if (io.Platform.isAndroid) {
-    await FlutterDisplayMode.setHighRefreshRate();
+    // Mengikuti pengaturan Performa (termasuk refresh rate).
+    await PerformanceSettings.instance.ensureLoaded();
   }
 }
 

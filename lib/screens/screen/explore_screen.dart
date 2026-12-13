@@ -473,7 +473,8 @@ class CustomDiscoverBar extends StatelessWidget {
       floating: false,
       snap: false,
       surfaceTintColor: Colors.transparent,
-      backgroundColor: const Color(0xD9121316),
+      backgroundColor: Colors.transparent,
+      flexibleSpace: const GlassBar(),
       automaticallyImplyLeading: false,
       toolbarHeight: 76,
       bottom: const _HomeSearchBar(),
@@ -602,7 +603,7 @@ class _HomeSearchBar extends StatelessWidget implements PreferredSizeWidget {
               child: Container(
                 height: 52,
                 decoration: BoxDecoration(
-                  color: Default_Theme.surfaceHighColor,
+                  color: Colors.white.withValues(alpha: 0.09),
                   borderRadius: BorderRadius.circular(26),
                   border: Border.all(
                       color: Colors.white.withValues(alpha: 0.08)),

@@ -584,10 +584,10 @@ class _VibeCardState extends State<_VibeCard> {
                     s.color.withValues(alpha: 0.22), const Color(0xFF101014)),
               ],
             ),
-            border: Border.all(color: s.color.withValues(alpha: 0.55)),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
             boxShadow: [
               BoxShadow(
-                color: s.color.withValues(alpha: _down ? 0.30 : 0.14),
+                color: Colors.black.withValues(alpha: _down ? 0.35 : 0.20),
                 blurRadius: 18,
                 offset: const Offset(0, 6),
               ),

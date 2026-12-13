@@ -36,6 +36,9 @@ class AppConfig {
   static const bool supabaseConfigured =
       supabaseUrl != '' && supabaseAnonKey != '';
 
+  /// Pop-up & notifikasi update dimatikan sementara. Ubah ke true untuk aktif.
+  static const bool autoUpdateCheck = false;
+
   static const bool updatesEnabled = githubRepo != '';
 
   /// Halaman proyek (dipakai tombol "buka web" / share).

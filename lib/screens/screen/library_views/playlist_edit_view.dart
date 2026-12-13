@@ -52,7 +52,8 @@ class _PlaylistEditViewState extends State<PlaylistEditView> {
                 centerTitle: true,
                 surfaceTintColor: const Color(0xD9121316),
                 foregroundColor: Default_Theme.primaryColor1,
-                backgroundColor: const Color(0xD9121316),
+                backgroundColor: Colors.transparent,
+      flexibleSpace: const GlassBar(),
                 title: Text(
                   'Edit Playlist',
                   style: Default_Theme.secondoryTextStyleMedium.merge(
@@ -266,7 +267,7 @@ Widget _proxyDecorator(Widget child, int index, Animation<double> animation) {
       final double elevation = lerpDouble(0, 6, animValue)!;
       return Material(
         elevation: elevation,
-        color: Default_Theme.themeColor,
+        color: Default_Theme.surfaceHighColor,
         borderRadius: BorderRadius.circular(12),
         shadowColor: Default_Theme.accentColor2.withValues(alpha: 0.25),
         child: DecoratedBox(

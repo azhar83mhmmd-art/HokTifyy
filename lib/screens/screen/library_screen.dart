@@ -577,7 +577,8 @@ SliverToBoxAdapter(
       automaticallyImplyLeading: false,
       titleSpacing: 16,
       surfaceTintColor: const Color(0xD9121316),
-      backgroundColor: const Color(0xD9121316),
+      backgroundColor: Colors.transparent,
+      flexibleSpace: const GlassBar(),
       title: Row(
         children: [
           // Judul boleh mengecil agar tombol di kanan tidak pernah terdorong keluar.
@@ -814,7 +815,7 @@ Widget _proxyDecorator(Widget child, int index, Animation<double> animation) {
       final double elevation = lerpDouble(0, 6, animValue)!;
       return Material(
         elevation: elevation,
-        color: Default_Theme.themeColor,
+        color: Default_Theme.surfaceHighColor,
         borderRadius: BorderRadius.circular(12),
         shadowColor: Default_Theme.accentColor2.withValues(alpha: 0.25),
         child: DecoratedBox(
