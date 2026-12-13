@@ -45,6 +45,7 @@ class MainActivity : AudioServiceActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        flutterEngine.plugins.add(com.vynora.island.VynoraIslandPlugin())
         // Satu jembatan ke MediaSession audio_service dipakai widget dan Dynamic Island.
         VynoraWidget.connect(applicationContext)
         IslandChannel.register(this, flutterEngine.dartExecutor.binaryMessenger)

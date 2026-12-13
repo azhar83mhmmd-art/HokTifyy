@@ -39,6 +39,7 @@ import 'package:streambeats/services/stats/stats_models.dart';
 import 'package:streambeats/services/stats/stats_repository.dart';
 import 'package:streambeats/services/supabase_auth_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:streambeats/core/config/build_flags.dart';
 import 'package:streambeats/services/update_service.dart';
 import 'package:streambeats/screens/widgets/search_result_widgets.dart';
 import 'package:badges/badges.dart' as badges;
@@ -64,7 +65,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
     StreakService.instance.init();
     _tryLoadHomeSections();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      UpdateService.checkUpdate(context);
+      // Pop-up update hanya aktif bila build memakai VYNORA_UPDATE_POPUP=true.
+      if (kUpdatePopupEnabled) UpdateService.checkUpdate(context);
     });
   }
 

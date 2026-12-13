@@ -279,7 +279,6 @@ class _PlayerUIState extends State<_PlayerUI> {
                 child: PlayerCtrlWidgets(
                   musicPlayer: widget.musicPlayer,
                   compact: compact,
-                  onQueue: widget.onQueue,
                 ),
               ),
               const SizedBox(height: 72),
@@ -531,12 +530,8 @@ class CoverImageVolSlider extends StatelessWidget {
 class PlayerCtrlWidgets extends StatelessWidget {
   final StreamBeatsMusicPlayer musicPlayer;
   final bool compact;
-  final VoidCallback? onQueue;
   const PlayerCtrlWidgets(
-      {super.key,
-      required this.musicPlayer,
-      this.compact = false,
-      this.onQueue});
+      {super.key, required this.musicPlayer, this.compact = false});
 
   @override
   Widget build(BuildContext context) {
@@ -551,7 +546,7 @@ class PlayerCtrlWidgets extends StatelessWidget {
           const SizedBox(height: 6),
           _MainControls(musicPlayer: musicPlayer),
           const SizedBox(height: 8),
-          _NextUpBar(onTap: onQueue),
+          const _ShuffleLoopRow(),
           SizedBox(height: compact ? 6 : 10),
           _ChipsRow(musicPlayer: musicPlayer),
         ],
@@ -1004,89 +999,17 @@ class _PlayPill extends StatelessWidget {
 }
 
 /// Baris "Acak" (kiri) dan "Ulangi" (kanan) seperti di Sonara.
-/// Panel "Setelah ini": lagu berikutnya + acak & ulangi.
-class _NextUpBar extends StatelessWidget {
-  final VoidCallback? onTap;
-  const _NextUpBar({this.onTap});
+class _ShuffleLoopRow extends StatelessWidget {
+  const _ShuffleLoopRow();
 
   @override
   Widget build(BuildContext context) {
-    final player = context.read<StreamBeatsPlayerCubit>().streambeatsPlayer;
-    return VynoraGlassCard(
-      padding: const EdgeInsets.all(8),
-      radius: 20,
-      child: Row(
-        children: [
-          Expanded(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: onTap,
-              child: StreamBuilder<List<MediaItem>>(
-                stream: player.queue,
-                builder: (_, queue) => StreamBuilder<MediaItem?>(
-                  stream: player.mediaItem,
-                  builder: (_, current) => StreamBuilder<bool>(
-                    stream: player.shuffleMode,
-                    builder: (_, shuffle) {
-                      final list = queue.data ?? const <MediaItem>[];
-                      final i =
-                          list.indexWhere((m) => m.id == current.data?.id);
-                      // Saat acak, urutan antrean bukan urutan putar.
-                      final random = shuffle.data ?? false;
-                      final next = !random && i >= 0 && i + 1 < list.length
-                          ? list[i + 1]
-                          : null;
-                      const fallback = SizedBox(
-                          width: 40,
-                          height: 40,
-                          child: material.Icon(Icons.queue_music_rounded));
-                      return Row(
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(10),
-                            child: next?.artUri == null
-                                ? fallback
-                                : Image.network('${next!.artUri}',
-                                    width: 40,
-                                    height: 40,
-                                    cacheWidth: 120,
-                                    fit: BoxFit.cover,
-                                    errorBuilder: (_, __, ___) => fallback),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text('Setelah ini',
-                                    style: TextStyle(
-                                        fontSize: 11.5, color: Colors.white60)),
-                                Text(
-                                  next?.title ??
-                                      (random ? 'Diacak' : 'Lihat antrean'),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                      fontSize: 13.5,
-                                      fontWeight: FontWeight.w700,
-                                      color: Colors.white),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                ),
-              ),
-            ),
-          ),
-          const _ShuffleControl(),
-          const _LoopControl(),
-        ],
-      ),
+    return const Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        _ShuffleControl(),
+        _LoopControl(),
+      ],
     );
   }
 }
@@ -1114,7 +1037,16 @@ class _LabelPill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 20, color: color.withValues(alpha: active ? 1 : 0.8)),
+          Icon(icon, size: 18, color: color.withValues(alpha: active ? 1 : 0.8)),
+          const SizedBox(width: 7),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w600,
+              color: color.withValues(alpha: active ? 1 : 0.8),
+            ),
+          ),
         ],
       ),
     );

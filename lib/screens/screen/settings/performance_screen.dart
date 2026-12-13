@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:streambeats/core/island/island_bridge.dart';
 import 'package:streambeats/core/performance/performance_settings.dart';
 import 'package:streambeats/core/theme/app_theme.dart';
 import 'package:streambeats/core/widgets/vynora_ui.dart';
@@ -19,10 +20,14 @@ class PerformaScreen extends StatefulWidget {
 
 class _PerformaScreenState extends State<PerformaScreen> {
   final ps = PerformanceSettings.instance;
+  ({double current, double max})? _refresh;
 
   @override
   void initState() {
     super.initState();
+    IslandBridge.instance.refreshInfo().then((r) {
+      if (mounted) setState(() => _refresh = r);
+    });
     ps.ensureLoaded().then((_) {
       if (mounted) setState(() {});
     });
@@ -156,6 +161,17 @@ class _PerformaScreenState extends State<PerformaScreen> {
       ..showSnackBar(SnackBar(content: Text(msg)));
   }
 
+  String _refreshDesc() {
+    final r = _refresh;
+    if (r == null) {
+      return 'Izinkan layar 90/120 Hz bila perangkat mendukung. Mati: dibatasi sekitar 60 Hz.';
+    }
+    if (r.max <= 61) {
+      return 'Layar ini hanya mendukung 60 Hz, jadi pengaturan ini tidak berpengaruh.';
+    }
+    return 'Layar ini mendukung hingga ${r.max.round()} Hz. Mati: dibatasi sekitar 60 Hz.';
+  }
+
   void _needCustom() {
     HapticFeedback.selectionClick();
     ScaffoldMessenger.of(context)
@@ -226,8 +242,7 @@ class _PerformaScreenState extends State<PerformaScreen> {
                     'Transisi dan animasi dekoratif seperti waveform.',
                     ps.smoothAnim, editable),
                 _toggle(Icons.bolt_rounded, 'Refresh rate tinggi',
-                    'Izinkan layar 90/120 Hz bila perangkat mendukung.',
-                    ps.highRefresh, editable),
+                    _refreshDesc(), ps.highRefresh, editable),
                 _SettingRow(
                   icon: Icons.image_outlined,
                   title: 'Kualitas gambar',

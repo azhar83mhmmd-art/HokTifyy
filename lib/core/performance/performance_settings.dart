@@ -2,8 +2,8 @@ import 'dart:ui' show FrameTiming;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter_displaymode/flutter_displaymode.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:streambeats/core/island/island_bridge.dart';
 import 'package:streambeats/core/widgets/vynora_ui.dart';
 
 /// Mode performa. [auto] mengikuti hasil Tes ponsel; [custom] membuka
@@ -142,21 +142,7 @@ class PerformanceSettings {
   PerfMode get effectiveMode =>
       mode.value == PerfMode.auto ? autoResolved.value : mode.value;
 
-  Future<void> ensureLoaded() => _loading ??= _load().then((_) {
-        highRefresh.addListener(_applyRefreshRate);
-        _applyRefreshRate();
-      });
-
-  Future<void> _applyRefreshRate() async {
-    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
-    try {
-      highRefresh.value
-          ? await FlutterDisplayMode.setHighRefreshRate()
-          : await FlutterDisplayMode.setLowRefreshRate();
-    } catch (_) {
-      // Perangkat hanya punya satu mode layar.
-    }
-  }
+  Future<void> ensureLoaded() => _loading ??= _load();
 
   Future<void> _load() async {
     try {
@@ -191,6 +177,17 @@ class PerformanceSettings {
     for (final l in _all) {
       l.addListener(_save);
     }
+    // Refresh rate tinggi: terapkan ke layar sekarang dan setiap kali berubah.
+    highRefresh.addListener(_applyRefresh);
+    _applyRefresh();
+  }
+
+  bool? _lastRefresh;
+  void _applyRefresh() {
+    final v = highRefresh.value;
+    if (_lastRefresh == v) return;
+    _lastRefresh = v;
+    IslandBridge.instance.setHighRefresh(v);
   }
 
   static T _enumOf<T extends Enum>(List<T> values, String? name, T fallback) {
