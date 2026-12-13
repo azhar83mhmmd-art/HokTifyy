@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:streambeats/core/island/island_bridge.dart';
@@ -84,7 +85,7 @@ class _PerformaScreenState extends State<PerformaScreen> {
                     style: const TextStyle(
                         fontSize: 13, color: AppTheme.mutedGray)),
                 trailing: ps.mode.value == m
-                    ? const Icon(Icons.check_rounded,
+                    ? const Icon(CupertinoIcons.checkmark_alt,
                         color: AppTheme.vynoraAccent)
                     : null,
                 onTap: () => Navigator.pop(ctx, m),
@@ -129,7 +130,7 @@ class _PerformaScreenState extends State<PerformaScreen> {
                     style: const TextStyle(
                         fontSize: 13, color: AppTheme.mutedGray)),
                 trailing: o.$1 == current
-                    ? const Icon(Icons.check_rounded,
+                    ? const Icon(CupertinoIcons.checkmark_alt,
                         color: AppTheme.vynoraAccent)
                     : null,
                 onTap: () => Navigator.pop(ctx, o.$1),
@@ -214,41 +215,41 @@ class _PerformaScreenState extends State<PerformaScreen> {
               const _SectionLabel('Mode'),
               _Group(children: [
                 _SettingRow(
-                  icon: Icons.tune_rounded,
+                  icon: CupertinoIcons.slider_horizontal_3,
                   title: 'Mode performa',
                   subtitle: '',
                   trailing: _ValueChip(_modeValue()),
                   onTap: _pickMode,
                 ),
                 _SettingRow(
-                  icon: Icons.speed_rounded,
+                  icon: CupertinoIcons.speedometer,
                   title: 'Tes ponsel',
                   subtitle: 'Uji kelancaran selama 3 detik',
-                  trailing: const Icon(Icons.chevron_right_rounded,
+                  trailing: const Icon(CupertinoIcons.chevron_forward,
                       color: AppTheme.mutedGray),
                   onTap: _runTest,
                 ),
               ]),
               const _SectionLabel('Rincian'),
               _Group(children: [
-                _toggle(Icons.water_drop_outlined, 'Kaca buram',
+                _toggle(CupertinoIcons.drop, 'Kaca buram',
                     'Latar buram pada kartu dan panel. Mematikannya menghemat GPU.',
                     ps.blurGlass, editable),
-                _toggle(Icons.contrast_rounded, 'Lensa kaca',
+                _toggle(CupertinoIcons.circle_lefthalf_fill, 'Lensa kaca',
                     'Kilau lembut di sudut kartu kaca.', ps.glassLens, editable),
-                _toggle(Icons.subtitles_outlined, 'Blur baris lirik',
+                _toggle(CupertinoIcons.text_bubble, 'Blur baris lirik',
                     'Baris lirik yang belum atau sudah lewat dikaburkan.',
                     ps.lyricBlur, editable),
-                _toggle(Icons.album_outlined, 'Sampul bergerak',
+                _toggle(CupertinoIcons.play_circle, 'Sampul bergerak',
                     'Sampul mengecil saat dijeda dan bercahaya saat diputar.',
                     ps.movingCover, editable),
-                _toggle(Icons.auto_awesome_outlined, 'Animasi halus',
+                _toggle(CupertinoIcons.sparkles, 'Animasi halus',
                     'Transisi dan animasi dekoratif seperti waveform.',
                     ps.smoothAnim, editable),
-                _toggle(Icons.bolt_rounded, 'Refresh rate tinggi',
+                _toggle(CupertinoIcons.bolt, 'Refresh rate tinggi',
                     _refreshDesc(), ps.highRefresh, editable),
                 _SettingRow(
-                  icon: Icons.image_outlined,
+                  icon: CupertinoIcons.photo,
                   title: 'Kualitas gambar',
                   subtitle: '',
                   trailing: _ValueChip(
@@ -279,11 +280,11 @@ class _PerformaScreenState extends State<PerformaScreen> {
                         }
                       : _needCustom,
                 ),
-                _toggle(Icons.cloud_download_outlined, 'Muat layar lebih awal',
+                _toggle(CupertinoIcons.cloud_download, 'Muat layar lebih awal',
                     'Pemutar dan lirik terbuka lebih cepat.',
                     ps.preloadScreens, editable),
                 _SettingRow(
-                  icon: Icons.videocam_outlined,
+                  icon: CupertinoIcons.videocam,
                   title: 'Kualitas video yang dibagikan',
                   subtitle: '',
                   trailing: _ValueChip('${ps.sharedVideoHeight.value}p',
@@ -351,15 +352,15 @@ class _IndicatorCard extends StatelessWidget {
   final PerformanceSettings ps;
 
   static const _icons = <IconData>[
-    Icons.water_drop_outlined,
-    Icons.contrast_rounded,
-    Icons.subtitles_outlined,
-    Icons.album_outlined,
-    Icons.auto_awesome_outlined,
-    Icons.bolt_rounded,
-    Icons.image_outlined,
-    Icons.cloud_download_outlined,
-    Icons.videocam_outlined,
+    CupertinoIcons.drop,
+    CupertinoIcons.circle_lefthalf_fill,
+    CupertinoIcons.text_bubble,
+    CupertinoIcons.play_circle,
+    CupertinoIcons.sparkles,
+    CupertinoIcons.bolt,
+    CupertinoIcons.photo,
+    CupertinoIcons.cloud_download,
+    CupertinoIcons.videocam,
   ];
 
   @override

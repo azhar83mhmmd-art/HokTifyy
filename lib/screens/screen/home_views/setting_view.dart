@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:streambeats/screens/screen/wrapped/wrapped_screen.dart';
 import 'package:streambeats/routes/app_router.dart';
@@ -42,39 +43,39 @@ class SettingsView extends StatelessWidget {
 _ProfileSection(),
 const SizedBox(height: 16),
 _SettingsSection(children: [
-_SettingsTile(title: 'Pemutaran', subtitle: '', icon: Icons.play_arrow_rounded, iconColor: Colors.white, onTap: () => _push(context, const PlayerSettings())),
-_SettingsTile(title: 'Unduhan', subtitle: '', icon: MingCute.download_3_fill, iconColor: Colors.white, onTap: () => _push(context, const DownloadSettings())),
-_SettingsTile(title: 'Musik lokal', subtitle: '', icon: Icons.library_music_rounded, iconColor: Colors.white, onTap: () => _push(context, const LocalMusicSettings())),
+_SettingsTile(title: 'Pemutaran', subtitle: '', icon: CupertinoIcons.play_fill, iconColor: Colors.white, onTap: () => _push(context, const PlayerSettings())),
+_SettingsTile(title: 'Unduhan', subtitle: '', icon: CupertinoIcons.cloud_download, iconColor: Colors.white, onTap: () => _push(context, const DownloadSettings())),
+_SettingsTile(title: 'Musik lokal', subtitle: '', icon: CupertinoIcons.music_albums, iconColor: Colors.white, onTap: () => _push(context, const LocalMusicSettings())),
 ]),
 _SettingsSection(children: [
 _SettingsTile(title: 'Tampilan', subtitle: '', icon: MingCute.palette_line, iconColor: Colors.white, onTap: () => _push(context, const AppUISettings())),
-_SettingsTile(title: 'Dynamic Island dan widget', subtitle: '', icon: Icons.smartphone_rounded, iconColor: Colors.white, onTap: () => _push(context, const DynamicIslandScreen())),
-_SettingsTile(title: 'Performa', subtitle: '', icon: Icons.speed_rounded, iconColor: Colors.white, onTap: () => PerformaScreen.open(context)),
+_SettingsTile(title: 'Dynamic Island dan widget', subtitle: '', icon: CupertinoIcons.device_phone_portrait, iconColor: Colors.white, onTap: () => _push(context, const DynamicIslandScreen())),
+_SettingsTile(title: 'Performa', subtitle: '', icon: CupertinoIcons.speedometer, iconColor: Colors.white, onTap: () => PerformaScreen.open(context)),
 ]),
 _SettingsSection(children: [
-_SettingsTile(title: 'Umum', subtitle: '', icon: Icons.settings_rounded, iconColor: Colors.white, onTap: () => _push(context, _GroupPage(title: 'Umum', children: [_SettingsSection(children: [
+_SettingsTile(title: 'Umum', subtitle: '', icon: CupertinoIcons.gear, iconColor: Colors.white, onTap: () => _push(context, _GroupPage(title: 'Umum', children: [_SettingsSection(children: [
 if (AppIconService.supported)
-_SettingsTile(title: 'Ikon aplikasi', subtitle: '', icon: Icons.apps_rounded, iconColor: Colors.white, onTap: () async {
+_SettingsTile(title: 'Ikon aplikasi', subtitle: '', icon: CupertinoIcons.square_grid_3x2, iconColor: Colors.white, onTap: () async {
   final cur = await AppIconService.current();
   if (!context.mounted) return;
   await showAppIconPicker(context, cur);
 }),
-_SettingsTile(title: 'Negara', subtitle: '', icon: Icons.public_rounded, iconColor: Colors.white, onTap: () => _push(context, const CountrySettings())),
-_SettingsTile(title: 'Plugin', subtitle: '', icon: MingCute.plugin_2_fill, iconColor: Colors.white, onTap: () => _push(context, const PluginManagerScreen())),
-_SettingsTile(title: 'Default plugin', subtitle: '', icon: MingCute.settings_6_fill, iconColor: Colors.white, onTap: () => _push(context, const PluginDefaultsSettings())),
-_SettingsTile(title: 'Last.fm', subtitle: '', icon: Icons.radio_rounded, iconColor: Colors.white, onTap: () => _push(context, const LastDotFM())),
-_SettingsTile(title: 'Pembaruan', subtitle: '', icon: Icons.system_update_rounded, iconColor: Colors.white, onTap: () => _push(context, const UpdatesSettings())),
-_SettingsTile(title: 'Unduh APK', subtitle: '', icon: MingCute.download_3_fill, iconColor: Colors.white, onTap: () => DownloadApkScreen.open(context)),
+_SettingsTile(title: 'Negara', subtitle: '', icon: CupertinoIcons.globe, iconColor: Colors.white, onTap: () => _push(context, const CountrySettings())),
+_SettingsTile(title: 'Plugin', subtitle: '', icon: CupertinoIcons.cube_box, iconColor: Colors.white, onTap: () => _push(context, const PluginManagerScreen())),
+_SettingsTile(title: 'Default plugin', subtitle: '', icon: CupertinoIcons.gear, iconColor: Colors.white, onTap: () => _push(context, const PluginDefaultsSettings())),
+_SettingsTile(title: 'Last.fm', subtitle: '', icon: CupertinoIcons.antenna_radiowaves_left_right, iconColor: Colors.white, onTap: () => _push(context, const LastDotFM())),
+_SettingsTile(title: 'Pembaruan', subtitle: '', icon: CupertinoIcons.arrow_down_circle, iconColor: Colors.white, onTap: () => _push(context, const UpdatesSettings())),
+_SettingsTile(title: 'Unduh APK', subtitle: '', icon: CupertinoIcons.cloud_download, iconColor: Colors.white, onTap: () => DownloadApkScreen.open(context)),
 ]),]))),
-_SettingsTile(title: 'Data', subtitle: '', icon: Icons.storage_rounded, iconColor: Colors.white, onTap: () => _push(context, _GroupPage(title: 'Data', children: [_SettingsSection(children: [
-_SettingsTile(title: 'Penyimpanan', subtitle: '', icon: Icons.storage_rounded, iconColor: Colors.white, onTap: () => _push(context, const BackupSettings())),
-_SettingsTile(title: 'Statistik dan Peringkat', subtitle: '', icon: MingCute.chart_bar_fill, iconColor: Colors.white, onTap: () => context.pushNamed(RoutePaths.statsScreen)),
-_SettingsTile(title: 'Vynora Wrapped', subtitle: '', icon: Icons.auto_awesome_rounded, iconColor: Colors.white, onTap: () => _push(context, const WrappedScreen(identity: false))),
-_SettingsTile(title: 'Vynora Identity', subtitle: '', icon: Icons.badge_rounded, iconColor: Colors.white, onTap: () => _push(context, const WrappedScreen(identity: true))),
+_SettingsTile(title: 'Data', subtitle: '', icon: CupertinoIcons.tray_full, iconColor: Colors.white, onTap: () => _push(context, _GroupPage(title: 'Data', children: [_SettingsSection(children: [
+_SettingsTile(title: 'Penyimpanan', subtitle: '', icon: CupertinoIcons.tray_full, iconColor: Colors.white, onTap: () => _push(context, const BackupSettings())),
+_SettingsTile(title: 'Statistik dan Peringkat', subtitle: '', icon: CupertinoIcons.chart_bar_fill, iconColor: Colors.white, onTap: () => context.pushNamed(RoutePaths.statsScreen)),
+_SettingsTile(title: 'Vynora Wrapped', subtitle: '', icon: CupertinoIcons.sparkles, iconColor: Colors.white, onTap: () => _push(context, const WrappedScreen(identity: false))),
+_SettingsTile(title: 'Vynora Identity', subtitle: '', icon: CupertinoIcons.person_crop_rectangle, iconColor: Colors.white, onTap: () => _push(context, const WrappedScreen(identity: true))),
 ]),]))),
 ]),
 _SettingsSection(children: [
-_SettingsTile(title: 'Info HokTifyy', subtitle: '', icon: Icons.info_outline_rounded, iconColor: Colors.white, onTap: () => _push(context, const About())),
+_SettingsTile(title: 'Info HokTifyy', subtitle: '', icon: CupertinoIcons.info_circle, iconColor: Colors.white, onTap: () => _push(context, const About())),
 ]),
         ],
       );
@@ -137,7 +138,7 @@ class _GroupPage extends StatelessWidget {
                                     color:
                                         Colors.white.withValues(alpha: 0.22)),
                               ),
-                              icon: const Icon(Icons.arrow_back_ios_new_rounded,
+                              icon: const Icon(CupertinoIcons.chevron_back,
                                   color: Colors.white),
                             ),
                           ),
@@ -260,7 +261,7 @@ class _SettingsTile extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Icon(
-              Icons.chevron_right_rounded,
+              CupertinoIcons.chevron_forward,
               color: Colors.white54,
               size: 24,
             ),
@@ -315,7 +316,7 @@ class _ProfileSection extends StatelessWidget {
               _SettingsTile(
                 title: 'Listen Together (Party Room)',
                 subtitle: 'Dengarkan musik sinkron bersama teman',
-                icon: Icons.cell_tower_rounded,
+                icon: CupertinoIcons.antenna_radiowaves_left_right,
                 iconColor: Colors.purpleAccent,
                 isHighlightIcon: true,
                 onTap: () {

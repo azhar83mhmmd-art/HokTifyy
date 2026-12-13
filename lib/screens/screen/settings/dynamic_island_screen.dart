@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'dart:async';
 
 import 'package:audio_service/audio_service.dart';
@@ -165,14 +166,14 @@ class _DynamicIslandScreenState extends State<DynamicIslandScreen>
               ),
               _group([
                 _row(
-                  Icons.phone_android_rounded,
+                  CupertinoIcons.device_phone_portrait,
                   'Dynamic Island',
                   'Lagu tampil di atas aplikasi lain',
                   VynoraToggle(value: c.enabled, onChanged: _toggleEnabled),
                   () => _toggleEnabled(!c.enabled),
                 ),
                 _row(
-                  Icons.verified_user_outlined,
+                  CupertinoIcons.checkmark_shield,
                   'Izin Android',
                   _hasPermission
                       ? 'Izin tampil di atas aplikasi lain sudah diberikan'
@@ -197,27 +198,27 @@ class _DynamicIslandScreenState extends State<DynamicIslandScreen>
               _group([
                 _row(Icons.palette_outlined, 'Warna dan cahaya',
                     'Aksen, cahaya, transparansi, blur', _chev(), () => _colorSheet()),
-                _row(Icons.smartphone_rounded, 'Kapsul',
+                _row(CupertinoIcons.device_phone_portrait, 'Kapsul',
                     'Bentuk, animasi, perilaku saat dijeda atau diganti', _chev(),
                     () => _capsuleSheet()),
-                _row(Icons.dashboard_outlined, 'Kartu', 'Isi kartu saat kapsul dibuka',
+                _row(CupertinoIcons.square_grid_2x2, 'Kartu', 'Isi kartu saat kapsul dibuka',
                     _chev(label: c.card == IslandCardMode.card ? 'Kartu' : 'Ringkas'),
                     () => _cardSheet()),
-                _row(Icons.album_outlined, 'Sampul', 'Bentuk gambar sampul di kapsul',
+                _row(CupertinoIcons.play_circle, 'Sampul', 'Bentuk gambar sampul di kapsul',
                     _Chip(switch (c.coverShape) {
                       IslandCoverShape.box => 'Kotak',
                       IslandCoverShape.circle => 'Lingkaran',
                       IslandCoverShape.soft => 'Membulat',
                     }),
                     () => _coverShapeSheet()),
-                _row(Icons.place_outlined, 'Letak dan ukuran', 'Ukuran dan jarak dari atas layar',
+                _row(CupertinoIcons.placemark, 'Letak dan ukuran', 'Ukuran dan jarak dari atas layar',
                     _chev(label: switch (c.size) {
                       IslandSize.small => 'Kecil',
                       IslandSize.medium => 'Sedang',
                       IslandSize.large => 'Besar',
                     }),
                     () => _positionSheet()),
-                _row(Icons.touch_app_outlined, 'Sentuhan', 'Aksi saat kapsul diketuk',
+                _row(CupertinoIcons.hand_raised, 'Sentuhan', 'Aksi saat kapsul diketuk',
                     _chev(label: switch (c.touch) {
                       IslandTouch.openCard => 'Buka kartu',
                       IslandTouch.openApp => 'Buka aplikasi',
@@ -227,12 +228,12 @@ class _DynamicIslandScreenState extends State<DynamicIslandScreen>
               ]),
               const SizedBox(height: 22),
               _group([
-                _row(Icons.restart_alt_rounded, 'Atur ulang Dynamic Island', null,
+                _row(CupertinoIcons.arrow_clockwise, 'Atur ulang Dynamic Island', null,
                     null, _confirmReset),
               ]),
               const _Label('Widget'),
               _group([
-                _row(Icons.apps_rounded, 'Tambah widget',
+                _row(CupertinoIcons.square_grid_3x2, 'Tambah widget',
                     'Pasang widget Vynora ke layar utama', _chev(), _widgetSheet),
               ]),
             ],
@@ -597,7 +598,7 @@ class _DynamicIslandScreenState extends State<DynamicIslandScreen>
           title: Text(e.value,
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           trailing: c.coverShape == e.key
-              ? const Icon(Icons.check_rounded, color: AppTheme.vynoraAccent)
+              ? const Icon(CupertinoIcons.checkmark_alt, color: AppTheme.vynoraAccent)
               : null,
           onTap: () => _change((x) => x.copyWith(coverShape: e.key)),
         ),
@@ -637,7 +638,7 @@ class _DynamicIslandScreenState extends State<DynamicIslandScreen>
           subtitle: Text(e.value.$2,
               style: const TextStyle(fontSize: 13, color: AppTheme.mutedGray)),
           trailing: c.touch == e.key
-              ? const Icon(Icons.check_rounded, color: AppTheme.vynoraAccent)
+              ? const Icon(CupertinoIcons.checkmark_alt, color: AppTheme.vynoraAccent)
               : null,
           onTap: () => _change((x) => x.copyWith(touch: e.key)),
         ),
@@ -700,7 +701,7 @@ class _DynamicIslandScreenState extends State<DynamicIslandScreen>
                 for (final w in list)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: const VynoraIconTile(icon: Icons.widgets_outlined),
+                    leading: const VynoraIconTile(icon: CupertinoIcons.square_grid_3x2),
                     title: Text(w.label,
                         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                     trailing: const _Chip('Tambahkan'),
@@ -774,7 +775,7 @@ class _DynamicIslandScreenState extends State<DynamicIslandScreen>
             child: Text(label,
                 style: const TextStyle(fontSize: 14, color: AppTheme.mutedGray)),
           ),
-        const Icon(Icons.chevron_right_rounded, color: AppTheme.mutedGray),
+        const Icon(CupertinoIcons.chevron_forward, color: AppTheme.mutedGray),
       ]);
 }
 
@@ -858,7 +859,7 @@ class _StyleTile extends StatelessWidget {
                   color: selected ? Colors.white : AppTheme.mutedGray, width: 2),
             ),
             child: selected
-                ? const Icon(Icons.check_rounded, size: 16, color: Colors.black)
+                ? const Icon(CupertinoIcons.checkmark_alt, size: 16, color: Colors.black)
                 : null,
           ),
         ]),
@@ -1002,12 +1003,12 @@ class _CardPreview extends StatelessWidget {
         ]),
         if (controls)
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(Icons.skip_previous_rounded, size: 34, color: a.fg),
+            Icon(CupertinoIcons.backward_fill, size: 34, color: a.fg),
             const SizedBox(width: 18),
-            Icon(playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+            Icon(playing ? CupertinoIcons.pause_fill : CupertinoIcons.play_fill,
                 size: 40, color: a.fg),
             const SizedBox(width: 18),
-            Icon(Icons.skip_next_rounded, size: 34, color: a.fg),
+            Icon(CupertinoIcons.forward_fill, size: 34, color: a.fg),
           ]),
       ]),
     );

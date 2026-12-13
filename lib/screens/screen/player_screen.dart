@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart' as material;
 import 'package:streambeats/screens/widgets/radial_quick_menu.dart';
 import 'dart:async';
@@ -351,7 +352,7 @@ class _PlayerTopBar extends StatelessWidget {
         children: [
           IconButton(
             onPressed: onClose,
-            icon: const material.Icon(Icons.keyboard_arrow_down_rounded,
+            icon: const material.Icon(CupertinoIcons.chevron_down,
                 color: Colors.white, size: 30, shadows: shadow),
           ),
           Expanded(
@@ -386,7 +387,7 @@ class _PlayerTopBar extends StatelessWidget {
                 const _DownloadButton(),
                 IconButton(
                   onPressed: onMore,
-                  icon: const Icon(MingCute.more_2_fill, color: Colors.white),
+                  icon: const Icon(CupertinoIcons.ellipsis, color: Colors.white),
                 ),
               ],
             ),
@@ -534,20 +535,20 @@ class PlayerCtrlWidgets extends StatelessWidget {
               IconButton(
                 tooltip: 'Lirik',
                 onPressed: onLyrics,
-                icon: const Icon(MingCute.align_center_line,
+                icon: const Icon(CupertinoIcons.quote_bubble,
                     color: Colors.white, size: 28),
               ),
               _TonalPillButton(
-                  icon: MingCute.skip_previous_fill,
+                  icon: CupertinoIcons.backward_fill,
                   onTap: musicPlayer.skipToPrevious),
               _PlayPill(musicPlayer: musicPlayer),
               _TonalPillButton(
-                  icon: MingCute.skip_forward_fill,
+                  icon: CupertinoIcons.forward_fill,
                   onTap: musicPlayer.skipToNext),
               IconButton(
                 tooltip: 'Alat',
                 onPressed: () => _openTools(context),
-                icon: const material.Icon(Icons.tune_rounded,
+                icon: const material.Icon(CupertinoIcons.slider_horizontal_3,
                     color: Colors.white, size: 28),
               ),
             ],
@@ -607,7 +608,7 @@ class _SongInfoRow extends StatelessWidget {
         if (kStoryEnabled)
         IconButton(
           tooltip: 'Buat Story',
-          icon: const material.Icon(material.Icons.ios_share_rounded,
+          icon: const material.Icon(CupertinoIcons.share,
               color: Colors.white),
           onPressed: () {
             final mi = context
@@ -690,7 +691,7 @@ class _DownloadButtonState extends State<_DownloadButton> {
       child: IconButton(
         iconSize: 25,
         icon: Icon(
-          Icons.offline_pin_rounded,
+          CupertinoIcons.checkmark_circle_fill,
           color: Default_Theme.accentColor2.withValues(alpha: 0.8),
         ),
         onPressed: () {},
@@ -861,14 +862,14 @@ class _MainControls extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         _TonalPillButton(
-          icon: MingCute.skip_previous_fill,
+          icon: CupertinoIcons.backward_fill,
           onTap: musicPlayer.skipToPrevious,
         ),
         const SizedBox(width: 10),
         _PlayPill(musicPlayer: musicPlayer),
         const SizedBox(width: 10),
         _TonalPillButton(
-          icon: MingCute.skip_forward_fill,
+          icon: CupertinoIcons.forward_fill,
           onTap: musicPlayer.skipToNext,
         ),
       ],
@@ -927,7 +928,7 @@ class _PlayPill extends StatelessWidget {
             musicPlayer.play();
           };
         } else if (state.hasError) {
-          icon = const Icon(MingCute.warning_line,
+          icon = const Icon(CupertinoIcons.exclamationmark_triangle,
               key: ValueKey('error'), color: fg, size: 30);
           onTap = musicPlayer.play;
         } else if (state.isPlaying) {
@@ -935,7 +936,7 @@ class _PlayPill extends StatelessWidget {
               key: ValueKey('pause'), color: fg, size: 28);
           onTap = musicPlayer.pause;
         } else {
-          icon = const Icon(MingCute.play_fill,
+          icon = const Icon(CupertinoIcons.play_fill,
               key: ValueKey('play'), color: fg, size: 34);
           onTap = musicPlayer.play;
         }
@@ -1040,10 +1041,10 @@ class _LoopControl extends StatelessWidget {
           ],
           child: _LabelPill(
             icon: loopMode == LoopMode.off
-                ? MingCute.repeat_line
+                ? CupertinoIcons.repeat
                 : loopMode == LoopMode.one
-                    ? MingCute.repeat_one_line
-                    : MingCute.repeat_fill,
+                    ? CupertinoIcons.repeat_1
+                    : CupertinoIcons.repeat,
             label: loopMode == LoopMode.off
                 ? 'Ulangi'
                 : loopMode == LoopMode.one
@@ -1082,7 +1083,7 @@ class _ShuffleControl extends StatelessWidget {
             player.shuffle(!isShuffle);
           },
           child: _LabelPill(
-            icon: MingCute.shuffle_2_fill,
+            icon: CupertinoIcons.shuffle,
             label: l10n.tooltipShuffle,
             active: isShuffle,
           ),
@@ -1106,7 +1107,7 @@ class _VolumeRow extends StatelessWidget {
         final v = (snapshot.data ?? 1.0).clamp(0.0, 1.0).toDouble();
         return Row(
           children: [
-            Icon(Icons.volume_down_rounded,
+            Icon(CupertinoIcons.volume_down,
                 size: 20,
                 color: Default_Theme.primaryColor1.withValues(alpha: 0.7)),
             Expanded(
@@ -1126,7 +1127,7 @@ class _VolumeRow extends StatelessWidget {
                 ),
               ),
             ),
-            Icon(Icons.volume_up_rounded,
+            Icon(CupertinoIcons.volume_up,
                 size: 20,
                 color: Default_Theme.primaryColor1.withValues(alpha: 0.7)),
           ],
@@ -1156,14 +1157,14 @@ class _ChipsRow extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           HokPillChip(
-            icon: Icons.graphic_eq_rounded,
+            icon: CupertinoIcons.waveform,
             label: 'EQ',
             onTap: () => Navigator.push(context,
                 MaterialPageRoute(builder: (_) => const EqualizerView())),
           ),
           const SizedBox(width: 8),
           HokPillChip(
-            icon: MingCute.alarm_1_line,
+            icon: CupertinoIcons.alarm,
             label: 'Tidur',
             onTap: () => Navigator.push(
                 context, MaterialPageRoute(builder: (_) => const TimerView())),
@@ -1186,7 +1187,7 @@ class _ChipsRow extends StatelessWidget {
                     ),
                 ],
                 child: HokPillChip(
-                  icon: Icons.speed_rounded,
+                  icon: CupertinoIcons.speedometer,
                   label: _speedLabel(speed),
                   highlighted: speed != 1.0,
                   trailing: Icon(Icons.arrow_drop_down_rounded,
@@ -1198,7 +1199,7 @@ class _ChipsRow extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           HokPillChip(
-            icon: MingCute.list_check_3_line,
+            icon: CupertinoIcons.list_bullet,
             label: 'Segmen',
             onTap: () {
               final mi = musicPlayer.mediaItem.valueOrNull;
@@ -1214,7 +1215,7 @@ class _ChipsRow extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           HokPillChip(
-            icon: MingCute.external_link_line,
+            icon: CupertinoIcons.link,
             onTap: () async {
               final url = musicPlayer.currentTrackInfo.url;
               if (url != null) {

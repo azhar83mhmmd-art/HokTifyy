@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'dart:math' as math;
 import 'dart:ui';
 import 'package:streambeats/blocs/media_player/streambeats_player_cubit.dart';
@@ -389,7 +390,7 @@ class _CompactHeader extends StatelessWidget {
             builder: (context, s) => IconButton(
               tooltip: l10n.tooltipShuffle,
               onPressed: () => player.shuffle(!(s.data ?? false)),
-              icon: Icon(Icons.shuffle_rounded,
+              icon: Icon(CupertinoIcons.shuffle,
                   color: (s.data ?? false) ? Colors.white : Colors.white38),
             ),
           ),
@@ -406,8 +407,8 @@ class _CompactHeader extends StatelessWidget {
                         : LoopMode.off),
                 icon: Icon(
                     mode == 'one'
-                        ? Icons.repeat_one_rounded
-                        : Icons.repeat_rounded,
+                        ? CupertinoIcons.repeat_1
+                        : CupertinoIcons.repeat,
                     color: mode == 'off' ? Colors.white38 : Colors.white),
               );
             },
@@ -536,7 +537,7 @@ class _QueueInfoRow extends StatelessWidget {
                 stream: player.shuffleMode,
                 builder: (context, s) {
                   final on = s.data ?? false;
-                  return _pill(Icons.shuffle_rounded, 'Acak', on,
+                  return _pill(CupertinoIcons.shuffle, 'Acak', on,
                       () => player.shuffle(!on));
                 },
               ),
@@ -547,8 +548,8 @@ class _QueueInfoRow extends StatelessWidget {
                   final mode = s.data?.name ?? 'off';
                   return _pill(
                       mode == 'one'
-                          ? Icons.repeat_one_rounded
-                          : Icons.repeat_rounded,
+                          ? CupertinoIcons.repeat_1
+                          : CupertinoIcons.repeat,
                       'Ulangi',
                       mode != 'off',
                       () => player.setLoopMode(mode == 'off'
@@ -802,7 +803,7 @@ class _QueueRow extends StatelessWidget {
           alignment: Alignment.centerLeft,
           padding: const EdgeInsets.only(left: 24),
           color: Colors.red.withValues(alpha: 0.8),
-          child: const Icon(Icons.delete, color: Colors.white),
+          child: const Icon(CupertinoIcons.delete, color: Colors.white),
         ),
         onDismissed: (_) => player.removeQueueItemAt(index),
         child: Padding(
@@ -833,7 +834,7 @@ class _QueueRow extends StatelessWidget {
                               if (isCurrent)
                                 const ColoredBox(
                                   color: Colors.black45,
-                                  child: Icon(Icons.equalizer_rounded,
+                                  child: Icon(CupertinoIcons.waveform,
                                       color: Colors.white, size: 30),
                                 ),
                             ],
@@ -873,12 +874,12 @@ class _QueueRow extends StatelessWidget {
                                     onPressed: () =>
                                         player.removeQueueItemAt(index),
                                     icon: const Icon(
-                                        Icons.remove_circle_rounded,
+                                        CupertinoIcons.minus_circle_fill,
                                         color: Colors.redAccent),
                                   ),
                                   ReorderableDragStartListener(
                                     index: index,
-                                    child: const Icon(Icons.drag_handle_rounded,
+                                    child: const Icon(CupertinoIcons.line_horizontal_3,
                                         color: Colors.white60),
                                   ),
                                 ],
@@ -929,7 +930,7 @@ class _QueueItem extends StatelessWidget {
         alignment: Alignment.centerLeft,
         padding: const EdgeInsets.only(left: 20),
         color: Colors.red.withValues(alpha: 0.8),
-        child: const Icon(Icons.delete, color: Colors.white),
+        child: const Icon(CupertinoIcons.delete, color: Colors.white),
       ),
       onDismissed: (_) => playerCubit.streambeatsPlayer.removeQueueItemAt(index),
       child: Material(
@@ -953,7 +954,7 @@ class _QueueItem extends StatelessWidget {
                       minHeight: 36,
                     ),
                     color: Default_Theme.primaryColor2.withValues(alpha: 0.65),
-                    icon: const Icon(Icons.more_horiz_rounded),
+                    icon: const Icon(CupertinoIcons.ellipsis),
                     onPressed: () => showMoreBottomSheet(
                       context,
                       songModel,
@@ -970,7 +971,7 @@ class _QueueItem extends StatelessWidget {
                   child: Padding(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-                    child: Icon(Icons.drag_handle_rounded,
+                    child: Icon(CupertinoIcons.line_horizontal_3,
                         color:
                             Default_Theme.primaryColor2.withValues(alpha: 0.4),
                         size: 20),

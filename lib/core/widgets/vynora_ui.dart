@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
@@ -182,7 +183,7 @@ class VynoraBackButton extends StatelessWidget {
               color: Colors.white.withValues(alpha: 0.07),
               border: Border.all(color: Colors.white.withValues(alpha: 0.24)),
             ),
-            child: const Icon(Icons.arrow_back_ios_new_rounded,
+            child: const Icon(CupertinoIcons.chevron_back,
                 size: 19, color: Colors.white),
           ),
         ),

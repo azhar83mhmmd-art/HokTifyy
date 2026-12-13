@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:streambeats/screens/screen/player_screen.dart' show PlayerLikeButton;
 import 'dart:math' as math;
 import 'dart:ui' as ui show ImageFilter, lerpDouble;
@@ -179,16 +180,16 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
     final isId = Localizations.localeOf(context).languageCode == 'id';
     // Urutan & nama mengikuti desain: Beranda, Cari, Pustaka, Pengaturan.
     final items = <(IconData, IconData, String)>[
-      (MingCute.home_4_line, MingCute.home_4_fill, l10n.navHome),
-      (MingCute.search_2_line, MingCute.search_2_fill, l10n.navSearch),
+      (CupertinoIcons.house, CupertinoIcons.house_fill, l10n.navHome),
+      (CupertinoIcons.search, CupertinoIcons.search, l10n.navSearch),
       (
-        MingCute.music_2_line,
-        MingCute.music_2_fill,
+        CupertinoIcons.music_note_2,
+        CupertinoIcons.music_note_2,
         isId ? 'Pustaka' : l10n.navLibrary
       ),
       (
-        MingCute.settings_6_line,
-        MingCute.settings_6_fill,
+        CupertinoIcons.gear,
+        CupertinoIcons.gear,
         isId ? 'Pengaturan' : 'Settings'
       ),
     ];
@@ -1085,7 +1086,7 @@ class _IslandState extends State<_Island> with SingleTickerProviderStateMixin {
                     _PlayPauseButton(state: s),
                     _extraButton(
                       0.0,
-                      MingCute.skip_forward_fill,
+                      CupertinoIcons.forward_fill,
                       () => context
                           .read<StreamBeatsPlayerCubit>()
                           .streambeatsPlayer
