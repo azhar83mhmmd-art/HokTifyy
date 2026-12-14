@@ -278,6 +278,73 @@ class HomeSettingsActivity : Activity() {
             }
         })
 
+        // --- transparansi latar widget Pemutar
+        col.addView(label("TRANSPARANSI DAN WARNA WIDGET", 10.5f, Glass.MINT, true).apply {
+            letterSpacing = 0.16f
+            setPadding(dp(4f), dp(26f), 0, dp(10f))
+        })
+        val alphaCard = card()
+        alphaCard.addView(label("Latar kaca widget Pemutar", 15f, Glass.WHITE, true))
+        val tvAlpha = label("", 12.5f, Glass.CYAN, true)
+        alphaCard.addView(tvAlpha, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(3f) })
+        val seekAlpha = SeekBar(this)
+        seekAlpha.max = 80
+        val curAlpha = getSharedPreferences("vynora_island", MODE_PRIVATE)
+            .getInt("widget_bg_alpha", 100).coerceIn(20, 100)
+        seekAlpha.progress = curAlpha - 20
+        styleSeek(seekAlpha)
+        alphaCard.addView(seekAlpha, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4f) })
+        alphaCard.addView(label("Makin kecil, makin tembus pandang. Berlaku untuk widget Pemutar.",
+            11f, 0x8CFFFFFF.toInt()).apply { setPadding(0, dp(8f), 0, 0) })
+        alphaCard.addView(label("Warna tinta", 13f, Glass.WHITE, true),
+            LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16f) })
+        val tintValues = intArrayOf(0, 0xFF7C5CFF.toInt(), 0xFF2DD4BF.toInt(),
+            0xFFFF4D8D.toInt(), 0xFFFFB04D.toInt(), 0xFF38BDF8.toInt())
+        val tintNames = arrayOf("Otomatis", "Violet", "Teal", "Rose", "Amber", "Biru")
+        val tintPrefs = getSharedPreferences("vynora_island", MODE_PRIVATE)
+        val tintRow = LinearLayout(this)
+        tintRow.orientation = LinearLayout.HORIZONTAL
+        val tintChips = ArrayList<TextView>()
+        val paintChips = {
+            val cur = tintPrefs.getInt("widget_tint", 0)
+            for (i in tintChips.indices) tintChips[i].alpha = if (tintValues[i] == cur) 1f else 0.45f
+        }
+        for (i in tintValues.indices) {
+            val chip = label(tintNames[i], 12f,
+                if (tintValues[i] == 0) Glass.WHITE else 0xFF101216.toInt(), true)
+            chip.gravity = Gravity.CENTER
+            chip.setPadding(dp(14f), dp(9f), dp(14f), dp(9f))
+            chip.background = GradientDrawable().apply {
+                cornerRadius = dpf(99f)
+                setColor(if (tintValues[i] == 0) 0x33FFFFFF else tintValues[i])
+            }
+            chip.setOnClickListener {
+                tintPrefs.edit().putInt("widget_tint", tintValues[i]).apply()
+                paintChips()
+                WidgetRenderer.requestRender(0)
+            }
+            tintChips.add(chip)
+            tintRow.addView(chip, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(8f) })
+        }
+        paintChips()
+        val tintScroll = HorizontalScrollView(this)
+        tintScroll.isHorizontalScrollBarEnabled = false
+        tintScroll.addView(tintRow)
+        alphaCard.addView(tintScroll, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8f) })
+
+        col.addView(alphaCard)
+        sections.add(alphaCard)
+        tvAlpha.text = curAlpha.toString() + "%"
+        seekAlpha.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(s: SeekBar, p: Int, fromUser: Boolean) { tvAlpha.text = (p + 20).toString() + "%" }
+            override fun onStartTrackingTouch(s: SeekBar) {}
+            override fun onStopTrackingTouch(s: SeekBar) {
+                getSharedPreferences("vynora_island", MODE_PRIVATE).edit()
+                    .putInt("widget_bg_alpha", s.progress + 20).apply()
+                WidgetRenderer.requestRender(0)
+            }
+        })
+
         refresh()
         reveal(sections)
     }

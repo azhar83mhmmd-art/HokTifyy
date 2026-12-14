@@ -83,6 +83,8 @@ class _AmbientSettingsScreenState extends State<AmbientSettingsScreen> {
                 _s.ambientAnim, (v) => _set(() => _s.ambientAnim = v)),
             _switch('Tampilkan baterai', '', _s.showBattery,
                 (v) => _set(() => _s.showBattery = v)),
+            _switch('Tampilkan lagu yang diputar', 'Cover, judul, dan artis',
+                _s.showSong, (v) => _set(() => _s.showSong = v)),
             _switch('Tampilkan detik', 'Layar diperbarui tiap detik',
                 _s.showSeconds, (v) => _set(() => _s.showSeconds = v)),
             _open('Buka Ambient Mode', theme.a,

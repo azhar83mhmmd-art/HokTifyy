@@ -55,6 +55,7 @@ class AmbientSettings extends ChangeNotifier {
   bool ambientAnim = true;
   bool showBattery = true;
   bool showSeconds = false;
+  bool showSong = true;
 
   // Layar Malam
   int nightColor = 0; // indeks nightColors
@@ -76,6 +77,7 @@ class AmbientSettings extends ChangeNotifier {
     ambientAnim = p.getBool('amb.anim') ?? ambientAnim;
     showBattery = p.getBool('amb.battery') ?? showBattery;
     showSeconds = p.getBool('amb.seconds') ?? showSeconds;
+    showSong = p.getBool('amb.song') ?? showSong;
     nightColor =
         (p.getInt('night.color') ?? nightColor).clamp(0, nightColors.length - 1);
     nightBrightness = p.getDouble('night.bright') ?? nightBrightness;
@@ -99,6 +101,7 @@ class AmbientSettings extends ChangeNotifier {
     await p.setBool('amb.anim', ambientAnim);
     await p.setBool('amb.battery', showBattery);
     await p.setBool('amb.seconds', showSeconds);
+    await p.setBool('amb.song', showSong);
     await p.setInt('night.color', nightColor);
     await p.setDouble('night.bright', nightBrightness);
     await p.setBool('night.24h', night24);

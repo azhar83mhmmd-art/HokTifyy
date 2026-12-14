@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:streambeats/screens/screen/ambient/ambient_kit.dart';
+import 'package:streambeats/screens/screen/ambient/ambient_now_playing.dart';
 
 /// Ambient Mode: jam layar penuh dengan aurora lembut bergaya kaca.
 class AmbientScreen extends StatefulWidget {
@@ -153,6 +154,10 @@ class _AmbientScreenState extends State<AmbientScreen>
           if (_s.showBattery) ...[
             const SizedBox(height: 18),
             BatteryInfo(color: Colors.white.withValues(alpha: 0.9), size: 16),
+          ],
+          if (_s.showSong) ...[
+            const SizedBox(height: 20),
+            const AmbientNowPlaying(),
           ],
         ],
       ),

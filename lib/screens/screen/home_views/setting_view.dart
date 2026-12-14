@@ -318,7 +318,7 @@ class _ProfileSection extends StatelessWidget {
                 },
               ),
               _SettingsTile(
-                title: 'Listen Together (Party Room)',
+                title: 'Titik Temu',
                 subtitle: 'Dengarkan musik sinkron bersama teman',
                 icon: CupertinoIcons.antenna_radiowaves_left_right,
                 iconColor: Colors.purpleAccent,

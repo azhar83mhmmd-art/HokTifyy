@@ -17,10 +17,10 @@ const _teal = Color(0xFF2DD4BF);
 
 /// Catatan bawaan bila rilis GitHub tidak punya daftar perubahan.
 const _fallbackNotes = <String>[
-  'Navigasi dan mini player Liquid Glass yang lebih halus',
+  'Ambient Mode dan Layar Malam baru',
+  'Informasi lagu dan baterai saat ponsel dicas',
   'Statistik dan peringkat pendengar tetap lengkap',
   'Pengaturan lebih ringkas dan fokus ke tampilan',
-  'Perbaikan stabilitas dan performa',
 ];
 
 /// Menampilkan kartu pembaruan bila rilis GitHub lebih baru.

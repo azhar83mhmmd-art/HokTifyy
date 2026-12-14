@@ -155,6 +155,13 @@ internal object WidgetRenderer : MediaBridge.Listener {
             bgCache[id] = Pair(bgKey, bg)
         }
         v.setImageViewBitmap(R.id.w_bg, bg)
+        // transparansi latar kaca (diatur di Pengaturan > Dynamic Island dan widget)
+        val wp = c.applicationContext.getSharedPreferences("vynora_island", Context.MODE_PRIVATE)
+        val bgAlpha = wp.getInt("widget_bg_alpha", 100).coerceIn(20, 100)
+        v.setInt(R.id.w_bg, "setImageAlpha", bgAlpha * 255 / 100)
+        // tinta warna di atas kaca (0 = otomatis dari cover)
+        val tint = wp.getInt("widget_tint", 0)
+        v.setInt(R.id.w_bg, "setColorFilter", if (tint == 0) 0 else ((tint and 0x00FFFFFF) or 0x59000000))
 
         // --- cover bulat
         val artDp = when (kind) {

@@ -1,5 +1,18 @@
 # Changelog HokTifyy
 
+## [4.0.2] - 2026-12-14
+
+### Added
+- **Ambient Mode**: jam layar penuh bergaya kaca saat ponsel diisi daya (3 gaya jam, 5 tema warna, kecerahan, baterai, lagu yang diputar), bisa otomatis saat dicas.
+- **Layar Malam**: jam digital redup dengan pilihan warna, kecerahan, format 12/24 jam, jadwal otomatis, dan pergeseran anti burn-in.
+- Pengaturan **Ambient dan Layar Malam** di menu Tampilan.
+- Slider **Transparansi widget** dan pilihan **warna tinta** untuk widget Pemutar (Dynamic Island dan widget).
+- Pop-up pembaruan baru bergaya kaca dengan daftar "Yang baru".
+
+### Changed
+- **Titik Temu** (Party Room) tampil ulang bergaya kaca: status ruang, salin kode, validasi input, indikator loading, pesan error, dan konfirmasi keluar. Logika sinkronisasi tidak diubah.
+- Teks "HokTifyy" yang terlihat diganti menjadi "Vynora".
+
 ## [2.0.0] - 2026-11-24
 
 ### Added
