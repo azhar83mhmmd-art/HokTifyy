@@ -1,4 +1,5 @@
 import 'package:streambeats/screens/widgets/update_gate.dart';
+import 'package:streambeats/screens/screen/ambient/ambient_auto_launcher.dart';
 import 'package:streambeats/core/performance/performance_settings.dart';
 import 'package:streambeats/screens/screen/auth/login_screen.dart';
 import 'package:streambeats/services/login_gate_service.dart';
@@ -351,7 +352,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                       builder: (context, snapshot) {
                         final ver = snapshot.hasData
                             ? 'Versi ${snapshot.data!.version}'
-                            : 'Versi 3.2.6';
+                            : 'Versi 4.0.2';
                         return Text(
                           ver,
                           style: TextStyle(
@@ -609,9 +610,13 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                         ],
                         child: VynoraSplash(
                           enabled: io.Platform.isAndroid,
-                          child: UpdateGate(child: GlobalEventListener(
-                            navigatorKey: GlobalRoutes.globalRouterKey,
-                            child: child!,
+                          child: UpdateGate(child: AmbientAutoLauncher(
+                            navigator: () =>
+                                GlobalRoutes.globalRouterKey.currentState,
+                            child: GlobalEventListener(
+                              navigatorKey: GlobalRoutes.globalRouterKey,
+                              child: child!,
+                            ),
                           )),
                         ),
                       ),

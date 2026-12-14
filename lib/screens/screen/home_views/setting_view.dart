@@ -6,6 +6,7 @@ import 'package:streambeats/routes/app_router.dart';
 import 'package:streambeats/screens/screen/settings/performance_screen.dart';
 import 'package:streambeats/screens/screen/settings/download_screen.dart';
 import 'package:streambeats/screens/screen/settings/dynamic_island_screen.dart';
+import 'package:streambeats/screens/screen/ambient/ambient_settings_screen.dart';
 import 'package:streambeats/core/constants/route_paths.dart';
 import 'package:go_router/go_router.dart';
 import 'package:streambeats/services/supabase_auth_service.dart';
@@ -53,6 +54,7 @@ _SettingsTile(title: 'Musik lokal', subtitle: '', icon: CupertinoIcons.music_alb
 _SettingsSection(children: [
 _SettingsTile(title: 'Tampilan', subtitle: '', icon: MingCute.palette_line, iconColor: Colors.white, onTap: () => _push(context, const AppUISettings())),
 _SettingsTile(title: 'Dynamic Island dan widget', subtitle: '', icon: CupertinoIcons.device_phone_portrait, iconColor: Colors.white, onTap: () => _push(context, const DynamicIslandScreen())),
+_SettingsTile(title: 'Ambient dan Layar Malam', subtitle: '', icon: CupertinoIcons.moon_stars, iconColor: Colors.white, onTap: () => _push(context, const AmbientSettingsScreen())),
 _SettingsTile(title: 'Performa', subtitle: '', icon: CupertinoIcons.speedometer, iconColor: Colors.white, onTap: () => PerformaScreen.open(context)),
 ]),
 _SettingsSection(children: [
@@ -77,7 +79,7 @@ _SettingsTile(title: 'Vynora Identity', subtitle: '', icon: CupertinoIcons.perso
 ]),]))),
 ]),
 _SettingsSection(children: [
-_SettingsTile(title: 'Info HokTifyy', subtitle: '', icon: CupertinoIcons.info_circle, iconColor: Colors.white, onTap: () => _push(context, const About())),
+_SettingsTile(title: 'Info Vynora', subtitle: '', icon: CupertinoIcons.info_circle, iconColor: Colors.white, onTap: () => _push(context, const About())),
 ]),
         ],
       );

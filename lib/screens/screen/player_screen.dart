@@ -364,7 +364,7 @@ class _PlayerTopBar extends StatelessWidget {
                   const Text('Lagu sekarang',
                       style: TextStyle(
                           color: Colors.white, fontSize: 13, shadows: shadow)),
-                  Text(snap.data?.album ?? 'HokTifyy',
+                  Text(snap.data?.album ?? 'Vynora',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
