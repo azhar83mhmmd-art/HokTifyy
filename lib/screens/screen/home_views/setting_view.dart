@@ -31,8 +31,27 @@ import 'package:streambeats/services/app_icon_service.dart';
 import 'package:streambeats/l10n/app_localizations.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
 
+/// Rute halus: tetap gerak ala iOS (termasuk geser untuk kembali), tapi latar halaman
+/// opak agar halaman di bawahnya tidak tembus pandang saat berpindah.
+class _SettingsRoute<T> extends CupertinoPageRoute<T> {
+  _SettingsRoute({required WidgetBuilder builder}) : super(builder: builder);
+
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 360);
+
+  @override
+  Duration get reverseTransitionDuration => const Duration(milliseconds: 300);
+}
+
 void _push(BuildContext context, Widget screen) {
-  Navigator.push(context, CupertinoPageRoute(builder: (_) => screen));
+  Navigator.push(
+    context,
+    _SettingsRoute(
+      builder: (_) => RepaintBoundary(
+        child: ColoredBox(color: const Color(0xFF0E1013), child: screen),
+      ),
+    ),
+  );
 }
 
 class SettingsView extends StatelessWidget {
@@ -245,7 +264,7 @@ class _SettingsTile extends StatelessWidget {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF7C5CFF), Color(0xFF2DD4BF)]),
+                color: const Color(0xFF8B9098),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(icon, size: 22, color: Colors.white),

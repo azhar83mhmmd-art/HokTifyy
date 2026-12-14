@@ -11,6 +11,7 @@ import 'dart:convert';
 
 import 'package:streambeats/routes/app_router.dart';
 import 'package:streambeats/screens/widgets/snackbar.dart';
+import 'package:streambeats/screens/widgets/update_gate.dart';
 
 class UpdateService {
   /// Dialog update sedang tampil -> jangan tumpuk dialog kedua.
@@ -120,6 +121,8 @@ class UpdateService {
     String apkUrl,
     String changelog,
   ) {
+    // Semua pembaruan memakai kartu baru (unduh dan pasang langsung di aplikasi).
+    if (UpdateGate.show()) return;
     if (_dialogShowing) return;
     _dialogShowing = true;
     showDialog(

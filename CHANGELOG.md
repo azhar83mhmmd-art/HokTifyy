@@ -7,10 +7,12 @@
 - **Layar Malam**: jam digital redup dengan pilihan warna, kecerahan, format 12/24 jam, jadwal otomatis, dan pergeseran anti burn-in.
 - Pengaturan **Ambient dan Layar Malam** di menu Tampilan.
 - Slider **Transparansi widget** dan pilihan **warna tinta** untuk widget Pemutar (Dynamic Island dan widget).
-- Pop-up pembaruan baru bergaya kaca dengan daftar "Yang baru".
+- Pop-up pembaruan baru bergaya kaca dengan daftar "Yang baru". Tombol **Perbarui** mengunduh APK langsung di aplikasi (progres, ukuran, kecepatan, batal, coba lagi) lalu membuka pemasang Android, tanpa membuka GitHub. APK dipilih sesuai arsitektur perangkat.
 
 ### Changed
+- Ikon menu Pengaturan kembali ke kotak abu-abu; perpindahan halaman Pengaturan lebih mulus dan latarnya tidak lagi tembus pandang saat berpindah.
 - **Titik Temu** (Party Room) tampil ulang bergaya kaca: status ruang, salin kode, validasi input, indikator loading, pesan error, dan konfirmasi keluar. Logika sinkronisasi tidak diubah.
+- **Tentang Aplikasi** tampil ulang dengan glassmorphism; bagian Partner dihapus dan Developer menjadi Azhar.
 - Teks "HokTifyy" yang terlihat diganti menjadi "Vynora".
 
 ## [2.0.0] - 2026-11-24
