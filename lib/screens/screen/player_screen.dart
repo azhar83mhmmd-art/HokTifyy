@@ -949,9 +949,16 @@ class _PlayPill extends StatelessWidget {
                   onTap!();
                 },
           behavior: HitTestBehavior.opaque,
-          child: SizedBox(
-            width: 76,
+          child: Container(
+            width: 72,
             height: 72,
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF7C5CFF), Color(0xFF2DD4BF)]),
+              boxShadow: [
+                BoxShadow(color: Color(0x667C5CFF), blurRadius: 22),
+              ],
+            ),
             child: Center(
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 200),

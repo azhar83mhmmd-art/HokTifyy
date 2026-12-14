@@ -130,7 +130,7 @@ class _DynamicIslandScreenState extends State<DynamicIslandScreen>
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.center,
-              colors: [Color(0xFF1E2A44), Color(0xFF0F1114)],
+              colors: [Color(0xFF231B45), Color(0xFF0F1114)],
             ),
           ),
           child: Scaffold(

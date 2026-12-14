@@ -117,7 +117,8 @@ class VynoraIconTile extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          color: background ?? const Color(0xFF7C8089),
+          color: background,
+          gradient: background != null ? null : const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF7C5CFF), Color(0xFF2DD4BF)]),
           borderRadius: BorderRadius.circular(size * 0.28),
         ),
         child: Icon(icon, size: size * 0.6, color: color ?? Colors.white),
@@ -146,7 +147,7 @@ class VynoraToggle extends StatelessWidget {
             height: 27,
             padding: const EdgeInsets.all(2),
             decoration: BoxDecoration(
-              color: value ? const Color(0xFF30A14E) : const Color(0xFF3A3D42),
+              color: value ? const Color(0xFF7C5CFF) : const Color(0xFF3A3D42),
               borderRadius: BorderRadius.circular(14),
             ),
             child: AnimatedAlign(

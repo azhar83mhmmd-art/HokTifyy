@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart' as material show Icon;
 import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:streambeats/screens/screen/player_screen.dart' show PlayerLikeButton;
 import 'dart:math' as math;
@@ -69,7 +70,8 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
 
   // Urutan tab di navbar -> indeks cabang router
   // (0 Beranda, 2 Cari, 1 Pustaka, 3 Pengaturan).
-  static const List<int> _tabBranches = [0, 2, 1, 3];
+  static const List<int> _tabBranches = [0, 1, 3];
+  static const int _searchBranch = 2;
 
   int _tabOfBranch(int branch) => _tabBranches.indexOf(branch);
 
@@ -181,16 +183,15 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
     // Urutan & nama mengikuti desain: Beranda, Cari, Pustaka, Pengaturan.
     final items = <(IconData, IconData, String)>[
       (CupertinoIcons.house, CupertinoIcons.house_fill, l10n.navHome),
-      (CupertinoIcons.search, CupertinoIcons.search, l10n.navSearch),
       (
-        CupertinoIcons.music_note_2,
-        CupertinoIcons.music_note_2,
+        CupertinoIcons.music_note,
+        CupertinoIcons.music_note,
         isId ? 'Pustaka' : l10n.navLibrary
       ),
       (
-        CupertinoIcons.gear,
-        CupertinoIcons.gear,
-        isId ? 'Pengaturan' : 'Settings'
+        CupertinoIcons.person,
+        CupertinoIcons.person_fill,
+        isId ? 'Kamu' : 'You'
       ),
     ];
 
@@ -212,9 +213,9 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
             height: _Geo.fullH,
             child: GestureDetector(
               behavior: HitTestBehavior.translucent,
-              onHorizontalDragStart: (d) => _dragStart(d, barW),
-              onHorizontalDragUpdate: (d) => _dragUpdate(d, barW),
-              onHorizontalDragEnd: (d) => _dragEnd(d, barW),
+              onHorizontalDragStart: (d) => _dragStart(d, barW - _Geo.searchW),
+              onHorizontalDragUpdate: (d) => _dragUpdate(d, barW - _Geo.searchW),
+              onHorizontalDragEnd: (d) => _dragEnd(d, barW - _Geo.searchW),
               child: Transform(
               alignment: Alignment.bottomCenter,
               transform: Matrix4.diagonal3Values(
@@ -271,11 +272,52 @@ class _MorphBarState extends State<MorphBar> with TickerProviderStateMixin {
                       activeIcon: items[i].$2,
                       label: items[i].$3,
                       navRect: nav,
-                      barW: barW,
+                      barW: barW - _Geo.searchW,
                     ),
 
                   // Lensa liquid glass di atas ikon (memperbesar yang di bawahnya).
-                  if (tc < 0.6) _buildLens(nav, barW, items.length, tc, items),
+                  if (tc < 0.6 && shell.currentIndex != _searchBranch)
+                    _buildLens(
+                        nav, barW - _Geo.searchW, items.length, tc, items),
+                  // Tombol cari bulat terpisah di kanan.
+                  if (tc < 0.5)
+                    Positioned(
+                      right: 0,
+                      bottom: 0,
+                      width: _Geo.navH,
+                      height: _Geo.navH,
+                      child: Opacity(
+                        opacity: (1 - tc * 2).clamp(0.0, 1.0).toDouble(),
+                        child: GestureDetector(
+                          onTap: () {
+                            HapticFeedback.selectionClick();
+                            shell.goBranch(_searchBranch);
+                          },
+                          child: ClipOval(
+                            child: BackdropFilter(
+                              filter:
+                                  ui.ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: tint.withValues(alpha: 0.55),
+                                  border: Border.all(
+                                      color: Colors.white.withValues(
+                                          alpha: shell.currentIndex ==
+                                                  _searchBranch
+                                              ? 0.7
+                                              : 0.25)),
+                                ),
+                                child: const Center(
+                                  child: material.Icon(CupertinoIcons.search,
+                                      size: 28, color: Colors.white),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
                 ],
               ),
             ),
@@ -495,7 +537,8 @@ class _Geo {
   static const double fullH = navH + gap + islandH;
   static const double colH = 56;
   static const double homeW = 56;
-  static const double radius = 28;
+  static const double radius = 32;
+  static const double searchW = 72;
 
   final double barW;
   final double t;
@@ -505,7 +548,7 @@ class _Geo {
   double get _collW => homeW + _islandColW * p;
   double get _collLeft => (barW - _collW) / 2;
 
-  Rect get _navExp => Rect.fromLTWH(0, fullH - navH, barW, navH);
+  Rect get _navExp => Rect.fromLTWH(0, fullH - navH, barW - searchW, navH);
   Rect get _navCol =>
       Rect.fromLTWH(_collLeft, fullH - colH, homeW, colH);
   Rect get _islandExp => Rect.fromLTWH(0, 0, barW, islandH);
@@ -795,6 +838,19 @@ class _LensPainter extends CustomPainter {
         ..strokeWidth = 1.1
         ..color = Colors.white.withValues(alpha: 0.42),
     );
+    canvas.drawRRect(
+        rr.deflate(1.2),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.4
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.8)
+          ..shader = const SweepGradient(colors: [
+            Color(0x00FFFFFF),
+            Color(0xCC7C5CFF),
+            Color(0x00FFFFFF),
+            Color(0xCC2DD4BF),
+            Color(0x00FFFFFF),
+          ]).createShader(rect));
   }
 
   @override

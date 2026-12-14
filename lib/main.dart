@@ -1,3 +1,4 @@
+import 'package:streambeats/screens/widgets/update_gate.dart';
 import 'package:streambeats/core/performance/performance_settings.dart';
 import 'package:streambeats/screens/screen/auth/login_screen.dart';
 import 'package:streambeats/services/login_gate_service.dart';
@@ -249,7 +250,6 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed) {
       unawaited(_ensurePlayerHealthyOnResume());
       unawaited(_checkPluginUpdatesOnResume());
-      unawaited(UpdateService.checkUpdate());
       unawaited(SupabasePartyService.reconnectIfNecessary());
     }
   }
@@ -609,10 +609,10 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                         ],
                         child: VynoraSplash(
                           enabled: io.Platform.isAndroid,
-                          child: GlobalEventListener(
+                          child: UpdateGate(child: GlobalEventListener(
                             navigatorKey: GlobalRoutes.globalRouterKey,
                             child: child!,
-                          ),
+                          )),
                         ),
                       ),
                       scaffoldMessengerKey: SnackbarService.messengerKey,

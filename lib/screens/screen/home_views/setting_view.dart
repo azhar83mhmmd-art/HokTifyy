@@ -1,3 +1,4 @@
+import 'package:streambeats/screens/screen/settings/lyrics_settings_screen.dart';
 import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:streambeats/screens/screen/wrapped/wrapped_screen.dart';
@@ -43,7 +44,9 @@ class SettingsView extends StatelessWidget {
 _ProfileSection(),
 const SizedBox(height: 16),
 _SettingsSection(children: [
+_SettingsTile(title: 'Statistik dan Peringkat', subtitle: '', icon: CupertinoIcons.chart_bar_fill, iconColor: Colors.white, onTap: () => context.pushNamed(RoutePaths.statsScreen)),
 _SettingsTile(title: 'Pemutaran', subtitle: '', icon: CupertinoIcons.play_fill, iconColor: Colors.white, onTap: () => _push(context, const PlayerSettings())),
+_SettingsTile(title: 'Lirik', subtitle: '', icon: CupertinoIcons.text_bubble, iconColor: Colors.white, onTap: () => _push(context, const LyricsSettingsScreen())),
 _SettingsTile(title: 'Unduhan', subtitle: '', icon: CupertinoIcons.cloud_download, iconColor: Colors.white, onTap: () => _push(context, const DownloadSettings())),
 _SettingsTile(title: 'Musik lokal', subtitle: '', icon: CupertinoIcons.music_albums, iconColor: Colors.white, onTap: () => _push(context, const LocalMusicSettings())),
 ]),
@@ -69,7 +72,6 @@ _SettingsTile(title: 'Unduh APK', subtitle: '', icon: CupertinoIcons.cloud_downl
 ]),]))),
 _SettingsTile(title: 'Data', subtitle: '', icon: CupertinoIcons.tray_full, iconColor: Colors.white, onTap: () => _push(context, _GroupPage(title: 'Data', children: [_SettingsSection(children: [
 _SettingsTile(title: 'Penyimpanan', subtitle: '', icon: CupertinoIcons.tray_full, iconColor: Colors.white, onTap: () => _push(context, const BackupSettings())),
-_SettingsTile(title: 'Statistik dan Peringkat', subtitle: '', icon: CupertinoIcons.chart_bar_fill, iconColor: Colors.white, onTap: () => context.pushNamed(RoutePaths.statsScreen)),
 _SettingsTile(title: 'Vynora Wrapped', subtitle: '', icon: CupertinoIcons.sparkles, iconColor: Colors.white, onTap: () => _push(context, const WrappedScreen(identity: false))),
 _SettingsTile(title: 'Vynora Identity', subtitle: '', icon: CupertinoIcons.person_crop_rectangle, iconColor: Colors.white, onTap: () => _push(context, const WrappedScreen(identity: true))),
 ]),]))),
@@ -98,7 +100,7 @@ class _GroupPage extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.center,
-            colors: [Color(0xFF1E2A44), Color(0xFF0E1013)],
+            colors: [Color(0xFF231B45), Color(0xFF0E1013)],
           ),
         ),
         child: SafeArea(
@@ -241,7 +243,7 @@ class _SettingsTile extends StatelessWidget {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                color: const Color(0xFF7C8089),
+                gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF7C5CFF), Color(0xFF2DD4BF)]),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(icon, size: 22, color: Colors.white),

@@ -193,7 +193,7 @@ class _PerformaScreenState extends State<PerformaScreen> {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.center,
-              colors: [Color(0xFF342333), Color(0xFF0F1114)],
+              colors: [Color(0xFF14313A), Color(0xFF0F1114)],
             ),
           ),
           child: Scaffold(
@@ -391,8 +391,8 @@ class _IndicatorCard extends StatelessWidget {
                                     begin: Alignment.topCenter,
                                     end: Alignment.bottomCenter,
                                     colors: [
-                                      Color(0xFFFF8560),
-                                      Color(0xFFFFB547)
+                                      Color(0xFF7C5CFF),
+                                      Color(0xFF2DD4BF)
                                     ],
                                   )
                                 : null,
