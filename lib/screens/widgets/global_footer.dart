@@ -6,7 +6,7 @@ import 'dart:ui' show ImageFilter;
 import 'package:streambeats/blocs/player_overlay/player_overlay_cubit.dart';
 import 'package:streambeats/screens/widgets/player_overlay_wrapper.dart';
 import 'package:streambeats/screens/widgets/mini_player_widget.dart';
-import 'package:streambeats/screens/widgets/morph_bar.dart';
+import 'package:streambeats/ui/au/au_nav_bar.dart';
 import 'package:streambeats/core/theme/app_theme.dart';
 import 'package:streambeats/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -147,7 +147,7 @@ class _GlobalFooterState extends State<GlobalFooter> {
             ),
             ),
             bottomNavigationBar: isMobile
-                ? MorphBar(
+                ? AuDock(
                     navigationShell: navigationShell,
                     collapsed: _collapsed,
                   )

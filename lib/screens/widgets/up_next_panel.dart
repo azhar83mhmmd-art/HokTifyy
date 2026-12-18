@@ -809,8 +809,7 @@ class _QueueRow extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Material(
-            color: const Color(0xFF7C5CFF)
-                .withValues(alpha: isCurrent ? 0.24 : 0),
+            color: Colors.white.withValues(alpha: isCurrent ? 0.10 : 0),
             borderRadius: BorderRadius.circular(18),
             child: InkWell(
               borderRadius: BorderRadius.circular(18),

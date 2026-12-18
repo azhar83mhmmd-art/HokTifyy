@@ -17,8 +17,8 @@ const _repo = AppConfig.githubRepo == ''
     ? 'azhar83mhmmd-art/HokTifyy'
     : AppConfig.githubRepo;
 
-const _violet = Color(0xFF7C5CFF);
-const _teal = Color(0xFF2DD4BF);
+const _violet = Color(0xFF4A5060);
+const _teal = Color(0xFF8B92A0);
 const _green = Color(0xFF34D399);
 
 /// Catatan bawaan bila rilis GitHub tidak punya daftar perubahan.

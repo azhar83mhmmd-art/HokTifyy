@@ -494,10 +494,10 @@ class CustomDiscoverBar extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontSize: 30,
-                    height: 1.1,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.8,
+                    fontSize: 34,
+                    height: 40 / 34,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.4,
                     color: Colors.white,
                   ),
                 ),
@@ -558,10 +558,9 @@ class CustomDiscoverBar extends StatelessWidget {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: Default_Theme.primaryContainerColor,
+                        color: const Color(0xFF1E2128),
                         border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.18),
-                            width: 1.5),
+                            color: const Color(0x1AFFFFFF), width: 1),
                       ),
                       child: Text(
                         initials,
@@ -605,10 +604,9 @@ class _HomeSearchBar extends StatelessWidget implements PreferredSizeWidget {
               child: Container(
                 height: 52,
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.09),
+                  color: const Color(0xFF1E2128),
                   borderRadius: BorderRadius.circular(26),
-                  border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.08)),
+                  border: Border.all(color: const Color(0x1AFFFFFF)),
                 ),
                 child: Row(
                   children: [

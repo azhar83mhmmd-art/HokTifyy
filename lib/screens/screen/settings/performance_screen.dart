@@ -391,8 +391,8 @@ class _IndicatorCard extends StatelessWidget {
                                     begin: Alignment.topCenter,
                                     end: Alignment.bottomCenter,
                                     colors: [
-                                      Color(0xFF7C5CFF),
-                                      Color(0xFF2DD4BF)
+                                      Color(0xFF4A5060),
+                                      Color(0xFF8B92A0)
                                     ],
                                   )
                                 : null,

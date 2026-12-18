@@ -5,8 +5,8 @@ import 'package:iconsx_plus/iconsx_plus.dart';
 import 'package:streambeats/screens/widgets/snackbar.dart';
 import 'package:streambeats/services/supabase_party_service.dart';
 
-const _violet = Color(0xFF7C5CFF);
-const _teal = Color(0xFF2DD4BF);
+const _violet = Color(0xFF4A5060);
+const _teal = Color(0xFF8B92A0);
 
 /// Titik Temu (Party Room): dengarkan musik sinkron bersama teman.
 /// Hanya tampilan yang diperbarui; semua pemanggilan ke SupabasePartyService tetap sama.

@@ -125,17 +125,14 @@ class VynoraSettingsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: AppBar(
-        centerTitle: true,
+        centerTitle: false,
+        toolbarHeight: 64,
+        titleSpacing: 0,
         title: const Text('Pengaturan',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
-        leading: Padding(
-          padding: const EdgeInsets.all(6),
-          child: IconButton.filledTonal(
-            style: IconButton.styleFrom(
-                backgroundColor: Colors.white.withValues(alpha: 0.10)),
-            icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
-            onPressed: () => Navigator.maybePop(context),
-          ),
+            style: TextStyle(fontSize: 20, height: 26 / 20, fontWeight: FontWeight.w700)),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 22),
+          onPressed: () => Navigator.maybePop(context),
         ),
       ),
       body: ListView(
@@ -147,10 +144,10 @@ class VynoraSettingsScreen extends StatelessWidget {
           ],
           if (sources.isNotEmpty) ...[
             const Padding(
-              padding: EdgeInsets.fromLTRB(8, 26, 8, 10),
+              padding: EdgeInsets.fromLTRB(16, 24, 16, 8),
               child: Text('Asal musik',
                   style: TextStyle(
-                      fontSize: 14, fontWeight: FontWeight.w700, color: AppTheme.mutedGray)),
+                      fontSize: 13, height: 16 / 13, fontWeight: FontWeight.w600, color: AppTheme.primaryColor2)),
             ),
             _Group(children: [for (final s in sources) _SourceRow(s)]),
           ],
@@ -170,14 +167,14 @@ class VynoraSettingsScreen extends StatelessWidget {
               child: ClipOval(
                 child: profileAvatar ??
                     DecoratedBox(
-                      decoration: const BoxDecoration(gradient: AppTheme.vynoraGradient),
+                      decoration: const BoxDecoration(color: AppTheme.surfaceHighColor),
                       child: Center(
                         child: Text(
                           (profileName ?? '?').characters.first.toUpperCase(),
                           style: const TextStyle(
                               fontSize: 26,
                               fontWeight: FontWeight.w800,
-                              color: Colors.black87),
+                              color: AppTheme.softWhite),
                         ),
                       ),
                     ),
@@ -201,6 +198,8 @@ class VynoraSettingsScreen extends StatelessWidget {
       );
 }
 
+/// Kartu grup Auvalys: permukaan S1, sudut 16, garis pemisah tipis 1 dp
+/// dengan inset 16 di kiri dan kanan.
 class _Group extends StatelessWidget {
   const _Group({required this.children});
   final List<Widget> children;
@@ -208,16 +207,18 @@ class _Group extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
         decoration: BoxDecoration(
-          color: AppTheme.deepCharcoal.withValues(alpha: 0.9),
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
+          color: AppTheme.surfaceColor,
+          borderRadius: BorderRadius.circular(16),
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(16),
           child: Column(children: [
             for (var i = 0; i < children.length; i++) ...[
               if (i > 0)
-                Divider(height: 1, indent: 72, color: Colors.white.withValues(alpha: 0.06)),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  child: Divider(height: 1, thickness: 1, color: AppTheme.outlineColor),
+                ),
               children[i],
             ],
           ]),
@@ -225,6 +226,8 @@ class _Group extends StatelessWidget {
       );
 }
 
+/// Baris grup Auvalys: tinggi minimal 56, padding 16 x 8, ikon polos 22 dp
+/// berwarna tinta + 16, judul 16/600, deskripsi 2 dp di bawahnya.
 class _Row extends StatelessWidget {
   const _Row(this.icon, this.title, this.subtitle, this.trailing, this.onTap);
   final IconData icon;
@@ -239,25 +242,33 @@ class _Row extends StatelessWidget {
           HapticFeedback.selectionClick();
           onTap();
         },
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          child: Row(children: [
-            VynoraIconTile(icon: icon, size: 42),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-                if (subtitle != null) ...[
-                  const SizedBox(height: 3),
-                  Text(subtitle!,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 56),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Row(children: [
+              Icon(icon, size: 22, color: AppTheme.softWhite),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(title,
                       style: const TextStyle(
-                          fontSize: 13, height: 1.3, color: AppTheme.mutedGray)),
-                ],
-              ]),
-            ),
-            const SizedBox(width: 10),
-            trailing,
-          ]),
+                          fontSize: 16, height: 22 / 16, fontWeight: FontWeight.w600)),
+                  if (subtitle != null) ...[
+                    const SizedBox(height: 2),
+                    Text(subtitle!,
+                        style: const TextStyle(
+                            fontSize: 14,
+                            height: 20 / 14,
+                            fontWeight: FontWeight.w500,
+                            color: AppTheme.primaryColor2)),
+                  ],
+                ]),
+              ),
+              const SizedBox(width: 8),
+              trailing,
+            ]),
+          ),
         ),
       );
 }
@@ -271,7 +282,7 @@ class _Chevron extends StatelessWidget {
         if (label != null)
           Text(label!,
               style: const TextStyle(fontSize: 14, color: AppTheme.mutedGray)),
-        const Icon(Icons.chevron_right_rounded, color: AppTheme.mutedGray),
+        const Icon(Icons.chevron_right_rounded, size: 20, color: AppTheme.mutedGray),
       ]);
 }
 

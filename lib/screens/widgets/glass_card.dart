@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:streambeats/core/theme/app_theme.dart';
 
-/// Kaca ringan untuk kartu/chip di daftar (tanpa BackdropFilter per item,
-/// supaya tetap mulus di Android menengah): isian putih tembus pandang
-/// bergradasi, sorot tipis di atas, dan bingkai halus.
+/// Kartu / chip daftar bergaya Auvalys: permukaan solid (tanpa blur per item,
+/// mulus di Android menengah), sudut dari skala 4-28, garis tipis 1 dp.
+/// Terpilih = isi tinta penuh (teks di atasnya harus gelap).
 class GlassCard extends StatelessWidget {
   const GlassCard({
     super.key,
     required this.child,
-    this.radius = 18,
+    this.radius = 16,
     this.onTap,
     this.selected = false,
     this.tint,
     this.padding,
+    this.color,
   });
 
   final Widget child;
@@ -22,16 +23,21 @@ class GlassCard extends StatelessWidget {
   final Color? tint;
   final EdgeInsetsGeometry? padding;
 
+  /// Warna permukaan; bawaan S1 (kartu). Chip memakai S2.
+  final Color? color;
+
   @override
   Widget build(BuildContext context) {
     final r = vynoraShape(radius);
-    final base = tint ?? Colors.white;
+    final fill = selected
+        ? (tint ?? Default_Theme.accentColor2)
+        : (color ?? Default_Theme.surfaceColor);
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: r,
-        color: base.withValues(alpha: selected ? 0.16 : 0.065),
+        color: fill,
         border: Border.all(
-          color: Colors.white.withValues(alpha: selected ? 0.30 : 0.09),
+          color: selected ? Colors.transparent : Default_Theme.outlineColor,
           width: 1,
         ),
       ),
@@ -41,8 +47,8 @@ class GlassCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          splashColor: Colors.white.withValues(alpha: 0.10),
-          highlightColor: Colors.white.withValues(alpha: 0.05),
+          splashColor: Colors.white.withValues(alpha: 0.08),
+          highlightColor: Colors.white.withValues(alpha: 0.04),
           child: padding == null
               ? child
               : Padding(padding: padding!, child: child),

@@ -32,13 +32,13 @@ class _HokMoodChipsState extends State<HokMoodChips> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 54,
+      height: 52,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
+        padding: const EdgeInsets.fromLTRB(20, 9, 20, 9),
         itemCount: _moods.length + 1,
-        separatorBuilder: (_, __) => const SizedBox(width: 10),
+        separatorBuilder: (_, __) => const SizedBox(width: 8),
         itemBuilder: (context, i) {
           final selected = i == 0;
           final label = selected ? 'Semua' : _moods[i - 1].label;
@@ -52,21 +52,22 @@ class _HokMoodChipsState extends State<HokMoodChips> {
                     context.go('/Search?query=$q');
                   },
             child: GlassCard(
-              radius: 999,
+              radius: 16,
               selected: selected,
-              tint: selected ? Default_Theme.accentColor2 : null,
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              color: Default_Theme.surfaceHighColor,
+              padding: const EdgeInsets.symmetric(horizontal: 18),
               child: Center(
                 child: Text(
-                label,
-                style: TextStyle(
-                  fontSize: 14.5,
-                  fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
-                  color: selected
-                      ? Colors.white
-                      : Colors.white.withValues(alpha: 0.9),
+                  label,
+                  style: TextStyle(
+                    fontSize: 13,
+                    height: 16 / 13,
+                    fontWeight: FontWeight.w600,
+                    color: selected
+                        ? Default_Theme.themeColor
+                        : Default_Theme.softWhite,
+                  ),
                 ),
-              ),
               ),
             ),
           );
@@ -110,22 +111,22 @@ class HokQuickPicks extends StatelessWidget {
                     child: Text(
                       title,
                       style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -0.6,
+                        fontSize: 20,
+                        height: 26 / 20,
+                        fontWeight: FontWeight.w700,
                         color: Colors.white,
                       ),
                     ),
                   ),
                   if (onSeeAll != null)
-                    Icon(Icons.chevron_right_rounded,
-                        size: 26, color: Colors.white.withValues(alpha: 0.55)),
+                    const Icon(Icons.chevron_right_rounded,
+                        size: 22, color: Default_Theme.mutedGray),
                 ],
               ),
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 20),
             child: GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
@@ -133,7 +134,7 @@ class HokQuickPicks extends StatelessWidget {
               itemCount: picks.length,
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
-                mainAxisExtent: 64,
+                mainAxisExtent: 56,
                 crossAxisSpacing: 10,
                 mainAxisSpacing: 10,
               ),
@@ -166,16 +167,18 @@ class _QuickPickTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Tile cepat Auvalys: tinggi 56, permukaan S1, sudut 16, sampul 56 di kiri,
+    // judul 15/600 sampai 2 baris.
     return GlassCard(
-      radius: 18,
+      radius: 16,
       onTap: onTap,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         child: Row(
           children: [
             SizedBox(
-              width: 64,
-              height: 64,
+              width: 56,
+              height: 56,
               child: LoadImageCached(
                 imageUrl: track.thumbnail.urlLow ?? track.thumbnail.url,
                 fallbackUrl: track.thumbnail.url,
@@ -185,31 +188,16 @@ class _QuickPickTile extends StatelessWidget {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      track.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      track.artists.map((a) => a.name).join(', '),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.white.withValues(alpha: 0.6),
-                      ),
-                    ),
-                  ],
+                child: Text(
+                  track.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    height: 20 / 15,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white,
+                  ),
                 ),
               ),
             ),

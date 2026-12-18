@@ -463,22 +463,37 @@ class CoverImageVolSlider extends StatelessWidget {
                     valueListenable: ArtworkAnchors.coverOpacity,
                     builder: (context, o, child) =>
                         Opacity(opacity: o, child: child),
-                    child: ShaderMask(
-                      blendMode: BlendMode.dstIn,
-                      shaderCallback: (r) => const LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [Colors.white, Colors.white, Colors.transparent],
-                        stops: [0.0, 0.7, 1.0],
-                      ).createShader(r),
-                      child: SizedBox.expand(
-                        key: ArtworkAnchors.cover,
-                        child: RadialMenuArtwork(
-                          track: currentTrack,
-                          child: LoadImageCached(
-                            imageUrl: saverImg ? lowResUrl : highResUrl,
-                            fallbackUrl: lowResUrl,
-                            fit: BoxFit.cover,
+                    // Sampul Auvalys: kartu persegi bulat (sudut 24) dengan
+                    // bayangan lembut, di bawah bilah atas pemutar.
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(24, 72, 24, 8),
+                      child: Center(
+                        child: AspectRatio(
+                          aspectRatio: 1,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(24),
+                              boxShadow: const [
+                                BoxShadow(
+                                    color: Color(0x59000000),
+                                    blurRadius: 32,
+                                    offset: Offset(0, 12)),
+                              ],
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(24),
+                              child: SizedBox.expand(
+                                key: ArtworkAnchors.cover,
+                                child: RadialMenuArtwork(
+                                  track: currentTrack,
+                                  child: LoadImageCached(
+                                    imageUrl: saverImg ? lowResUrl : highResUrl,
+                                    fallbackUrl: lowResUrl,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ),
@@ -582,8 +597,8 @@ class _SongInfoRow extends StatelessWidget {
                     style:
                         Default_Theme.secondoryTextStyle.merge(const TextStyle(
                       fontSize: 24,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -0.5,
+                      height: 30 / 24,
+                      fontWeight: FontWeight.w700,
                       color: Default_Theme.primaryColor1,
                     )),
                   ),
@@ -819,8 +834,8 @@ class _PlayerSeekState extends State<_PlayerSeek> {
                 trackHeight: _drag == null ? 7 : 11,
                 thumbShape: SliderComponentShape.noThumb,
                 overlayShape: SliderComponentShape.noOverlay,
-                activeTrackColor: Colors.white.withValues(alpha: 0.75),
-                inactiveTrackColor: Colors.white.withValues(alpha: 0.22),
+                activeTrackColor: const Color(0xFFF2F4F7),
+                inactiveTrackColor: Colors.white.withValues(alpha: 0.16),
               ),
               child: SizedBox(
                 height: 32,
@@ -908,7 +923,7 @@ class _PlayPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const fg = Colors.white;
+    const fg = Color(0xFF0B0C0F);
     return BlocBuilder<MiniPlayerCubit, MiniPlayerState>(
       builder: (context, state) {
         Widget icon;
@@ -954,10 +969,7 @@ class _PlayPill extends StatelessWidget {
             height: 72,
             decoration: const BoxDecoration(
               shape: BoxShape.circle,
-              gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF7C5CFF), Color(0xFF2DD4BF)]),
-              boxShadow: [
-                BoxShadow(color: Color(0x667C5CFF), blurRadius: 22),
-              ],
+              color: Color(0xFFF2F4F7),
             ),
             child: Center(
               child: AnimatedSwitcher(

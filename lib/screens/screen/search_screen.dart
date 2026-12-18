@@ -390,8 +390,7 @@ class _BrandHeaderSliver extends StatelessWidget {
                 'Vynora',
                 style: TextStyle(
                   fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.4,
+                  fontWeight: FontWeight.w700,
                   color: Colors.white,
                 ),
               ),
@@ -592,10 +591,9 @@ class _FloatingSearchBarSliver extends StatelessWidget {
             filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.09),
+                color: const Color(0xFF1E2128),
                 borderRadius: BorderRadius.circular(28),
-                border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.07), width: 1),
+                border: Border.all(color: const Color(0x1AFFFFFF), width: 1),
               ),
               child: Row(
                 children: [

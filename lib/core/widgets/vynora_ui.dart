@@ -28,7 +28,7 @@ class VynoraGlassCard extends StatelessWidget {
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(16),
-    this.radius = 24,
+    this.radius = 16,
     this.blur = 20,
     this.tint,
   });
@@ -54,14 +54,14 @@ class VynoraGlassCard extends StatelessWidget {
             borderRadius: r,
             color: tint != null
                 ? tint!.withValues(alpha: useBlur ? 0.22 : 0.55)
-                : Colors.white.withValues(alpha: useBlur ? 0.07 : 0.12),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+                : AppTheme.surfaceColor,
+            border: Border.all(color: AppTheme.outlineColor),
           ),
           child: Stack(
             children: [
               Padding(padding: padding, child: child),
               // Lensa kaca: kilau lembut dari sudut kiri atas.
-              if (lens)
+              if (lens && tint != null)
                 Positioned.fill(
                   child: IgnorePointer(
                     child: DecoratedBox(
@@ -85,7 +85,7 @@ class VynoraGlassCard extends StatelessWidget {
         );
         return ClipRRect(
           borderRadius: r,
-          child: useBlur
+          child: (useBlur && tint != null)
               ? BackdropFilter(
                   filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
                   child: body,
@@ -117,11 +117,10 @@ class VynoraIconTile extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          color: background,
-          gradient: background != null ? null : const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF7C5CFF), Color(0xFF2DD4BF)]),
+          color: background ?? AppTheme.surfaceHighColor,
           borderRadius: BorderRadius.circular(size * 0.28),
         ),
-        child: Icon(icon, size: size * 0.6, color: color ?? Colors.white),
+        child: Icon(icon, size: size * 0.55, color: color ?? AppTheme.softWhite),
       );
 }
 
@@ -143,23 +142,32 @@ class VynoraToggle extends StatelessWidget {
           },
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 220),
-            width: 61,
-            height: 27,
-            padding: const EdgeInsets.all(2),
+            width: 52,
+            height: 32,
+            padding: const EdgeInsets.all(3),
             decoration: BoxDecoration(
-              color: value ? const Color(0xFF7C5CFF) : const Color(0xFF3A3D42),
-              borderRadius: BorderRadius.circular(14),
+              color: value ? AppTheme.softWhite : Colors.transparent,
+              borderRadius: BorderRadius.circular(16),
+              border: value
+                  ? null
+                  : Border.all(
+                      color: AppTheme.softWhite.withValues(alpha: 0.5),
+                      width: 1.5),
             ),
             child: AnimatedAlign(
               duration: const Duration(milliseconds: 220),
               curve: Curves.easeOutCubic,
               alignment: value ? Alignment.centerRight : Alignment.centerLeft,
-              child: Container(
-                width: 38,
-                height: 23,
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                width: value ? 26 : 20,
+                height: value ? 26 : 20,
+                margin: EdgeInsets.all(value ? 0 : 3),
                 decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
+                  color: value
+                      ? AppTheme.themeColor
+                      : AppTheme.softWhite.withValues(alpha: 0.5),
+                  shape: BoxShape.circle,
                 ),
               ),
             ),
@@ -168,24 +176,20 @@ class VynoraToggle extends StatelessWidget {
       );
 }
 
-/// Tombol kembali bulat bergaya kaca.
+/// Tombol kembali Auvalys: chevron polos di area sentuh 48 dp.
 class VynoraBackButton extends StatelessWidget {
   const VynoraBackButton({super.key});
 
   @override
   Widget build(BuildContext context) => Center(
         child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
           onTap: () => Navigator.maybePop(context),
-          child: Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.white.withValues(alpha: 0.07),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.24)),
-            ),
-            child: const Icon(CupertinoIcons.chevron_back,
-                size: 19, color: Colors.white),
+          child: const SizedBox(
+            width: 48,
+            height: 48,
+            child: Icon(CupertinoIcons.chevron_back,
+                size: 24, color: AppTheme.softWhite),
           ),
         ),
       );
@@ -211,9 +215,9 @@ class VynoraSegmented<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
         decoration: BoxDecoration(
-          color: Colors.black.withValues(alpha: 0.35),
+          color: AppTheme.surfaceHighColor,
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+          border: Border.all(color: AppTheme.outlineColor),
         ),
         child: Padding(
           padding: const EdgeInsets.all(3),
@@ -236,7 +240,7 @@ class VynoraSegmented<T> extends StatelessWidget {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(19),
                       color: values[i] == selected
-                          ? Colors.white.withValues(alpha: 0.16)
+                          ? AppTheme.softWhite
                           : Colors.transparent,
                     ),
                     child: Row(
@@ -247,7 +251,7 @@ class VynoraSegmented<T> extends StatelessWidget {
                             icons![i],
                             size: 18,
                             color: values[i] == selected
-                                ? AppTheme.softWhite
+                                ? AppTheme.themeColor
                                 : AppTheme.mutedGray,
                           ),
                           const SizedBox(width: 6),
@@ -259,7 +263,7 @@ class VynoraSegmented<T> extends StatelessWidget {
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                             color: values[i] == selected
-                                ? AppTheme.softWhite
+                                ? AppTheme.themeColor
                                 : AppTheme.mutedGray,
                           ),
                         ),

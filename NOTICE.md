@@ -33,3 +33,9 @@ Sesuai GPL v2 pasal 2(a), berikut pemberitahuan perubahan:
 
 Karena berlisensi GPL, jika kamu mendistribusikan APK Vynora ke orang lain,
 sediakan juga source code-nya (cukup dengan repo GitHub publik).
+
+## Tampilan gaya Auvalys
+Palet, skala sudut/teks, bentuk kaca, dok bawah, dan font Plus Jakarta Sans
+(SIL OFL 1.1, assets/fonts/PlusJakartaSans) meniru tampilan Auvalys
+(GPL-3.0, DAPZ.DEV). Kode Dart ditulis ulang untuk Flutter; nama dan logo
+aplikasi tetap Vynora.

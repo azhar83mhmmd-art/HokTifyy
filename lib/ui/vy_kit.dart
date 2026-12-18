@@ -1,20 +1,23 @@
 import 'package:flutter/material.dart';
-import 'vy_glass.dart';
 import 'vy_icons.dart';
+import 'au/au_tokens.dart';
 
-/// Judul bagian gaya iOS (huruf kecil kapital tipis).
+/// Judul bagian Auvalys: 13/16 SemiBold, abu muted, sisi 16 dp.
 class VySectionTitle extends StatelessWidget {
   const VySectionTitle(this.text, {super.key});
   final String text;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
-        child: Text(text.toUpperCase(),
-            style: const TextStyle(color: Color(0x99FFFFFF), fontSize: 12, letterSpacing: 0.8, fontWeight: FontWeight.w600)),
+        padding: const EdgeInsets.fromLTRB(32, 20, 32, 8),
+        child: Text(text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AuText.chip.copyWith(color: AuColors.muted)),
       );
 }
 
-/// Kartu kaca berisi baris-baris [VyRow] dengan garis pemisah halus.
+/// Kartu grup Auvalys berisi baris-baris [VyRow]: permukaan S1, sudut 16,
+/// garis pemisah 1 dp dengan inset 16 di kedua sisi.
 class VyCard extends StatelessWidget {
   const VyCard({super.key, required this.children});
   final List<Widget> children;
@@ -22,17 +25,26 @@ class VyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final rows = <Widget>[];
     for (var i = 0; i < children.length; i++) {
-      if (i > 0) rows.add(const Padding(padding: EdgeInsets.only(left: 68), child: Divider(height: 1, thickness: 0.5, color: Color(0x1FFFFFFF))));
+      if (i > 0) {
+        rows.add(const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: Divider(height: 1, thickness: 1, color: AuColors.line)));
+      }
       rows.add(children[i]);
     }
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: VyGlass(radius: 24, blur: 24, tint: const Color(0x14FFFFFF), child: Column(children: rows)),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(AuRadius.card),
+        child: ColoredBox(color: AuColors.surface, child: Column(children: rows)),
+      ),
     );
   }
 }
 
-/// Baris pengaturan gaya iOS: ikon dalam kotak berwarna, judul, subjudul, chevron.
+/// Baris grup Auvalys: tinggi minimal 56, padding 16 x 8, ikon polos 22 dp
+/// berwarna tinta, judul, deskripsi 2 dp di bawahnya, chevron 20 dp.
+/// Parameter [color] dipertahankan agar pemanggil lama tetap jalan.
 class VyRow extends StatelessWidget {
   const VyRow({
     super.key,
@@ -52,28 +64,30 @@ class VyRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => InkWell(
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          child: Row(children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(11)),
-              child: Center(child: VyIcon(icon, size: 22)),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(title, style: const TextStyle(color: Colors.white, fontSize: 16.5, fontWeight: FontWeight.w600)),
-                if (subtitle != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 2),
-                    child: Text(subtitle!, style: const TextStyle(color: Color(0xA6FFFFFF), fontSize: 13)),
-                  ),
-              ]),
-            ),
-            trailing ?? (onTap == null ? const SizedBox.shrink() : const VyIcon('chevron_right', size: 18, color: Color(0x80FFFFFF))),
-          ]),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 56),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Row(children: [
+              VyIcon(icon, size: 22, color: AuColors.text),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(title, style: AuText.item),
+                  if (subtitle != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text(subtitle!, style: AuText.small),
+                    ),
+                ]),
+              ),
+              const SizedBox(width: 8),
+              trailing ??
+                  (onTap == null
+                      ? const SizedBox.shrink()
+                      : const VyIcon('chevron_right', size: 20, color: AuColors.faint)),
+            ]),
+          ),
         ),
       );
 }

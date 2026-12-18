@@ -360,10 +360,9 @@ SliverToBoxAdapter(
                             'Playlist Bersama',
                             style: Default_Theme.secondoryTextStyle.merge(
                               const TextStyle(
-                                color: Colors.white54,
-                                fontSize: 12,
+                                color: Color(0xFFB4BAC6),
+                                fontSize: 13,
                                 fontWeight: FontWeight.w600,
-                                letterSpacing: 0.8,
                               ),
                             ),
                           ),
@@ -591,10 +590,11 @@ SliverToBoxAdapter(
                 maxLines: 1,
                 style: Default_Theme.primaryTextStyle.merge(
                   const TextStyle(
-                    fontSize: 30,
+                    fontSize: 34,
+                    height: 40 / 34,
                     color: Default_Theme.primaryColor1,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.5,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.4,
                   ),
                 ),
               ),

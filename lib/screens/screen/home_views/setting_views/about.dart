@@ -5,8 +5,8 @@ import 'package:iconsx_plus/iconsx_plus.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-const _violet = Color(0xFF7C5CFF);
-const _teal = Color(0xFF2DD4BF);
+const _violet = Color(0xFF4A5060);
+const _teal = Color(0xFF8B92A0);
 
 /// Tentang Aplikasi, dengan kartu glassmorphism di atas latar bercahaya lembut.
 class About extends StatefulWidget {
